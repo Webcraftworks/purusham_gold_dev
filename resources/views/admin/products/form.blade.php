@@ -1,0 +1,1330 @@
+@extends('layouts.admin.app')
+
+@section(
+    'title',
+    isset($product)
+        ? 'Edit Product | Admin Panel'
+        : 'Add Product | Admin Panel'
+)
+
+@section('content')
+
+<div class="container-fluid">
+
+    {{-- Header --}}
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                {{ isset($product) ? 'Edit Product' : 'Add Product' }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                {{ isset($product)
+                    ? 'Update product information.'
+                    : 'Create a new Purusham Gold product.'
+                }}
+            </p>
+        </div>
+
+        <a
+            href="{{ route('admin.products.index') }}"
+            class="btn btn-outline-light"
+        >
+            ← Back to Products
+        </a>
+
+    </div>
+
+
+    <form
+        id="productForm"
+        enctype="multipart/form-data"
+    >
+
+        @csrf
+
+        @if(isset($product))
+            <input
+                type="hidden"
+                name="product_id"
+                value="{{ $product->id }}"
+            >
+        @endif
+
+
+        {{-- Basic Information --}}
+        <div class="admin-card mb-4">
+
+            <div class="admin-section-title">
+                <h5>Basic Information</h5>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Product Name
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        id="productName"
+                        class="form-control"
+                        value="{{ old('name', $product->name ?? '') }}"
+                        placeholder="Enter product name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-12 col-md-6">
+
+                    <label class="form-label">
+                        Slug
+                        <span class="text-danger">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="slug"
+                        id="productSlug"
+                        class="form-control"
+                        value="{{ old('slug', $product->slug ?? '') }}"
+                        placeholder="product-slug"
+                        required
+                    >
+
+                    <small class="text-muted">
+                        Use lowercase letters, numbers and hyphens.
+                    </small>
+
+                </div>
+
+
+                <div class="col-12 col-md-6">
+
+                    <label class="form-label">
+                        Status
+                    </label>
+
+                    <select
+                        name="status"
+                        class="form-select"
+                    >
+
+                        <option
+                            value="1"
+                            @selected(old('status', $product->status ?? true))
+                        >
+                            Active
+                        </option>
+
+                        <option
+                            value="0"
+                            @selected(
+                                old(
+                                    'status',
+                                    isset($product)
+                                        ? $product->status
+                                        : true
+                                ) == false
+                            )
+                        >
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Short Description
+                    </label>
+
+                    <textarea
+                        name="short_description"
+                        class="form-control"
+                        rows="3"
+                        placeholder="Short product description"
+                    >{{ old('short_description', $product->short_description ?? '') }}</textarea>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        class="form-control"
+                        rows="7"
+                        placeholder="Detailed product description"
+                    >{{ old('description', $product->description ?? '') }}</textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {{-- Featured Image --}}
+        <div class="admin-card mb-4">
+
+            <div class="admin-section-title">
+                <h5>Featured Image</h5>
+            </div>
+
+            <div class="row g-4 align-items-start">
+
+                <div class="col-12 col-md-7">
+
+                    <label class="form-label">
+                        Product Featured Image
+                    </label>
+
+                    <input
+                        type="file"
+                        name="featured_image"
+                        id="featuredImage"
+                        class="form-control"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                    <small class="text-muted">
+                        JPG, PNG or WebP.
+                    </small>
+
+                </div>
+
+
+                <div class="col-12 col-md-5">
+
+                    <div id="featuredImagePreview">
+
+                        @if(isset($product) && $product->featured_image)
+
+                            <img
+                                src="{{ asset('storage/' . $product->featured_image) }}"
+                                alt="{{ $product->name }}"
+                                class="product-preview-image"
+                            >
+
+                        @else
+
+                            <div class="image-placeholder">
+                                Image Preview
+                            </div>
+
+                        @endif
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        @if(isset($product))
+        <div class="admin-card mt-4">
+            <div class="admin-card-header">
+                <h5 class="mb-0">Product Gallery</h5>
+            </div>
+
+            <div class="admin-card-body">
+
+                <div id="galleryUploadForm">
+
+                    @csrf
+
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-md-5">
+                            <label class="form-label">Gallery Image</label>
+
+                            <input type="file"
+                                id="gallery_image"
+                                name="image"
+                                class="form-control"
+                                accept=".jpg,.jpeg,.png,.webp">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Alt Text</label>
+
+                            <input type="text"
+                                id="gallery_alt_text"
+                                name="alt_text"
+                                class="form-control"
+                                placeholder="Product image alt text">
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label">Sort Order</label>
+
+                            <input type="number"
+                                id="gallery_sort_order"
+                                name="sort_order"
+                                class="form-control"
+                                value="0"
+                                min="0">
+                        </div>
+
+                        <div class="col-md-2">
+                            <button type="button"
+                                    id="uploadGalleryImageBtn"
+                                    class="btn btn-gold w-100">
+                                <i class="bi bi-upload"></i>
+                                Upload
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+
+                <div id="productGallery"
+                    class="row g-4">
+
+                    @forelse($product->images as $image)
+
+                        <div class="col-md-4 col-lg-3"
+                            id="gallery-image-{{ $image->id }}">
+
+                            <div class="gallery-item">
+
+                                <div class="gallery-preview">
+
+                                    <img src="{{ asset('storage/' . $image->image) }}"
+                                        alt="{{ $image->alt_text }}"
+                                        class="img-fluid">
+
+                                </div>
+
+                                <div class="p-3">
+
+                                    <input type="text"
+                                        class="form-control form-control-sm mb-2 gallery-alt"
+                                        value="{{ $image->alt_text }}"
+                                        placeholder="Alt text">
+
+                                    <input type="number"
+                                        class="form-control form-control-sm mb-2 gallery-sort"
+                                        value="{{ $image->sort_order }}"
+                                        min="0"
+                                        placeholder="Sort order">
+
+                                    <div class="d-flex gap-2">
+
+                                       <button type="button"
+                                                class="btn btn-sm btn-outline-light flex-fill update-gallery-image"
+                                                data-image-id="{{ $image->id }}">
+                                            Update
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-danger delete-gallery-image"
+                                                data-image-id="{{ $image->id }}">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    @empty
+
+                        <div class="col-12">
+                            <div class="empty-state">
+                                No gallery images added yet.
+                            </div>
+                        </div>
+
+                    @endforelse
+
+                </div>
+
+            </div>
+        </div>
+        @endif
+
+        {{-- Product Variants --}}
+        <div class="admin-card mb-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div class="admin-section-title mb-0">
+                    <h5>Product Variants / Weights</h5>
+                </div>
+
+                <button
+                    type="button"
+                    id="addVariant"
+                    class="btn btn-sm btn-gold"
+                >
+                    + Add Variant
+                </button>
+
+            </div>
+
+
+            <div id="variantsWrapper">
+
+                @if(isset($product) && $product->variants->count())
+
+                    @foreach($product->variants as $index => $variant)
+
+                        @include(
+                            'admin.products.partials.variant-row',
+                            [
+                                'variant' => $variant,
+                                'index' => $index
+                            ]
+                        )
+
+                    @endforeach
+
+                @else
+
+                    @include(
+                        'admin.products.partials.variant-row',
+                        [
+                            'variant' => null,
+                            'index' => 0
+                        ]
+                    )
+
+                @endif
+
+            </div>
+
+        </div>
+
+        {{-- SEO --}}
+        <div class="admin-card mb-4">
+
+            <div class="admin-section-title">
+                <h5>SEO Settings</h5>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Meta Title
+                    </label>
+
+                    <input
+                        type="text"
+                        name="meta_title"
+                        class="form-control"
+                        value="{{ old('meta_title', $product->meta_title ?? '') }}"
+                        maxlength="255"
+                    >
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Meta Description
+                    </label>
+
+                    <textarea
+                        name="meta_description"
+                        class="form-control"
+                        rows="3"
+                    >{{ old('meta_description', $product->meta_description ?? '') }}</textarea>
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Meta Keywords
+                    </label>
+
+                    <input
+                        type="text"
+                        name="meta_keywords"
+                        class="form-control"
+                        value="{{ old('meta_keywords', $product->meta_keywords ?? '') }}"
+                        placeholder="gold jewellery, bracelet, purusham gold"
+                    >
+
+                </div>
+
+
+                <div class="col-12 col-md-6">
+
+                    <label class="form-label">
+                        OG Title
+                    </label>
+
+                    <input
+                        type="text"
+                        name="og_title"
+                        class="form-control"
+                        value="{{ old('og_title', $product->og_title ?? '') }}"
+                    >
+
+                </div>
+
+
+                <div class="col-12 col-md-6">
+
+                    <label class="form-label">
+                        OG Image
+                    </label>
+
+                    <input
+                        type="file"
+                        name="og_image"
+                        class="form-control"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        OG Description
+                    </label>
+
+                    <textarea
+                        name="og_description"
+                        class="form-control"
+                        rows="3"
+                    >{{ old('og_description', $product->og_description ?? '') }}</textarea>
+
+                </div>
+
+
+                <div class="col-12 col-md-6">
+
+                    <label class="form-label">
+                        Canonical URL
+                    </label>
+
+                    <input
+                        type="url"
+                        name="canonical_url"
+                        class="form-control"
+                        value="{{ old('canonical_url', $product->canonical_url ?? '') }}"
+                        placeholder="https://example.com/product/..."
+                    >
+
+                </div>
+
+
+                <div class="col-12 col-md-6">
+
+                    <label class="form-label">
+                        Robots
+                    </label>
+
+                    <select
+                        name="robots"
+                        class="form-select"
+                        required
+                    >
+
+                        <option
+                            value="index,follow"
+                            @selected(
+                                old(
+                                    'robots',
+                                    $product->robots ?? 'index,follow'
+                                ) === 'index,follow'
+                            )
+                        >
+                            index, follow
+                        </option>
+
+                        <option
+                            value="noindex,nofollow"
+                            @selected(
+                                old(
+                                    'robots',
+                                    $product->robots ?? ''
+                                ) === 'noindex,nofollow'
+                            )
+                        >
+                            noindex, nofollow
+                        </option>
+
+                        <option
+                            value="noindex,follow"
+                            @selected(
+                                old(
+                                    'robots',
+                                    $product->robots ?? ''
+                                ) === 'noindex,follow'
+                            )
+                        >
+                            noindex, follow
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        {{-- Submit --}}
+        <div class="admin-card mb-5">
+
+            <div class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+
+                <a
+                    href="{{ route('admin.products.index') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    id="saveProductButton"
+                    class="btn btn-gold"
+                >
+                    {{ isset($product) ? 'Update Product' : 'Save Product' }}
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@endsection
+
+
+@push('styles')
+
+<style>
+
+.admin-section-title {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+}
+
+.admin-section-title h5 {
+    color: #d4af37;
+    margin: 0;
+}
+
+.product-preview-image {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.image-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    border: 1px dashed rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    background: #0b0b0b;
+}
+
+@media (max-width: 576px) {
+
+    .product-preview-image,
+    .image-placeholder {
+        width: 140px;
+        height: 140px;
+    }
+
+}
+
+</style>
+
+@endpush
+
+
+@push('scripts')
+
+<script>
+
+$(document).ready(function () {
+    let variantIndex =
+    $('.variant-row').length;
+
+
+    $('#addVariant').on('click', function () {
+
+        const index = variantIndex++;
+
+        const html = `
+            <div
+                class="variant-row border rounded p-3 mb-3"
+                data-index="${index}"
+            >
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <strong>
+                        Variant #${index + 1}
+                    </strong>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger remove-variant"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            Weight <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="variants[${index}][weight]"
+                            class="form-control"
+                            placeholder="e.g. 1 Gram"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            SKU <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="variants[${index}][sku]"
+                            class="form-control"
+                            placeholder="PG-001"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            Stock <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="variants[${index}][stock]"
+                            class="form-control"
+                            min="0"
+                            value="0"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            Price <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="variants[${index}][price]"
+                            class="form-control"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            Sale Price
+                        </label>
+
+                        <input
+                            type="number"
+                            name="variants[${index}][sale_price]"
+                            class="form-control"
+                            min="0"
+                            step="0.01"
+                        >
+
+                    </div>
+
+
+                    <div class="col-12 col-md-4">
+
+                        <label class="form-label">
+                            COD Available
+                        </label>
+
+                        <select
+                            name="variants[${index}][cod_available]"
+                            class="form-select"
+                        >
+
+                            <option value="1">
+                                Yes
+                            </option>
+
+                            <option value="0">
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-12 col-md-6">
+
+                        <label class="form-label">
+                            COD Advance Amount
+                        </label>
+
+                        <select
+                            name="variants[${index}][cod_advance_amount]"
+                            class="form-select"
+                        >
+
+                            <option value="100">
+                                ₹100
+                            </option>
+
+                            <option value="200">
+                                ₹200
+                            </option>
+
+                            <option value="300">
+                                ₹300
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+
+        $('#variantsWrapper').append(html);
+
+    });
+
+    $(document).on(
+        'click',
+        '.remove-variant',
+        function () {
+
+            if ($('.variant-row').length <= 1) {
+
+                showToast(
+                    'warning',
+                    'At least one variant is required.'
+                );
+
+                return;
+            }
+
+            $(this)
+                .closest('.variant-row')
+                .remove();
+
+        }
+    );
+
+    // -----------------------------------------
+    // Auto Generate Slug
+    // -----------------------------------------
+
+    $('#productName').on('input', function () {
+
+        @if(!isset($product))
+
+            const slug = $(this)
+                .val()
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-');
+
+            $('#productSlug').val(slug);
+
+        @endif
+
+    });
+
+
+    // -----------------------------------------
+    // Featured Image Preview
+    // -----------------------------------------
+
+    $('#featuredImage').on('change', function () {
+
+        const file = this.files[0];
+
+        if (!file) {
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            $('#featuredImagePreview').html(`
+                <img
+                    src="${e.target.result}"
+                    class="product-preview-image"
+                    alt="Preview"
+                >
+            `);
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+
+    // -----------------------------------------
+    // Save / Update Product
+    // -----------------------------------------
+
+    $('#productForm').on('submit', function (e) {
+
+        e.preventDefault();
+
+        const form = this;
+
+        const button = $('#saveProductButton');
+
+        const formData = new FormData(form);
+
+        @if(isset($product))
+
+            const url =
+                "{{ route('admin.products.update', $product) }}";
+
+        @else
+
+            const url =
+                "{{ route('admin.products.store') }}";
+
+        @endif
+
+
+        button.prop('disabled', true);
+
+        button.data(
+            'original-text',
+            button.text()
+        );
+
+        button.text('Saving...');
+
+
+        $.ajax({
+
+            url: url,
+
+            type: 'POST',
+
+            data: formData,
+
+            processData: false,
+
+            contentType: false,
+
+            success: function (response) {
+
+                if (response.success) {
+
+                    showToast(
+                        'success',
+                        response.message
+                    );
+
+                    setTimeout(function () {
+
+                        window.location.href =
+                            response.redirect;
+
+                    }, 700);
+
+                    return;
+                }
+
+
+                showToast(
+                    'error',
+                    response.message ||
+                    'Unable to save product.'
+                );
+
+            },
+
+            error: function (xhr) {
+
+                let message =
+                    'Unable to save product.';
+
+
+                if (
+                    xhr.responseJSON &&
+                    xhr.responseJSON.message
+                ) {
+
+                    message =
+                        xhr.responseJSON.message;
+
+                }
+
+
+                if (
+                    xhr.responseJSON &&
+                    xhr.responseJSON.errors
+                ) {
+
+                    const errors =
+                        xhr.responseJSON.errors;
+
+                    const firstField =
+                        Object.keys(errors)[0];
+
+                    if (
+                        firstField &&
+                        errors[firstField][0]
+                    ) {
+
+                        message =
+                            errors[firstField][0];
+
+                    }
+
+                }
+
+
+                showToast(
+                    'error',
+                    message
+                );
+
+            },
+
+            complete: function () {
+
+                button.prop('disabled', false);
+
+                button.text(
+                    button.data('original-text')
+                );
+
+            }
+
+        });
+
+    });
+
+
+    $(document).on('click', '#uploadGalleryImageBtn', function () {
+
+        let button = $(this);
+
+        let imageInput = $('#gallery_image')[0];
+
+        if (!imageInput || !imageInput.files.length) {
+            showToast('error', 'Please select a gallery image.');
+            return;
+        }
+
+        let formData = new FormData();
+
+        formData.append(
+            '_token',
+            '{{ csrf_token() }}'
+        );
+
+        formData.append(
+            'image',
+            imageInput.files[0]
+        );
+
+        formData.append(
+            'alt_text',
+            $('#gallery_alt_text').val()
+        );
+
+        formData.append(
+            'sort_order',
+            $('#gallery_sort_order').val()
+        );
+
+        $.ajax({
+
+            url: "{{ route('admin.products.images.store', $product) }}",
+
+            type: "POST",
+
+            data: formData,
+
+            processData: false,
+
+            contentType: false,
+
+            beforeSend: function () {
+
+                button
+                    .prop('disabled', true)
+                    .html(
+                        '<span class="spinner-border spinner-border-sm me-1"></span> Uploading...'
+                    );
+            },
+
+            success: function (response) {
+
+                showToast(
+                    'success',
+                    response.message
+                );
+
+                setTimeout(function () {
+                    window.location.reload();
+                }, 700);
+            },
+
+            error: function (xhr) {
+
+                let message = 'Unable to upload image.';
+
+                if (xhr.responseJSON?.errors) {
+
+                    message = Object
+                        .values(xhr.responseJSON.errors)
+                        .flat()
+                        .join('<br>');
+                }
+                else if (xhr.responseJSON?.message) {
+
+                    message = xhr.responseJSON.message;
+                }
+
+                showToast(
+                    'error',
+                    message
+                );
+            },
+
+            complete: function () {
+
+                button
+                    .prop('disabled', false)
+                    .html(
+                        '<i class="bi bi-upload"></i> Upload'
+                    );
+            }
+        });
+    });
+
+    // -----------------------------------------
+    // Update Gallery Image
+    // -----------------------------------------
+
+    $(document).on('click', '.update-gallery-image', function () {
+
+        const button = $(this);
+        const imageId = button.data('image-id');
+        const box = $('#gallery-image-' + imageId);
+
+        if (!box.length) {
+            showToast('error', 'Image container not found.');
+            return;
+        }
+
+        const altText = box.find('.gallery-alt').val() || '';
+        const sortOrder = box.find('.gallery-sort').val() || 0;
+
+        $.ajax({
+
+            url: "{{ url('/admin/products/images') }}/" + imageId,
+
+            type: "POST",
+
+            data: {
+                _token: "{{ csrf_token() }}",
+                alt_text: altText,
+                sort_order: sortOrder,
+                status: 1
+            },
+
+            beforeSend: function () {
+
+                button
+                    .prop('disabled', true)
+                    .html(
+                        '<span class="spinner-border spinner-border-sm me-1"></span> Updating...'
+                    );
+            },
+
+            success: function (response) {
+
+                showToast(
+                    'success',
+                    response.message || 'Product image updated successfully.'
+                );
+            },
+
+            error: function (xhr) {
+
+                let message = 'Unable to update image.';
+
+                if (xhr.responseJSON?.errors) {
+
+                    message = Object
+                        .values(xhr.responseJSON.errors)
+                        .flat()
+                        .join('<br>');
+
+                } else if (xhr.responseJSON?.message) {
+
+                    message = xhr.responseJSON.message;
+                }
+
+                showToast('error', message);
+            },
+
+            complete: function () {
+
+                button
+                    .prop('disabled', false)
+                    .text('Update');
+            }
+        });
+    });
+
+
+    // -----------------------------------------
+    // Delete Gallery Image
+    // -----------------------------------------
+
+    $(document).on('click', '.delete-gallery-image', function () {
+
+        const button = $(this);
+        const imageId = button.data('image-id');
+        const box = $('#gallery-image-' + imageId);
+
+        if (!box.length) {
+            showToast('error', 'Image container not found.');
+            return;
+        }
+
+        if (!confirm('Are you sure you want to delete this image?')) {
+            return;
+        }
+
+        $.ajax({
+
+            url: "{{ url('/admin/products/images') }}/" + imageId,
+
+            type: "POST",
+
+            data: {
+                _token: "{{ csrf_token() }}",
+                _method: "DELETE"
+            },
+
+            beforeSend: function () {
+
+                button
+                    .prop('disabled', true)
+                    .html(
+                        '<span class="spinner-border spinner-border-sm"></span>'
+                    );
+            },
+
+            success: function (response) {
+
+                box.fadeOut(300, function () {
+                    $(this).remove();
+                });
+
+                showToast(
+                    'success',
+                    response.message || 'Product image deleted successfully.'
+                );
+            },
+
+            error: function (xhr) {
+
+                button
+                    .prop('disabled', false)
+                    .html('<i class="bi bi-trash"></i>');
+
+                let message = 'Unable to delete image.';
+
+                if (xhr.responseJSON?.message) {
+                    message = xhr.responseJSON.message;
+                }
+
+                showToast('error', message);
+            }
+        });
+    });
+
+});
+
+</script>
+
+@endpush

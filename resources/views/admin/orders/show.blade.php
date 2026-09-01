@@ -1,0 +1,744 @@
+@extends('layouts.admin.app')
+
+@section('title', 'Order #' . $order->order_number . ' | Admin Panel')
+
+@section('content')
+
+<div class="container-fluid">
+
+    {{-- Header --}}
+    <div class="d-flex flex-column flex-md-row
+                justify-content-between
+                align-items-md-center
+                gap-3 mb-4">
+
+        <div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <h2 class="mb-0">
+                    Order #{{ $order->order_number }}
+                </h2>
+
+                @php
+                    $statusClass = match($order->status) {
+                        'pending' => 'bg-warning text-dark',
+                        'confirmed' => 'bg-info text-dark',
+                        'processing' => 'bg-primary',
+                        'shipped' => 'bg-secondary',
+                        'delivered' => 'bg-success',
+                        'cancelled' => 'bg-danger',
+                        default => 'bg-secondary',
+                    };
+                @endphp
+
+                <span
+                    id="orderStatusBadge"
+                    class="badge {{ $statusClass }}"
+                >
+                    {{ ucfirst($order->status) }}
+                </span>
+
+            </div>
+
+            <p class="text-muted mb-0 mt-2">
+                Placed on
+                {{ $order->created_at->format('d M Y, h:i A') }}
+            </p>
+
+        </div>
+
+
+        <a
+            href="{{ route('admin.orders.index') }}"
+            class="btn btn-outline-light"
+        >
+            ← Back to Orders
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        {{-- LEFT --}}
+        <div class="col-12 col-xl-8">
+
+
+            {{-- Order Items --}}
+            <div class="admin-card mb-4">
+
+                <div class="admin-section-title">
+                    <h5>Order Items</h5>
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table admin-table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Weight</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        @foreach($order->items as $item)
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="d-flex align-items-center gap-3">
+
+                                        @if($item->product?->featured_image)
+
+                                            <img
+                                                src="{{ asset('storage/' . $item->product->featured_image) }}"
+                                                alt="{{ $item->product_name }}"
+                                                class="order-product-image"
+                                            >
+
+                                        @endif
+
+                                        <div>
+                                            <strong>
+                                                {{ $item->product_name }}
+                                            </strong>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    {{ $item->sku ?? '-' }}
+                                </td>
+
+                                <td>
+                                    {{ $item->variant_weight ?? '-' }}
+                                </td>
+
+                                <td>
+                                    ₹{{ number_format($item->price, 2) }}
+                                </td>
+
+                                <td>
+                                    {{ $item->quantity }}
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        ₹{{ number_format($item->total, 2) }}
+                                    </strong>
+                                </td>
+
+                            </tr>
+
+                        @endforeach
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            {{-- Customer --}}
+            <div class="admin-card mb-4">
+
+                <div class="admin-section-title">
+                    <h5>Customer Information</h5>
+                </div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <div class="order-info-box">
+
+                            <small>Customer Name</small>
+
+                            <strong>
+                                {{ $order->user->name ?? 'Guest' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="order-info-box">
+
+                            <small>Email</small>
+
+                            <strong>
+                                {{ $order->user->email ?? '-' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="order-info-box">
+
+                            <small>Mobile</small>
+
+                            <strong>
+                                {{ $order->user->mobile ?? '-' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {{-- Shipping Address --}}
+            <div class="admin-card mb-4">
+
+                <div class="admin-section-title">
+                    <h5>Shipping Address</h5>
+                </div>
+
+                @if($order->address)
+
+                    <div class="address-box">
+
+                        <strong>
+                            {{ $order->address->name }}
+                        </strong>
+
+                        <br>
+
+                        {{ $order->address->address }}
+
+                        @if($order->address->address_line_2)
+                            <br>
+                            {{ $order->address->address_line_2 }}
+                        @endif
+
+                        <br>
+
+                        {{ $order->address->city }},
+                        {{ $order->address->state }}
+                        -
+                        {{ $order->address->pincode }}
+
+                        <br>
+
+                        {{ $order->address->country ?? 'India' }}
+
+                        <br><br>
+
+                        <strong>
+                            Mobile:
+                        </strong>
+
+                        {{ $order->address->mobile }}
+
+                    </div>
+
+                @else
+
+                    <p class="text-muted mb-0">
+                        Shipping address not available.
+                    </p>
+
+                @endif
+
+            </div>
+
+
+            {{-- Order Notes --}}
+            @if($order->notes)
+
+                <div class="admin-card mb-4">
+
+                    <div class="admin-section-title">
+                        <h5>Order Notes</h5>
+                    </div>
+
+                    <p class="mb-0">
+                        {{ $order->notes }}
+                    </p>
+
+                </div>
+
+            @endif
+
+        </div>
+
+
+        {{-- RIGHT --}}
+        <div class="col-12 col-xl-4">
+
+
+            {{-- Status --}}
+            <div class="admin-card mb-4">
+
+                <div class="admin-section-title">
+                    <h5>Order Status</h5>
+                </div>
+
+                <select
+                    id="orderStatusSelect"
+                    class="form-select"
+                >
+
+                    <option
+                        value="pending"
+                        @selected($order->status === 'pending')
+                    >
+                        Pending
+                    </option>
+
+                    <option
+                        value="confirmed"
+                        @selected($order->status === 'confirmed')
+                    >
+                        Confirmed
+                    </option>
+
+                    <option
+                        value="processing"
+                        @selected($order->status === 'processing')
+                    >
+                        Processing
+                    </option>
+
+                    <option
+                        value="shipped"
+                        @selected($order->status === 'shipped')
+                    >
+                        Shipped
+                    </option>
+
+                    <option
+                        value="delivered"
+                        @selected($order->status === 'delivered')
+                    >
+                        Delivered
+                    </option>
+
+                    <option
+                        value="cancelled"
+                        @selected($order->status === 'cancelled')
+                    >
+                        Cancelled
+                    </option>
+
+                </select>
+
+                <button
+                    type="button"
+                    id="updateOrderStatusBtn"
+                    class="btn btn-gold w-100 mt-3"
+                >
+                    Update Status
+                </button>
+
+            </div>
+
+
+            {{-- Payment --}}
+            <div class="admin-card mb-4">
+
+                <div class="admin-section-title">
+                    <h5>Payment Details</h5>
+                </div>
+
+                <div class="payment-detail">
+
+                    <div>
+                        <span>Method</span>
+                        <strong>
+                            {{ ucfirst($order->payment_method ?? '-') }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Payment Status</span>
+                        <strong>
+                            {{ ucfirst($order->payment_status ?? '-') }}
+                        </strong>
+                    </div>
+
+                    @if($order->razorpay_order_id)
+
+                        <div>
+                            <span>Razorpay Order ID</span>
+                            <strong class="small">
+                                {{ $order->razorpay_order_id }}
+                            </strong>
+                        </div>
+
+                    @endif
+
+                    @if($order->razorpay_payment_id)
+
+                        <div>
+                            <span>Razorpay Payment ID</span>
+                            <strong class="small">
+                                {{ $order->razorpay_payment_id }}
+                            </strong>
+                        </div>
+
+                    @endif
+
+                </div>
+
+            </div>
+
+
+            {{-- Amount --}}
+            <div class="admin-card mb-4">
+
+                <div class="admin-section-title">
+                    <h5>Order Summary</h5>
+                </div>
+
+                <div class="order-summary">
+
+                    <div>
+                        <span>Subtotal</span>
+                        <strong>
+                            ₹{{ number_format($order->subtotal, 2) }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Discount</span>
+                        <strong>
+                            - ₹{{ number_format($order->discount ?? 0, 2) }}
+                        </strong>
+                    </div>
+
+                    @if($order->coupon_code)
+
+                        <div>
+                            <span>
+                                Coupon
+                                <small>
+                                    ({{ $order->coupon_code }})
+                                </small>
+                            </span>
+
+                            <strong>
+                                - ₹{{ number_format($order->coupon_discount ?? 0, 2) }}
+                            </strong>
+                        </div>
+
+                    @endif
+
+                    <div>
+                        <span>Shipping</span>
+                        <strong>
+                            ₹{{ number_format($order->shipping_charge ?? 0, 2) }}
+                        </strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="total-row">
+
+                        <span>
+                            Total
+                        </span>
+
+                        <strong>
+                            ₹{{ number_format($order->total_amount, 2) }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {{-- Shipping Label --}}
+            <div class="admin-card">
+
+                <div class="admin-section-title">
+                    <h5>Shipping</h5>
+                </div>
+
+                @if($order->shippingLabel)
+
+                    <div class="payment-detail">
+
+                        <div>
+                            <span>Courier</span>
+                            <strong>
+                                {{ $order->shippingLabel->courier_name ?? '-' }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>Tracking</span>
+                            <strong>
+                                {{ $order->shippingLabel->tracking_number ?? '-' }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                @else
+
+                    <p class="text-muted mb-0">
+                        Shipping label has not been generated yet.
+                    </p>
+
+                @endif
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@endsection
+
+
+@push('styles')
+
+<style>
+
+.order-product-image {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.order-info-box {
+    padding: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 10px;
+    background: #0b0b0b;
+}
+
+.order-info-box small {
+    display: block;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.order-info-box strong {
+    display: block;
+}
+
+.address-box {
+    padding: 18px;
+    border-radius: 10px;
+    background: #0b0b0b;
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    line-height: 1.8;
+}
+
+.payment-detail > div,
+.order-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 9px 0;
+}
+
+.payment-detail span,
+.order-summary span {
+    color: #999;
+}
+
+.payment-detail strong {
+    text-align: right;
+    word-break: break-word;
+}
+
+.total-row {
+    font-size: 18px;
+}
+
+.total-row strong {
+    color: #d4af37;
+}
+
+</style>
+
+@endpush
+
+
+@push('scripts')
+
+<script>
+
+$(document).ready(function () {
+
+    $('#updateOrderStatusBtn').on('click', function () {
+
+        const button = $(this);
+
+        const status =
+            $('#orderStatusSelect').val();
+
+        $.ajax({
+
+            url: "{{ route('admin.orders.status.update', $order) }}",
+
+            type: "POST",
+
+            data: {
+                _token: "{{ csrf_token() }}",
+                status: status
+            },
+
+            beforeSend: function () {
+
+                button
+                    .prop('disabled', true)
+                    .text('Updating...');
+            },
+
+            success: function (response) {
+
+                if (!response.success) {
+
+                    showToast(
+                        'error',
+                        response.message ||
+                        'Unable to update order status.'
+                    );
+
+                    return;
+                }
+
+                showToast(
+                    'success',
+                    response.message
+                );
+
+                updateStatusBadge(
+                    response.status
+                );
+            },
+
+            error: function (xhr) {
+
+                let message =
+                    'Unable to update order status.';
+
+                if (xhr.responseJSON?.errors) {
+
+                    message = Object
+                        .values(xhr.responseJSON.errors)
+                        .flat()
+                        .join('<br>');
+
+                } else if (xhr.responseJSON?.message) {
+
+                    message =
+                        xhr.responseJSON.message;
+                }
+
+                showToast(
+                    'error',
+                    message
+                );
+            },
+
+            complete: function () {
+
+                button
+                    .prop('disabled', false)
+                    .text('Update Status');
+            }
+
+        });
+
+    });
+
+
+    function updateStatusBadge(status) {
+
+        const badge =
+            $('#orderStatusBadge');
+
+        badge
+            .removeClass(
+                'bg-warning bg-info bg-primary bg-secondary bg-success bg-danger text-dark'
+            );
+
+        switch (status) {
+
+            case 'pending':
+                badge.addClass(
+                    'bg-warning text-dark'
+                );
+                break;
+
+            case 'confirmed':
+                badge.addClass(
+                    'bg-info text-dark'
+                );
+                break;
+
+            case 'processing':
+                badge.addClass(
+                    'bg-primary'
+                );
+                break;
+
+            case 'shipped':
+                badge.addClass(
+                    'bg-secondary'
+                );
+                break;
+
+            case 'delivered':
+                badge.addClass(
+                    'bg-success'
+                );
+                break;
+
+            case 'cancelled':
+                badge.addClass(
+                    'bg-danger'
+                );
+                break;
+
+            default:
+                badge.addClass(
+                    'bg-secondary'
+                );
+        }
+
+        badge.text(
+            status.charAt(0).toUpperCase() +
+            status.slice(1)
+        );
+    }
+
+});
+
+</script>
+
+@endpush
