@@ -1,0 +1,122 @@
+<?php
+
+namespace App\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Product;
+
+class ProductController extends Controller
+{
+    public function show(Product $product)
+    {
+        $product->load([
+            'variants',
+            'images',
+            'reviews' => function ($query) {
+                $query->where('is_approved', true)
+                    ->latest();
+            },
+        ]);
+
+        $averageRating = $product->reviews->avg('rating') ?? 0;
+
+        return view('frontend.products.show', compact(
+            'product',
+            'averageRating'
+        ));
+    }
+
+
+    public function index()
+    {
+        return view('frontend.products.index');
+    }
+
+
+    public function data(Request $request)
+    {
+        $query = Product::query()
+            ->where('status', true)
+            ->with([
+                'variants',
+                'images',
+                'reviews' => function ($query) {
+                    $query->where('is_approved', true);
+                },
+            ]);
+
+
+        // Search
+        if ($request->filled('search')) {
+
+            $search = trim($request->search);
+
+            $query->where(function ($q) use ($search) {
+
+                $q->where('name', 'like', '%' . $search . '%')
+                    ->orWhere(
+                        'short_description',
+                        'like',
+                        '%' . $search . '%'
+                    );
+
+            });
+        }
+
+
+        // Sorting
+        switch ($request->get('sort')) {
+
+            case 'price_low':
+
+                $query->orderByRaw(
+                    '(SELECT MIN(COALESCE(sale_price, price))
+                      FROM product_variants
+                      WHERE product_variants.product_id = products.id)'
+                );
+
+                break;
+
+
+            case 'price_high':
+
+                $query->orderByRaw(
+                    '(SELECT MAX(COALESCE(sale_price, price))
+                      FROM product_variants
+                      WHERE product_variants.product_id = products.id)'
+                );
+
+                break;
+
+
+            case 'oldest':
+
+                $query->oldest();
+
+                break;
+
+
+            default:
+
+                $query->latest();
+
+                break;
+        }
+
+
+        $products = $query->paginate(12);
+
+
+        return response()->json([
+            'success' => true,
+
+            'html' => view(
+                'frontend.products.partials.cards',
+                compact('products')
+            )->render(),
+
+            'pagination' => $products->links()->render(),
+        ]);
+    }
+}

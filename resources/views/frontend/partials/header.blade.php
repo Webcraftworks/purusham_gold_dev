@@ -58,13 +58,27 @@
 
                     <li class="nav-item ms-lg-3">
 
-                        <a href="#"
-                           class="btn btn-gold">
+                       <a href="{{ route('products.index') }}" class="btn btn-gold">
 
                             Shop Now
 
                         </a>
 
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a href="{{ route('cart.index') }}"
+                        class="nav-link cart-link position-relative"
+                        aria-label="Shopping Cart">
+
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span class="ms-1">Cart</span>
+
+                            <span class="cart-count badge rounded-pill bg-warning text-dark position-absolute top-0 start-100 translate-middle"
+                                style="{{ ($cartCount ?? 0) > 0 ? '' : 'display:none;' }}">
+                                {{ $cartCount ?? 0 }}
+                            </span>
+                        </a>
                     </li>
 
                 </ul>

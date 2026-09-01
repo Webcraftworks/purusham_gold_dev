@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Frontend\CartController;
+use App\Http\Controllers\Frontend\ProductController as FrontendProductController;
 
 Route::get('/', function () {
     return view('frontend.pages.home');
@@ -94,6 +95,15 @@ Route::delete('/item/{item}', [CartController::class, 'remove'])
 Route::delete('/clear', [CartController::class, 'clear'])
     ->name('clear');
 });
+
+Route::get('/products', [FrontendProductController::class, 'index'])
+    ->name('products.index');
+
+Route::get('/products/data', [FrontendProductController::class, 'data'])
+    ->name('products.data');
+
+Route::get('/products/{product:slug}', [FrontendProductController::class, 'show'])
+    ->name('products.show');
 
 /*
 |--------------------------------------------------------------------------
