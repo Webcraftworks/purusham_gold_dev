@@ -5,30 +5,49 @@
         <div class="container">
 
             {{-- Logo --}}
-            <a class="navbar-brand"
-               href="{{ route('home') }}">
-
+            <a class="navbar-brand" href="{{ route('home') }}">
                 PURUSHAM
-
                 <span>GOLD</span>
-
             </a>
 
 
-            {{-- Mobile Toggle --}}
-            <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#mainNavbar"
-                    aria-controls="mainNavbar"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
+            {{-- MOBILE ACTIONS --}}
+            <div class="mobile-header-actions d-lg-none">
 
-                <span class="navbar-toggler-icon"></span>
+                {{-- Mobile Cart --}}
+                <a href="{{ route('cart.index') }}"
+                   class="mobile-header-cart position-relative"
+                   aria-label="Shopping Cart">
 
-            </button>
+                    <i class="bi bi-cart3"></i>
+
+                    <span
+                        class="mobile-header-cart-count cart-count"
+                        style="{{ ($cartCount ?? 0) > 0 ? '' : 'display:none;' }}"
+                    >
+                        {{ $cartCount ?? 0 }}
+                    </span>
+
+                </a>
 
 
+                {{-- Mobile Menu --}}
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+            </div>
+
+
+            {{-- Desktop / Collapsed Menu --}}
             <div class="collapse navbar-collapse"
                  id="mainNavbar">
 
@@ -37,71 +56,51 @@
 
                     {{-- Home --}}
                     <li class="nav-item">
-
                         <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
                            href="{{ route('home') }}">
-
                             Home
-
                         </a>
-
                     </li>
 
 
                     {{-- About --}}
                     <li class="nav-item">
-
                         <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}"
                            href="{{ route('about') }}">
-
                             About Us
-
                         </a>
-
                     </li>
 
 
                     {{-- How To Order --}}
                     <li class="nav-item">
-
                         <a class="nav-link {{ request()->routeIs('how-to-order') ? 'active' : '' }}"
                            href="{{ route('how-to-order') }}">
-
                             How To Order
-
                         </a>
-
                     </li>
 
 
                     {{-- Contact --}}
                     <li class="nav-item">
-
                         <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
                            href="{{ route('contact') }}">
-
                             Contact
-
                         </a>
-
                     </li>
 
 
                     {{-- Shop --}}
                     <li class="nav-item ms-lg-3">
-
                         <a href="{{ route('products.index') }}"
                            class="btn btn-gold {{ request()->routeIs('products.*') ? 'active' : '' }}">
-
                             Shop Now
-
                         </a>
-
                     </li>
 
 
-                    {{-- Cart --}}
-                    <li class="nav-item ms-lg-3">
+                    {{-- Desktop Cart --}}
+                    <li class="nav-item ms-lg-3 d-none d-lg-block">
 
                         <a href="{{ route('cart.index') }}"
                            class="nav-link cart-link position-relative {{ request()->routeIs('cart.*') ? 'active' : '' }}"
@@ -113,14 +112,11 @@
                                 Cart
                             </span>
 
-
                             <span
                                 class="cart-count badge rounded-pill bg-warning text-dark position-absolute top-0 start-100 translate-middle"
                                 style="{{ ($cartCount ?? 0) > 0 ? '' : 'display:none;' }}"
                             >
-
                                 {{ $cartCount ?? 0 }}
-
                             </span>
 
                         </a>
@@ -128,44 +124,30 @@
                     </li>
 
 
-                    {{-- ================================================= --}}
-                    {{-- GUEST: LOGIN + REGISTER --}}
-                    {{-- ================================================= --}}
-
+                    {{-- Guest --}}
                     @guest('web')
 
                         {{-- Login --}}
                         <li class="nav-item ms-lg-2">
-
                             <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}"
                                href="{{ route('login') }}">
-
                                 Login
-
                             </a>
-
                         </li>
 
 
                         {{-- Register --}}
                         <li class="nav-item">
-
                             <a class="nav-link {{ request()->routeIs('register') ? 'active' : '' }}"
                                href="{{ route('register') }}">
-
                                 Register
-
                             </a>
-
                         </li>
 
                     @endguest
 
 
-                    {{-- ================================================= --}}
-                    {{-- LOGGED IN CUSTOMER: ACCOUNT + LOGOUT --}}
-                    {{-- ================================================= --}}
-
+                    {{-- Logged In Customer --}}
                     @auth('web')
 
                         {{-- Account --}}
@@ -194,9 +176,7 @@
 
                                 <button type="submit"
                                         class="nav-link logout-btn">
-
                                     Logout
-
                                 </button>
 
                             </form>

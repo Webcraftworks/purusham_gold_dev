@@ -573,26 +573,43 @@ class CheckoutService
 
     public function createRazorpayOrder(
         int $userId,
-        string $couponCode = ''
+        string $couponCode = '',
+        string $paymentMethod = 'razorpay'
     ): array {
         $summary = $this->summary(
             userId: $userId,
             couponCode: $couponCode !== '' ? $couponCode : null
         );
 
-        $totalAmount = (float) $summary['total_amount'];
+        if ($paymentMethod === 'cod') {
+            if (! $summary['cod_available']) {
+                throw new RuntimeException(
+                    $summary['cod_message']
+                    ?: 'Cash on Delivery is not available for this order.'
+                );
+            }
 
-        if ($totalAmount <= 0) {
-            throw new RuntimeException('Invalid checkout amount.');
+            $paymentAmount = (float) $summary['cod_advance_amount'];
+
+            if ($paymentAmount <= 0) {
+                throw new RuntimeException('Invalid COD advance amount.');
+            }
+        } else {
+            $paymentAmount = (float) $summary['total_amount'];
+
+            if ($paymentAmount <= 0) {
+                throw new RuntimeException('Invalid checkout amount.');
+            }
         }
 
         $receipt = 'PG-' . now()->format('YmdHis') . '-' . $userId;
 
         $razorpayOrder = $this->razorpayService->createOrder(
-            amount: $totalAmount,
+            amount: $paymentAmount,
             receipt: $receipt,
             notes: [
                 'user_id' => (string) $userId,
+                'payment_method' => $paymentMethod,
                 'coupon_code' => (string) ($summary['coupon_code'] ?? ''),
             ]
         );
@@ -600,14 +617,21 @@ class CheckoutService
         return [
             'success' => true,
             'razorpay_order_id' => $razorpayOrder->id,
-            'amount' => $totalAmount,
+            'amount' => $paymentAmount,
             'currency' => 'INR',
             'key' => config('services.razorpay.key'),
+
+            'payment_method' => $paymentMethod,
 
             'subtotal' => (float) $summary['subtotal'],
             'discount' => (float) $summary['discount'],
             'shipping_amount' => (float) $summary['shipping_amount'],
-            'total_amount' => $totalAmount,
+            'total_amount' => (float) $summary['total_amount'],
+
+            'cod_available' => (bool) $summary['cod_available'],
+            'cod_advance_amount' => (float) $summary['cod_advance_amount'],
+            'cod_amount' => (float) $summary['cod_amount'],
+
             'coupon_code' => $summary['coupon_code'],
         ];
     }

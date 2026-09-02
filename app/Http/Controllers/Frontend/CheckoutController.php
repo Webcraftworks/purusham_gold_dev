@@ -222,6 +222,7 @@ class CheckoutController extends Controller
                 'string',
                 'max:100',
             ],
+            'payment_method' => ['required', 'in:razorpay,cod'],
         ]);
 
         try {
@@ -229,10 +230,13 @@ class CheckoutController extends Controller
              * Razorpay is NOT placed through this endpoint.
              * First create Razorpay order, then verify payment.
              */
-            if ($validated['payment_method'] === 'razorpay') {
+            if (
+                $validated['payment_method'] === 'razorpay' ||
+                $validated['payment_method'] === 'cod'
+            ) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Please continue with Razorpay payment.',
+                    'message' => 'Please continue with payment.',
                     'use_razorpay' => true,
                 ], 422);
             }
@@ -273,14 +277,15 @@ class CheckoutController extends Controller
      */
     public function createRazorpayOrder(Request $request): JsonResponse
     {
-        $validated = $request->validate([
+       $validated = $request->validate([
             'coupon_code' => ['nullable', 'string', 'max:100'],
+            'payment_method' => ['required', 'in:razorpay,cod'],
         ]);
-
         try {
             $result = $this->checkoutService->createRazorpayOrder(
                 userId: (int) Auth::guard('web')->id(),
-                couponCode: trim($validated['coupon_code'] ?? '')
+                couponCode: trim($validated['coupon_code'] ?? ''),
+                paymentMethod: $validated['payment_method']
             );
 
             $request->session()->put('razorpay_checkout', [
@@ -288,6 +293,7 @@ class CheckoutController extends Controller
                 'razorpay_order_id' => $result['razorpay_order_id'],
                 'amount' => (float) $result['amount'],
                 'coupon_code' => $result['coupon_code'] ?? null,
+                'payment_method' => $validated['payment_method'],
             ]);
 
             return response()->json($result);
@@ -313,6 +319,7 @@ class CheckoutController extends Controller
             'razorpay_order_id' => ['required', 'string', 'max:255'],
             'razorpay_payment_id' => ['required', 'string', 'max:255'],
             'razorpay_signature' => ['required', 'string', 'max:255'],
+            'payment_method' => ['required', 'in:razorpay,cod'],
 
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:255'],
@@ -481,14 +488,28 @@ class CheckoutController extends Controller
                     : null
             );
 
-            $expectedAmount = (int) round(
-                ((float) $summary['total_amount']) * 100
-            );
+            if ($validated['payment_method'] === 'cod') {
+                if (! $summary['cod_available']) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => $summary['cod_message']
+                            ?: 'Cash on Delivery is not available.',
+                    ], 422);
+                }
+
+                $expectedAmount = (int) round(
+                    ((float) $summary['cod_advance_amount']) * 100
+                );
+            } else {
+                $expectedAmount = (int) round(
+                    ((float) $summary['total_amount']) * 100
+                );
+            }
 
             if ($paymentAmount !== $expectedAmount) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Payment amount does not match the current order total.',
+                    'message' => 'Payment amount does not match the current checkout amount.',
                 ], 422);
             }
 
@@ -511,7 +532,7 @@ class CheckoutController extends Controller
                     'pincode' => $validated['pincode'],
                     'country' => $validated['country'],
                     'order_notes' => $validated['order_notes'] ?? '',
-                    'payment_method' => 'razorpay',
+                   'payment_method' => $validated['payment_method'],
                     'coupon_code' => $couponCode !== ''
                         ? $couponCode
                         : null,

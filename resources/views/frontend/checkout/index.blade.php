@@ -687,13 +687,15 @@
 let appliedCoupon = null;
 function openRazorpayCheckout() {
     const couponCode = appliedCoupon || '';
-
+    const paymentMethod =
+        $('input[name="payment_method"]:checked').val();
     $.ajax({
         url: "{{ route('checkout.create-razorpay-order') }}",
         type: "POST",
         data: {
             _token: "{{ csrf_token() }}",
-            coupon_code: couponCode
+            coupon_code: couponCode,
+            payment_method: paymentMethod
         },
         success: function (response) {
 
@@ -756,11 +758,14 @@ function openRazorpayCheckout() {
         },
 
         error: function (xhr) {
-            const message =
-                xhr.responseJSON?.message ||
-                'Unable to create Razorpay order.';
+            console.log('CREATE RAZORPAY ERROR:', xhr.status);
+            console.log('RESPONSE:', xhr.responseJSON);
+            console.log('RAW:', xhr.responseText);
 
-            showToast(message, 'error');
+            showCheckoutError(
+                xhr.responseJSON?.message ||
+                'Unable to create Razorpay order.'
+            );
         }
     });
 }
@@ -780,6 +785,9 @@ function verifyRazorpayPayment(paymentResponse) {
             razorpay_payment_id:
                 paymentResponse.razorpay_payment_id,
 
+            payment_method:
+            $('input[name="payment_method"]:checked').val(),
+    
             razorpay_signature:
                 paymentResponse.razorpay_signature,
 
@@ -1581,7 +1589,10 @@ $(document).ready(function () {
            RAZORPAY
         ===================================================== */
 
-        if (paymentMethod === 'razorpay') {
+        if (
+            paymentMethod === 'razorpay' ||
+            paymentMethod === 'cod'
+        ) {
             openRazorpayCheckout();
             return;
         }

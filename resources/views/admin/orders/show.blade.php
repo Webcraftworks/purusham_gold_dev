@@ -367,7 +367,11 @@
                     <div>
                         <span>Payment Status</span>
                         <strong>
-                            {{ ucfirst($order->payment_status ?? '-') }}
+                            @if($order->payment_method === 'cod' && ($order->advance_amount ?? 0) > 0)
+                                Advance Paid
+                            @else
+                                {{ ucfirst($order->payment_status ?? '-') }}
+                            @endif
                         </strong>
                     </div>
 
@@ -398,57 +402,103 @@
             </div>
 
 
-            {{-- Amount --}}
-            <div class="admin-card mb-4">
-                <div class="admin-section-title">
-                    <h5>Order Summary</h5>
-                </div>
+           {{-- Amount --}}
+<div class="admin-card mb-4">
 
-                <div class="order-summary">
+    <div class="admin-section-title">
+        <h5>Order Summary</h5>
+    </div>
 
-                    <div>
-                        <span>Subtotal</span>
-                        <strong>
-                            ₹{{ number_format($order->subtotal ?? 0, 2) }}
-                        </strong>
-                    </div>
+    <div class="order-summary">
 
-                    @if($order->discount_amount > 0)
-                        <div>
-                            <span>
-                                Discount
-                                @if($order->coupon_code)
-                                    <small>
-                                        ({{ $order->coupon_code }})
-                                    </small>
-                                @endif
-                            </span>
+        <div>
+            <span>Subtotal</span>
 
-                            <strong>
-                                - ₹{{ number_format($order->discount_amount, 2) }}
-                            </strong>
-                        </div>
+            <strong>
+                ₹{{ number_format($order->subtotal ?? 0, 2) }}
+            </strong>
+        </div>
+
+        @if($order->discount_amount > 0)
+
+            <div>
+
+                <span>
+                    Discount
+
+                    @if($order->coupon_code)
+                        <small>
+                            ({{ $order->coupon_code }})
+                        </small>
                     @endif
 
-                    <div>
-                        <span>Shipping</span>
-                        <strong>
-                            ₹{{ number_format($order->shipping_amount ?? 0, 2) }}
-                        </strong>
-                    </div>
+                </span>
 
-                    <hr>
+                <strong>
+                    - ₹{{ number_format($order->discount_amount, 2) }}
+                </strong>
 
-                    <div class="total-row">
-                        <span>Total</span>
-
-                        <strong>
-                            ₹{{ number_format($order->total_amount ?? 0, 2) }}
-                        </strong>
-                    </div>
-
-                </div>
             </div>
+
+        @endif
+
+        <div>
+
+            <span>
+                Shipping
+            </span>
+
+            <strong>
+                ₹{{ number_format($order->shipping_amount ?? 0, 2) }}
+            </strong>
+
+        </div>
+
+        <hr>
+
+        <div class="total-row">
+
+            <span>
+                Order Total
+            </span>
+
+            <strong>
+                ₹{{ number_format($order->total_amount ?? 0, 2) }}
+            </strong>
+
+        </div>
+
+        @if($order->payment_method === 'cod')
+
+            <div class="cod-payment-breakup">
+
+                <div>
+                    <span>
+                        Advance Paid
+                    </span>
+
+                    <strong class="text-success">
+                        ₹{{ number_format($order->advance_amount ?? 0, 2) }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>
+                        Remaining COD
+                    </span>
+
+                    <strong>
+                        ₹{{ number_format($order->cod_amount ?? 0, 2) }}
+                    </strong>
+                </div>
+
+            </div>
+
+        @endif
+
+    </div>
+
+</div>
 
 
             {{-- Shipping Label --}}

@@ -15,7 +15,9 @@ class ProductController extends Controller
             'images',
             'reviews' => function ($query) {
                 $query->where('is_approved', true)
-                    ->latest();
+                    ->latest()
+                    ->take(3)
+                    ->get();
             },
         ]);
 

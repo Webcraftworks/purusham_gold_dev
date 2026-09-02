@@ -34,9 +34,10 @@ return new class extends Migration
             $table->text('review');
 
             $table->enum('source', [
-                'customer',
+                'website',
+                'google',
                 'admin',
-            ])->default('customer');
+            ])->default('website');
 
             $table->boolean('is_approved')
                 ->default(false);

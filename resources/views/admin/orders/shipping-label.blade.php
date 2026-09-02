@@ -320,63 +320,81 @@
 
     </div>
 
-    <div class="amount-box">
+   <div class="amount-box">
+
+    <div class="amount-row">
+
+        <span>
+            Payment Method
+        </span>
+
+        <strong>
+            {{ strtoupper($order->payment_method ?? '-') }}
+        </strong>
+
+    </div>
+
+    <div class="amount-row">
+
+        <span>
+            Order Total
+        </span>
+
+        <strong>
+            ₹{{ number_format($order->total_amount ?? 0, 2) }}
+        </strong>
+
+    </div>
+
+    @if($order->payment_method === 'cod')
 
         <div class="amount-row">
 
             <span>
-                Payment Method
+                Advance Paid
             </span>
 
             <strong>
-                {{ strtoupper($order->payment_method) }}
+                ₹{{ number_format($order->advance_amount ?? 0, 2) }}
             </strong>
 
         </div>
 
-        @if($order->payment_method === 'cod')
+        <div class="amount-row">
 
-            <div class="amount-row">
+            <span>
+                Remaining COD
+            </span>
 
-                <span>
-                    Advance Paid
-                </span>
+            <strong>
+                ₹{{ number_format($order->cod_amount ?? 0, 2) }}
+            </strong>
 
-                <strong>
-                    ₹{{ number_format($order->advance_amount ?? 0, 2) }}
-                </strong>
+        </div>
 
-            </div>
+        <div class="cod-note">
+            ADVANCE PAID — COLLECT
+            ₹{{ number_format($order->cod_amount ?? 0, 2) }}
+            ON DELIVERY
+        </div>
 
-            <div class="amount-row total">
+    @else
 
-                <span>
-                    COD Amount to Collect
-                </span>
+        <div class="amount-row total">
 
-                <strong>
-                    ₹{{ number_format($order->cod_amount ?? 0, 2) }}
-                </strong>
+            <span>
+                Paid Amount
+            </span>
 
-            </div>
+            <strong>
+                ₹{{ number_format($order->total_amount ?? 0, 2) }}
+            </strong>
 
-        @else
+        </div>
 
-            <div class="amount-row total">
+    @endif
 
-                <span>
-                    Paid Amount
-                </span>
-
-                <strong>
-                    ₹{{ number_format($order->total_amount ?? 0, 2) }}
-                </strong>
-
-            </div>
-
-        @endif
-
-    </div>
+</div>
 
     <div class="footer">
 

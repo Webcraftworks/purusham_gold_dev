@@ -18,10 +18,10 @@ use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Admin\ShippingLabelController;
 use App\Http\Controllers\Frontend\PageController;
 
-Route::get('/', function () {
-    return view('frontend.pages.home');
-})->name('home');
+use App\Http\Controllers\Frontend\HomeController;
 
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 Route::middleware('guest')->group(function () {
     Route::get('/auth/google', [
         AuthController::class,
