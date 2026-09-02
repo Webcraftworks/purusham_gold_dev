@@ -12,16 +12,14 @@ class ShippingLabel extends Model
         'label_number',
         'courier_name',
         'tracking_number',
-        'shipping_date',
-        'label_file',
         'status',
+        'generated_at',
     ];
 
     protected function casts(): array
     {
         return [
-            'shipping_date' => 'datetime',
-            'status' => 'boolean',
+            'generated_at' => 'datetime',
         ];
     }
 

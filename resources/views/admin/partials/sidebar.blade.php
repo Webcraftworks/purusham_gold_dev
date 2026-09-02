@@ -40,6 +40,13 @@
             Products
 
         </a>
+       <a href="{{ route('admin.coupons.index') }}"
+           class="sidebar-link">
+
+            <i class="bi bi-ticket-perforated"></i>
+            Coupons
+
+        </a>
 
 
         <a href="#"

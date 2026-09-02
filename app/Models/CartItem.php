@@ -10,9 +10,10 @@ class CartItem extends Model
     protected $fillable = [
         'cart_id',
         'product_id',
-        'variant_id',
+        'product_variant_id',
         'quantity',
         'price',
+        'unit_price',
     ];
 
     protected function casts(): array
@@ -20,6 +21,7 @@ class CartItem extends Model
         return [
             'quantity' => 'integer',
             'price' => 'decimal:2',
+            'unit_price' => 'decimal:2',
         ];
     }
 
@@ -35,6 +37,9 @@ class CartItem extends Model
 
     public function variant(): BelongsTo
     {
-        return $this->belongsTo(ProductVariant::class);
+        return $this->belongsTo(
+            ProductVariant::class,
+            'product_variant_id'
+        );
     }
 }

@@ -265,6 +265,153 @@
 
                 @endif
 
+
+                <section class="product-reviews mt-5">
+
+                    <div class="reviews-header mb-4">
+
+                        <span class="section-subtitle">
+                            CUSTOMER REVIEWS
+                        </span>
+
+                        <h2 class="section-title">
+                            Reviews & Ratings
+                        </h2>
+
+                    </div>
+
+
+                    {{-- Average Rating --}}
+                    <div class="review-summary mb-5">
+
+                        <div class="rating-number">
+                            {{ number_format($averageRating, 1) }}
+                        </div>
+
+                        <div>
+                            <div class="rating-stars">
+                                @for($i = 1; $i <= 5; $i++)
+                                    {{ $i <= round($averageRating) ? '★' : '☆' }}
+                                @endfor
+                            </div>
+
+                            <small>
+                                {{ $product->reviews->count() }} reviews
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    {{-- Review List --}}
+                    <div class="review-list">
+
+                        @forelse($product->reviews as $review)
+
+                            <div class="review-item mb-4">
+
+                                <div class="review-top">
+
+                                    <strong>
+                                        {{ $review->name }}
+                                    </strong>
+
+                                    <span class="review-stars">
+                                        @for($i = 1; $i <= 5; $i++)
+                                            {{ $i <= $review->rating ? '★' : '☆' }}
+                                        @endfor
+                                    </span>
+
+                                </div>
+
+                                <p class="mt-2 mb-0">
+                                    {{ $review->review }}
+                                </p>
+
+                            </div>
+
+                        @empty
+
+                            <p class="text-muted">
+                                No reviews yet. Be the first to review this product.
+                            </p>
+
+                        @endforelse
+
+                    </div>
+
+
+                        {{-- Review Form --}}
+                        @auth
+
+                            <div class="review-form mt-5">
+
+                                <h3>
+                                    Write a Review
+                                </h3>
+
+                                <form id="reviewForm">
+
+                                    @csrf
+
+                                    <div class="mb-3">
+
+                                        <label class="form-label">
+                                            Rating
+                                        </label>
+
+                                        <select name="rating" class="form-select" required>
+                                            <option value="">Select Rating</option>
+                                            <option value="5">★★★★★ — Excellent</option>
+                                            <option value="4">★★★★ — Very Good</option>
+                                            <option value="3">★★★ — Good</option>
+                                            <option value="2">★★ — Fair</option>
+                                            <option value="1">★ — Poor</option>
+                                        </select>
+
+                                    </div>
+
+                                    <div class="mb-3">
+
+                                        <label class="form-label">
+                                            Your Review
+                                        </label>
+
+                                        <textarea
+                                            name="review"
+                                            class="form-control"
+                                            rows="5"
+                                            required
+                                        ></textarea>
+
+                                    </div>
+
+                                    <button type="submit" class="btn btn-gold">
+                                        Submit Review
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        @else
+
+                            <div class="review-login-box mt-5">
+
+                                <p>
+                                    Please login to write a review.
+                                </p>
+
+                                <a href="{{ route('login') }}" class="btn btn-gold">
+                                    Login to Review
+                                </a>
+
+                            </div>
+
+                        @endauth
+
+                    </section>
+
             </div>
 
         </div>
@@ -280,74 +427,83 @@
 
 $(document).ready(function () {
 
-    let selectedVariant =
-        $('#variantOptions .variant-option.active');
+    let selectedVariant = null;
 
 
-    // -----------------------------------------
-    // Variant Selection
-    // -----------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Select Variant
+    |--------------------------------------------------------------------------
+    */
 
-    $(document).on(
-        'click',
-        '.variant-option',
-        function () {
+    $(document).on('click', '.variant-btn', function () {
 
-            $('.variant-option')
-                .removeClass('active');
+        $('.variant-btn').removeClass('active');
 
-            $(this)
-                .addClass('active');
+        $(this).addClass('active');
 
-            selectedVariant = $(this);
+        selectedVariant = $(this);
 
-            updateVariantData();
-        }
-    );
+        updateVariantData();
+    });
 
 
-    // -----------------------------------------
-    // Update Variant Data
-    // -----------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Update Variant Data
+    |--------------------------------------------------------------------------
+    */
 
     function updateVariantData() {
 
-        if (!selectedVariant.length) {
+        if (!selectedVariant || !selectedVariant.length) {
             return;
         }
 
+
         const price =
-            parseFloat(
-                selectedVariant.data('price')
-            ) || 0;
+            parseFloat(selectedVariant.data('price')) || 0;
 
         const stock =
-            parseInt(
-                selectedVariant.data('stock')
-            ) || 0;
+            parseInt(selectedVariant.data('stock')) || 0;
 
         const cod =
-            parseInt(
-                selectedVariant.data('cod')
-            ) || 0;
+            parseInt(selectedVariant.data('cod')) === 1;
 
         const advance =
-            parseFloat(
-                selectedVariant.data('advance')
-            ) || 0;
+            parseFloat(selectedVariant.data('advance')) || 0;
 
+
+        /*
+        |--------------------------------------------------------------------------
+        | Price
+        |--------------------------------------------------------------------------
+        */
 
         $('#productPrice').text(
             '₹' + price.toLocaleString('en-IN', {
-                minimumFractionDigits: 2
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
             })
         );
 
+
+        /*
+        |--------------------------------------------------------------------------
+        | Quantity
+        |--------------------------------------------------------------------------
+        */
 
         $('#productQuantity')
             .attr('max', stock)
             .val(1);
 
+
+        /*
+        |--------------------------------------------------------------------------
+        | Stock
+        |--------------------------------------------------------------------------
+        */
 
         if (stock > 0) {
 
@@ -373,10 +529,15 @@ $(document).ready(function () {
         }
 
 
+        /*
+        |--------------------------------------------------------------------------
+        | COD
+        |--------------------------------------------------------------------------
+        */
+
         if (cod) {
 
-            let codText =
-                'Cash on Delivery available';
+            let codText = 'Cash on Delivery available';
 
             if (advance > 0) {
 
@@ -401,56 +562,88 @@ $(document).ready(function () {
     }
 
 
-    // -----------------------------------------
-    // Quantity Minus
-    // -----------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Quantity Minus
+    |--------------------------------------------------------------------------
+    */
 
     $('#qtyMinus').on('click', function () {
 
-        let input =
-            $('#productQuantity');
+        const input = $('#productQuantity');
 
         let quantity =
             parseInt(input.val()) || 1;
 
         if (quantity > 1) {
+
             input.val(quantity - 1);
         }
-
     });
 
 
-    // -----------------------------------------
-    // Quantity Plus
-    // -----------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Quantity Plus
+    |--------------------------------------------------------------------------
+    */
 
     $('#qtyPlus').on('click', function () {
 
-        let input =
-            $('#productQuantity');
+        const input = $('#productQuantity');
 
         let quantity =
             parseInt(input.val()) || 1;
 
-        let max =
+        const max =
             parseInt(input.attr('max')) || 0;
 
-        if (quantity < max) {
+        if (max > 0 && quantity < max) {
+
             input.val(quantity + 1);
         }
-
     });
 
 
-    // -----------------------------------------
-    // Add To Cart
-    // -----------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Quantity Manual Input
+    |--------------------------------------------------------------------------
+    */
+
+    $('#productQuantity').on('input', function () {
+
+        let quantity =
+            parseInt($(this).val()) || 1;
+
+        const max =
+            parseInt($(this).attr('max')) || 0;
+
+
+        if (quantity < 1) {
+            quantity = 1;
+        }
+
+        if (max > 0 && quantity > max) {
+            quantity = max;
+        }
+
+        $(this).val(quantity);
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Add To Cart
+    |--------------------------------------------------------------------------
+    */
 
     $('#addToCartBtn').on('click', function () {
 
         const button = $(this);
 
-        if (!selectedVariant.length) {
+
+        if (!selectedVariant || !selectedVariant.length) {
 
             showToast(
                 'error',
@@ -461,11 +654,11 @@ $(document).ready(function () {
         }
 
 
-        const variantId =
-            selectedVariant.data('variant-id');
-
         const productId =
             button.data('product-id');
+
+        const variantId =
+            selectedVariant.data('variant-id');
 
         const quantity =
             parseInt(
@@ -476,6 +669,17 @@ $(document).ready(function () {
             parseInt(
                 selectedVariant.data('stock')
             ) || 0;
+
+
+        if (!variantId) {
+
+            showToast(
+                'error',
+                'Invalid product variant.'
+            );
+
+            return;
+        }
 
 
         if (stock <= 0) {
@@ -521,6 +725,7 @@ $(document).ready(function () {
                     quantity
             },
 
+
             beforeSend: function () {
 
                 button
@@ -529,6 +734,7 @@ $(document).ready(function () {
                         '<span class="spinner-border spinner-border-sm me-1"></span> Adding...'
                     );
             },
+
 
             success: function (response) {
 
@@ -550,24 +756,45 @@ $(document).ready(function () {
                 );
 
 
-                // Update header cart count
-                $('.cart-count')
-                    .text(response.cart_count)
-                    .removeClass('d-none');
+                /*
+                | Header Cart Count
+                */
 
+                if (
+                    typeof response.cart_count !== 'undefined'
+                ) {
+
+                    $('.cart-count')
+                        .text(response.cart_count)
+                        .toggle(response.cart_count > 0);
+                }
             },
 
+
             error: function (xhr) {
+
+                if (xhr.status === 401) {
+
+                    showToast(
+                        'error',
+                        xhr.responseJSON?.message ||
+                        'Please login to add products to your cart.'
+                    );
+
+                    return;
+                }
 
                 let message =
                     'Unable to add product to cart.';
 
+
                 if (xhr.responseJSON?.errors) {
 
-                    message = Object
-                        .values(xhr.responseJSON.errors)
-                        .flat()
-                        .join('<br>');
+                    message =
+                        Object
+                            .values(xhr.responseJSON.errors)
+                            .flat()
+                            .join('<br>');
 
                 } else if (xhr.responseJSON?.message) {
 
@@ -575,11 +802,13 @@ $(document).ready(function () {
                         xhr.responseJSON.message;
                 }
 
+
                 showToast(
                     'error',
                     message
                 );
             },
+
 
             complete: function () {
 
@@ -595,86 +824,119 @@ $(document).ready(function () {
     });
 
 
-    // -----------------------------------------
-    // Product Thumbnail
-    // -----------------------------------------
+    /*
+    |--------------------------------------------------------------------------
+    | Product Thumbnail
+    |--------------------------------------------------------------------------
+    */
 
-    $(document).on(
-        'click',
-        '.product-thumb',
-        function () {
+    $(document).on('click', '.product-thumb', function () {
 
-            const image =
-                $(this).data('image');
+        const image =
+            $(this).data('image');
 
-            $('#mainProductImage')
-                .attr('src', image);
-        }
-    );
+        $('#mainProductImage')
+            .attr('src', image);
+    });
 
 
-    // Initial variant data
-    updateVariantData();
+    /*
+    |--------------------------------------------------------------------------
+    | Initial Variant
+    |--------------------------------------------------------------------------
+    */
 
-});
-$(document).on('click', '.variant-btn', function () {
+    const firstVariant =
+        $('#variantOptions .variant-btn').first();
 
-    $('.variant-btn').removeClass('active');
 
-    $(this).addClass('active');
+    if (firstVariant.length) {
 
-    const variantId = $(this).data('variant-id');
-    const price = parseFloat($(this).data('price')) || 0;
-    const stock = parseInt($(this).data('stock')) || 0;
-    const codAvailable = parseInt($(this).data('cod')) === 1;
-    const advance = parseFloat($(this).data('advance')) || 0;
+        firstVariant.trigger('click');
 
-    $('#selectedVariantId').val(variantId);
-
-    $('#productPrice').text(
-        '₹' + price.toLocaleString('en-IN', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        })
-    );
-
-    if (stock > 0) {
-
-        $('#stockInfo')
-            .text(stock + ' in stock')
-            .removeClass('text-danger')
-            .addClass('text-success');
-
-        $('#quantity').attr('max', stock);
-
-        $('#addToCartBtn')
-            .prop('disabled', false);
-
-    } else {
-
-        $('#stockInfo')
-            .text('Out of stock')
-            .removeClass('text-success')
-            .addClass('text-danger');
-
-        $('#addToCartBtn')
-            .prop('disabled', true);
     }
 
 
-    if (codAvailable) {
+    /*
+    |--------------------------------------------------------------------------
+    | Review Form
+    |--------------------------------------------------------------------------
+    */
 
-        $('#codInfo').html(
-            'COD Available — Advance ₹' +
-            advance.toLocaleString('en-IN')
-        );
+    $(document).on('submit', '#reviewForm', function (e) {
 
-    } else {
+        e.preventDefault();
 
-        $('#codInfo').html(
-            'COD not available for this variant.'
-        );
-    }
+
+        const form = $(this);
+
+        const button =
+            form.find('button[type="submit"]');
+
+
+        button.prop('disabled', true);
+
+
+        $.ajax({
+
+            url:
+                "{{ route('products.reviews.store', $product) }}",
+
+            type: "POST",
+
+            data:
+                form.serialize(),
+
+
+            success: function (response) {
+
+                if (response.success) {
+
+                    toastr.success(
+                        response.message
+                    );
+
+                    form[0].reset();
+                }
+            },
+
+
+            error: function (xhr) {
+
+                if (
+                    xhr.status === 422 &&
+                    xhr.responseJSON?.errors
+                ) {
+
+                    $.each(
+                        xhr.responseJSON.errors,
+                        function (field, messages) {
+
+                            toastr.error(messages[0]);
+                        }
+                    );
+
+                } else {
+
+                    toastr.error(
+                        xhr.responseJSON?.message ||
+                        'Unable to submit review.'
+                    );
+                }
+            },
+
+
+            complete: function () {
+
+                button.prop(
+                    'disabled',
+                    false
+                );
+            }
+
+        });
+
+    });
 
 });
 

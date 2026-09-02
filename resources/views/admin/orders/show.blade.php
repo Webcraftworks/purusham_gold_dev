@@ -123,11 +123,11 @@
                                 </td>
 
                                 <td>
-                                    {{ $item->variant_weight ?? '-' }}
+                                    {{ $item->weight ?? '-' }}
                                 </td>
 
                                 <td>
-                                    ₹{{ number_format($item->price, 2) }}
+                                   ₹{{ number_format($item->unit_price ?? 0, 2) }}}
                                 </td>
 
                                 <td>
@@ -136,7 +136,7 @@
 
                                 <td>
                                     <strong>
-                                        ₹{{ number_format($item->total, 2) }}
+                                        ₹{{ number_format($item->total_price ?? 0, 2) }}
                                     </strong>
                                 </td>
 
@@ -212,76 +212,66 @@
 
 
             {{-- Shipping Address --}}
-            <div class="admin-card mb-4">
+            {{-- Shipping Address --}}
+<div class="admin-card mb-4">
+    <div class="admin-section-title">
+        <h5>Shipping Address</h5>
+    </div>
 
-                <div class="admin-section-title">
-                    <h5>Shipping Address</h5>
-                </div>
+    <div class="address-box">
 
-                @if($order->address)
+        <strong>
+            {{ $order->customer_name ?? '-' }}
+            {{ $order->customer_email ?? '-' }}
+            {{ $order->customer_email ?? '-' }}
+        </strong>
 
-                    <div class="address-box">
+        <br>
 
-                        <strong>
-                            {{ $order->address->name }}
-                        </strong>
+        {{ $order->shipping_address ?? '-' }}
 
-                        <br>
+        @if($order->shipping_landmark)
+            <br>
+            <strong>Landmark:</strong>
+            {{ $order->shipping_landmark }}
+        @endif
 
-                        {{ $order->address->address }}
+        <br>
 
-                        @if($order->address->address_line_2)
-                            <br>
-                            {{ $order->address->address_line_2 }}
-                        @endif
+        {{ $order->shipping_city ?? '-' }},
+        {{ $order->shipping_state ?? '-' }}
+        -
+        {{ $order->shipping_pincode ?? '-' }}
 
-                        <br>
+        <br>
 
-                        {{ $order->address->city }},
-                        {{ $order->address->state }}
-                        -
-                        {{ $order->address->pincode }}
+        {{ $order->shipping_country ?? 'India' }}
 
-                        <br>
+        <br><br>
 
-                        {{ $order->address->country ?? 'India' }}
+        <strong>Mobile:</strong>
+        {{ $order->customer_mobile ?? '-' }}
 
-                        <br><br>
+        <br>
 
-                        <strong>
-                            Mobile:
-                        </strong>
+        <strong>Email:</strong>
+        {{ $order->customer_email ?? '-' }}
 
-                        {{ $order->address->mobile }}
-
-                    </div>
-
-                @else
-
-                    <p class="text-muted mb-0">
-                        Shipping address not available.
-                    </p>
-
-                @endif
-
-            </div>
+    </div>
+</div>
 
 
             {{-- Order Notes --}}
-            @if($order->notes)
-
+            @if($order->admin_note)
                 <div class="admin-card mb-4">
-
                     <div class="admin-section-title">
                         <h5>Order Notes</h5>
                     </div>
 
                     <p class="mb-0">
-                        {{ $order->notes }}
+                        {{ $order->admin_note }}
                     </p>
-
                 </div>
-
             @endif
 
         </div>
@@ -410,7 +400,6 @@
 
             {{-- Amount --}}
             <div class="admin-card mb-4">
-
                 <div class="admin-section-title">
                     <h5>Order Summary</h5>
                 </div>
@@ -420,57 +409,45 @@
                     <div>
                         <span>Subtotal</span>
                         <strong>
-                            ₹{{ number_format($order->subtotal, 2) }}
+                            ₹{{ number_format($order->subtotal ?? 0, 2) }}
                         </strong>
                     </div>
 
-                    <div>
-                        <span>Discount</span>
-                        <strong>
-                            - ₹{{ number_format($order->discount ?? 0, 2) }}
-                        </strong>
-                    </div>
-
-                    @if($order->coupon_code)
-
+                    @if($order->discount_amount > 0)
                         <div>
                             <span>
-                                Coupon
-                                <small>
-                                    ({{ $order->coupon_code }})
-                                </small>
+                                Discount
+                                @if($order->coupon_code)
+                                    <small>
+                                        ({{ $order->coupon_code }})
+                                    </small>
+                                @endif
                             </span>
 
                             <strong>
-                                - ₹{{ number_format($order->coupon_discount ?? 0, 2) }}
+                                - ₹{{ number_format($order->discount_amount, 2) }}
                             </strong>
                         </div>
-
                     @endif
 
                     <div>
                         <span>Shipping</span>
                         <strong>
-                            ₹{{ number_format($order->shipping_charge ?? 0, 2) }}
+                            ₹{{ number_format($order->shipping_amount ?? 0, 2) }}
                         </strong>
                     </div>
 
                     <hr>
 
                     <div class="total-row">
-
-                        <span>
-                            Total
-                        </span>
+                        <span>Total</span>
 
                         <strong>
-                            ₹{{ number_format($order->total_amount, 2) }}
+                            ₹{{ number_format($order->total_amount ?? 0, 2) }}
                         </strong>
-
                     </div>
 
                 </div>
-
             </div>
 
 
@@ -480,7 +457,16 @@
                 <div class="admin-section-title">
                     <h5>Shipping</h5>
                 </div>
+                <div class="mb-3">
+                    <button
+                        type="button"
+                        id="generateShippingLabelBtn"
+                        class="btn btn-gold w-100"
+                    >
+                        Generate Shipping Label
+                    </button>
 
+                </div>
                 @if($order->shippingLabel)
 
                     <div class="payment-detail">
@@ -507,6 +493,17 @@
                         Shipping label has not been generated yet.
                     </p>
 
+                @endif
+                @if($order->shippingLabel)
+                    <div class="mt-3">
+                        <a
+                            href="{{ route('admin.orders.shipping-label.print', $order) }}"
+                            target="_blank"
+                            class="btn btn-gold"
+                        >
+                            🖨 Print / Download Label
+                        </a>
+                    </div>
                 @endif
 
             </div>
@@ -737,6 +734,94 @@ $(document).ready(function () {
         );
     }
 
+});
+$('#generateShippingLabelBtn').on('click', function () {
+
+    const button = $(this);
+
+    $.ajax({
+        url: "{{ route('admin.orders.shipping-label.generate', $order) }}",
+        type: "POST",
+
+        data: {
+            _token: "{{ csrf_token() }}",
+
+            courier_name: prompt(
+                'Courier name:',
+                ''
+            ),
+
+            tracking_number: prompt(
+                'Tracking number:',
+                ''
+            ),
+
+            shipping_date: new Date()
+                .toISOString()
+                .slice(0, 10)
+        },
+
+        beforeSend: function () {
+            button
+                .prop('disabled', true)
+                .text('Generating...');
+        },
+
+        success: function (response) {
+
+            if (! response.success) {
+                showToast(
+                    'error',
+                    response.message ||
+                    'Unable to generate shipping label.'
+                );
+
+                return;
+            }
+
+            showToast(
+                'success',
+                response.message
+            );
+
+            setTimeout(function () {
+                window.open(
+                    response.print_url,
+                    '_blank'
+                );
+
+                window.location.reload();
+
+            }, 500);
+        },
+
+        error: function (xhr) {
+
+            let message =
+                'Unable to generate shipping label.';
+
+            if (xhr.responseJSON?.errors) {
+                message = Object
+                    .values(xhr.responseJSON.errors)
+                    .flat()
+                    .join('<br>');
+            } else if (xhr.responseJSON?.message) {
+                message =
+                    xhr.responseJSON.message;
+            }
+
+            showToast(
+                'error',
+                message
+            );
+        },
+
+        complete: function () {
+            button
+                .prop('disabled', false)
+                .text('Generate Shipping Label');
+        }
+    });
 });
 
 </script>

@@ -12,6 +12,11 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\ProductController as FrontendProductController;
+use App\Http\Controllers\Frontend\ReviewController;
+use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Frontend\CheckoutController;
+use App\Http\Controllers\Admin\ShippingLabelController;
+use App\Http\Controllers\Frontend\PageController;
 
 Route::get('/', function () {
     return view('frontend.pages.home');
@@ -96,6 +101,18 @@ Route::delete('/clear', [CartController::class, 'clear'])
     ->name('clear');
 });
 
+Route::get('/about-us', [PageController::class, 'about'])->name('about');
+Route::get('/how-to-order', [PageController::class, 'howToOrder'])->name('how-to-order');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])
+    ->name('privacy-policy');
+
+Route::get('/terms-and-conditions', [PageController::class, 'terms'])
+    ->name('terms');
+
+Route::get('/refund-policy', [PageController::class, 'refundPolicy'])
+    ->name('refund-policy');
+
 Route::get('/products', [FrontendProductController::class, 'index'])
     ->name('products.index');
 
@@ -104,12 +121,56 @@ Route::get('/products/data', [FrontendProductController::class, 'data'])
 
 Route::get('/products/{product:slug}', [FrontendProductController::class, 'show'])
     ->name('products.show');
-
+Route::post('/products/{product}/reviews', [ReviewController::class,'store'])->middleware('auth')->name('products.reviews.store');
 /*
 |--------------------------------------------------------------------------
 | Customer Account
 |--------------------------------------------------------------------------
 */
+
+
+Route::middleware('auth')->prefix('checkout')->name('checkout.')->group(function () {
+
+    Route::get('/', [
+        CheckoutController::class,
+        'index'
+    ])->name('index');
+
+    Route::get('/summary', [
+        CheckoutController::class,
+        'summary'
+    ])->name('summary');
+
+    Route::post('/apply-coupon', [
+        CheckoutController::class,
+        'applyCoupon'
+    ])->name('apply-coupon');
+
+    Route::post('/remove-coupon', [
+        CheckoutController::class,
+        'removeCoupon'
+    ])->name('remove-coupon');
+
+    Route::post('/place-order', [
+        CheckoutController::class,
+        'placeOrder'
+    ])->name('place-order');
+
+    Route::post('/create-razorpay-order', [
+        CheckoutController::class,
+        'createRazorpayOrder'
+    ])->name('create-razorpay-order');
+
+    Route::post('/verify-payment', [
+        CheckoutController::class,
+        'verifyPayment'
+    ])->name('verify-payment');
+
+    Route::get('/thank-you/{orderNumber}', [
+        CheckoutController::class,
+        'thankYou'
+    ])->name('thank-you');
+});
 
 Route::middleware('auth')
     ->prefix('account')
@@ -218,7 +279,7 @@ Route::prefix('admin')
                 AdminAuthController::class,
                 'login',
             ])->name('login.store');
-            
+
         });
 
 
@@ -234,6 +295,7 @@ Route::prefix('admin')
                 AdminAuthController::class,
                 'logout',
             ])->name('logout');
+
 
 
             Route::prefix('products')->name('products.')->group(function () {
@@ -278,6 +340,54 @@ Route::prefix('admin')
 
                 Route::post('/{order}/status', [OrderController::class, 'updateStatus'])
                     ->name('status.update');
+
+                    Route::post(
+                        '/{order}/shipping-label',
+                        [ShippingLabelController::class, 'generate']
+                    )->name('shipping-label.generate');
+
+                    Route::get(
+                        '/{order}/shipping-label/print',
+                        [ShippingLabelController::class, 'print']
+                    )->name('shipping-label.print');
+            });
+
+            Route::prefix('coupons')->name('coupons.')->group(function () {
+
+                Route::get('/', [
+                    CouponController::class,
+                    'index'
+                ])->name('index');
+
+                Route::get('/data', [
+                    CouponController::class,
+                    'data'
+                ])->name('data');
+
+                Route::get('/create', [
+                    CouponController::class,
+                    'create'
+                ])->name('create');
+
+                Route::post('/', [
+                    CouponController::class,
+                    'store'
+                ])->name('store');
+
+                Route::get('/{coupon}/edit', [
+                    CouponController::class,
+                    'edit'
+                ])->name('edit');
+
+                Route::post('/{coupon}', [
+                    CouponController::class,
+                    'update'
+                ])->name('update');
+
+                Route::post('/{coupon}/toggle-status', [
+                    CouponController::class,
+                    'toggleStatus'
+                ])->name('toggle-status');
             });
 
         });

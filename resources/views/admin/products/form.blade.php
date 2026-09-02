@@ -1111,7 +1111,7 @@ $(document).ready(function () {
             'sort_order',
             $('#gallery_sort_order').val()
         );
-
+        @if(isset($product))
         $.ajax({
 
             url: "{{ route('admin.products.images.store', $product) }}",
@@ -1176,6 +1176,7 @@ $(document).ready(function () {
                     );
             }
         });
+        @endif
     });
 
     // -----------------------------------------

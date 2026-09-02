@@ -22,15 +22,21 @@ class Coupon extends Model
         'is_active',
     ];
 
-    protected $casts = [
-        'discount_value' => 'decimal:2',
-        'minimum_order_amount' => 'decimal:2',
-        'maximum_discount' => 'decimal:2',
-        'first_order_only' => 'boolean',
-        'is_active' => 'boolean',
-        'start_date' => 'datetime',
-        'expiry_date' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'discount_value' => 'decimal:2',
+            'minimum_order_amount' => 'decimal:2',
+            'maximum_discount' => 'decimal:2',
+            'usage_limit' => 'integer',
+            'used_count' => 'integer',
+            'per_user_limit' => 'integer',
+            'first_order_only' => 'boolean',
+            'start_date' => 'datetime',
+            'expiry_date' => 'datetime',
+            'is_active' => 'boolean',
+        ];
+    }
 
     public function usages(): HasMany
     {

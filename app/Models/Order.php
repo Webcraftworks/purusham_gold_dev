@@ -5,26 +5,38 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Order extends Model
 {
     protected $fillable = [
         'user_id',
-        'address_id',
         'order_number',
+        'customer_name',
+        'customer_email',
+        'customer_mobile',
+        'shipping_address',
+        'shipping_landmark',
+        'shipping_city',
+        'shipping_state',
+        'shipping_pincode',
+        'shipping_country',
         'subtotal',
         'discount',
-        'shipping_charge',
-        'total_amount',
         'coupon_code',
-        'coupon_discount',
+        'shipping_amount',
+        'discount_amount',
+        'total_amount',
+        'advance_amount',
+        'cod_amount',
         'payment_method',
-        'payment_status',
-        'status',
         'razorpay_order_id',
         'razorpay_payment_id',
-        'razorpay_signature',
-        'notes',
+        'payment_status',
+        'status',
+        'admin_note',
+        'dispatched_at',
+        'delivered_at',
     ];
 
     protected function casts(): array
@@ -32,9 +44,13 @@ class Order extends Model
         return [
             'subtotal' => 'decimal:2',
             'discount' => 'decimal:2',
-            'shipping_charge' => 'decimal:2',
+            'shipping_amount' => 'decimal:2',
+            'discount_amount' => 'decimal:2',
             'total_amount' => 'decimal:2',
-            'coupon_discount' => 'decimal:2',
+            'advance_amount' => 'decimal:2',
+            'cod_amount' => 'decimal:2',
+            'dispatched_at' => 'datetime',
+            'delivered_at' => 'datetime',
         ];
     }
 
@@ -53,12 +69,12 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
-    public function payment(): HasMany
+    public function payment(): HasOne
     {
-        return $this->hasMany(Payment::class);
+        return $this->hasOne(Payment::class);
     }
 
-    public function shippingLabel()
+    public function shippingLabel(): HasOne
     {
         return $this->hasOne(ShippingLabel::class);
     }

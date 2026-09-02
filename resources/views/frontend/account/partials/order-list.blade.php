@@ -116,7 +116,7 @@
         </p>
 
         <a
-            href="{{ route('home') }}"
+            href="{{ route('products.index') }}"
             class="btn btn-gold"
         >
             Continue Shopping

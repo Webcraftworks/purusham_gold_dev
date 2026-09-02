@@ -116,7 +116,7 @@ class ProductController extends Controller
                 compact('products')
             )->render(),
 
-            'pagination' => $products->links()->render(),
+            'pagination' => $products->links(),
         ]);
     }
 }

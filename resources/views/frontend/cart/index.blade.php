@@ -17,7 +17,7 @@
     </div>
 
 
-    @if($cart->items->count())
+    @if($cart && $cart->items->count())
 
         <div class="row g-4">
 
@@ -177,7 +177,7 @@
 
 
                     <a
-                        href="#"
+                        href="{{ route('checkout.index') }}"
                         class="btn btn-gold w-100"
                     >
                         Proceed to Checkout
@@ -206,7 +206,7 @@
             </p>
 
             <a
-                href="{{ url('/') }}"
+                href="{{route('products.index')}}"
                 class="btn btn-gold"
             >
                 Continue Shopping

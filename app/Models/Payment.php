@@ -3,15 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Payment extends Model
 {
     protected $fillable = [
         'order_id',
-        'payment_id',
-        'transaction_id',
-        'method',
+        'gateway',
+        'payment_type',
+        'gateway_order_id',
+        'gateway_payment_id',
+        'gateway_signature',
         'amount',
         'status',
         'response',
@@ -25,7 +26,7 @@ class Payment extends Model
         ];
     }
 
-    public function order(): BelongsTo
+    public function order()
     {
         return $this->belongsTo(Order::class);
     }
