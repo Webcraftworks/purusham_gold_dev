@@ -27,26 +27,40 @@
             padding: 5mm;
             margin: 0 auto;
             background: #fff;
-            border: 1px solid #000;
+            border: 1px solid #d4a43c;
+            box-shadow: 0 10px 30px rgba(0,0,0,.12);
         }
 
         .header {
-            text-align: center;
-            border-bottom: 2px solid #000;
-            padding-bottom: 3mm;
-            margin-bottom: 3mm;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4mm;
+            padding: 3mm;
+            margin: -5mm -5mm 4mm;
+            color: #f0cf70;
+            background: #080808;
+            border-bottom: 2px solid #d4a43c;
         }
 
-        .brand {
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
+        .brand-logo {
+            display: block;
+            width: 42mm;
+            height: 18mm;
+            object-fit: contain;
         }
 
-        .brand-sub {
-            font-size: 9px;
-            margin-top: 1mm;
-            letter-spacing: 1px;
+        .header-meta {
+            text-align: right;
+            font-size: 8px;
+            line-height: 1.5;
+            letter-spacing: .6px;
+        }
+
+        .header-meta strong {
+            display: block;
+            color: #fff;
+            font-size: 10px;
         }
 
         .section {
@@ -104,7 +118,8 @@
         }
 
         .payment-box {
-            border: 2px solid #000;
+            border: 2px solid #d4a43c;
+            background: #fffaf0;
             padding: 2.5mm;
             text-align: center;
             margin-top: 2mm;
@@ -144,7 +159,8 @@
 
         .tracking-box {
             text-align: center;
-            border: 2px solid #000;
+            border: 2px solid #d4a43c;
+            background: #fffaf0;
             padding: 3mm 2mm;
         }
 
@@ -223,25 +239,81 @@
         @media print {
 
             @page {
-                size: 100mm 150mm;
+                size: A4 portrait;
                 margin: 0;
             }
 
             html,
             body {
-                width: 100mm;
+                width: 100%;
                 min-width: 100mm;
-                max-width: 100mm;
+                height: auto;
                 margin: 0;
                 padding: 0;
+                overflow: visible;
             }
 
             .label {
                 width: 100mm;
                 min-height: 150mm;
+                height: auto;
                 margin: 0;
-                border: 1px solid #000;
-                padding: 5mm;
+                border: 1px solid #d4a43c;
+                padding: 4mm;
+                overflow: visible;
+                page-break-inside: avoid;
+                page-break-after: auto;
+                break-after: avoid-page;
+            }
+
+            .header {
+                margin: -4mm -4mm 2mm;
+                padding: 2mm;
+            }
+
+            .brand-logo {
+                width: 38mm;
+                height: 14mm;
+            }
+
+            .section {
+                padding: 1.8mm 0;
+            }
+
+            .customer-name {
+                font-size: 13px;
+            }
+
+            .address {
+                font-size: 10px;
+                line-height: 1.3;
+            }
+
+            .contact {
+                margin-top: 1mm;
+            }
+
+            .payment-box,
+            .tracking-box {
+                padding: 1.8mm;
+                margin-top: 1mm;
+            }
+
+            .payment-type {
+                font-size: 13px;
+            }
+
+            .tracking-number {
+                font-size: 15px;
+            }
+
+            .items th,
+            .items td {
+                padding: 1mm;
+            }
+
+            .footer {
+                padding-top: 1.5mm;
             }
 
             .print-actions {
@@ -268,12 +340,15 @@
         {{-- BRAND --}}
         <div class="header">
 
-            <div class="brand">
-                PURUSHAM GOLD
-            </div>
+            <img
+                src="{{ asset('assets/frontend/images/horizontel.png') }}"
+                alt="Purusham Gold"
+                class="brand-logo"
+            >
 
-            <div class="brand-sub">
-                PREMIUM JEWELLERY
+            <div class="header-meta">
+                <strong>SHIPPING LABEL</strong>
+                {{ $order->order_number }}
             </div>
 
         </div>

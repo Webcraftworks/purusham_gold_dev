@@ -14,6 +14,8 @@
         Shipping Label - {{ $order->order_number }}
     </title>
 
+    <link rel="icon" type="image/png" href="{{ asset('assets/frontend/images/favicon.png') }}">
+
     <style>
 
         * {
@@ -45,22 +47,23 @@
             border-bottom: 2px solid #000;
             padding-bottom: 18px;
             margin-bottom: 20px;
+            padding: 10px;
+            background: #080808;
+            border-bottom-color: #d4a43c;
         }
 
-        .brand {
-            font-size: 28px;
-            font-weight: 900;
-        }
-
-        .brand span {
+        .brand-logo {
             display: block;
-            font-size: 12px;
-            letter-spacing: 2px;
-            margin-top: 4px;
+            width: 190px;
+            height: 68px;
+            object-fit: contain;
         }
 
         .label-number {
+            width: 125px;
             text-align: right;
+            color: #f0cf70;
+            overflow-wrap: anywhere;
         }
 
         .label-number small {
@@ -69,7 +72,10 @@
         }
 
         .label-number strong {
-            font-size: 18px;
+            display: block;
+            color: #fff;
+            font-size: 14px;
+            line-height: 1.25;
         }
 
         .section {
@@ -112,7 +118,8 @@
         }
 
         .amount-box {
-            border: 2px solid #000;
+            border: 2px solid #d4a43c;
+            background: #fffaf0;
             padding: 18px;
             margin-top: 20px;
         }
@@ -152,27 +159,32 @@
         @media print {
 
             @page {
-                size: 100mm 120mm;
+                size: A4 portrait;
                 margin: 0;
             }
 
             html,
             body {
-                width: 100mm;
-                height: 120mm;
+                width: 100%;
+                height: auto;
                 margin: 0;
                 padding: 0;
+                overflow: visible;
             }
 
             .label {
                 width: 100mm;
-                height: 120mm;
-                min-height: 120mm;
+                height: auto;
+                min-height: 150mm;
                 max-width: 100mm;
                 margin: 0;
                 padding: 4mm;
-                border: 2px solid #000;
-                overflow: hidden;
+                border: 2px solid #d4a43c;
+                background: #fffaf0;
+                overflow: visible;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+                break-after: avoid-page;
             }
         }
 
@@ -217,10 +229,11 @@
 
     <div class="header">
 
-        <div class="brand">
-            Purusham Gold
-            <span>PREMIUM GOLD JEWELLERY</span>
-        </div>
+        <img
+            src="{{ asset('assets/frontend/images/horizontel.png') }}"
+            alt="Purusham Gold"
+            class="brand-logo"
+        >
 
         <div class="label-number">
 

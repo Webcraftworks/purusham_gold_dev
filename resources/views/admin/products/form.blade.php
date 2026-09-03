@@ -81,6 +81,16 @@
 
                 </div>
 
+                @if(isset($product) && $product->authenticity_code)
+                    <div class="col-12">
+                        <div class="admin-authenticity-box">
+                            <label class="form-label">Product Authentication</label>
+                            <div class="admin-authenticity-code">{{ $product->authenticity_code }}</div>
+                            <small class="text-muted">QR verification URL: {{ route('products.verify', $product->authenticity_code) }}</small>
+                        </div>
+                    </div>
+                @endif
+
 
                 <div class="col-12 col-md-6">
 
@@ -178,6 +188,25 @@
 
         </div>
 
+
+        @if(isset($product) && $product->authenticity_code)
+            <div class="admin-card mb-4 admin-auth-label-card">
+                <div class="admin-section-title">
+                    <h5>Authenticity Label</h5>
+                </div>
+                <div class="admin-auth-label">
+                    <div>
+                        <strong>AUTHENTIC PRODUCT</strong>
+                        <span>Scan to Verify Authenticity</span>
+                        <b>Code: {{ $product->authenticity_code }}</b>
+                    </div>
+                    <div id="productAuthQr" class="admin-auth-qr"></div>
+                </div>
+                <button type="button" class="btn btn-gold mt-3" id="printAuthLabel">
+                    <i class="bi bi-printer"></i> Print Authenticity Label
+                </button>
+            </div>
+        @endif
 
         {{-- Featured Image --}}
         <div class="admin-card mb-4">
@@ -664,6 +693,52 @@
     background: #0b0b0b;
 }
 
+.admin-auth-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    color: #080808;
+    background: #fffaf0;
+    border: 2px solid #d4af37;
+}
+
+.admin-auth-label strong,
+.admin-auth-label span,
+.admin-auth-label b {
+    display: block;
+}
+
+.admin-auth-label strong {
+    color: #8a6515;
+    font-size: 18px;
+}
+
+.admin-auth-label span {
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.admin-auth-label b {
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: .12em;
+}
+
+.admin-auth-qr {
+    width: 120px;
+    height: 120px;
+    padding: 6px;
+    background: #fff;
+}
+
+.admin-auth-qr img,
+.admin-auth-qr canvas {
+    width: 100% !important;
+    height: auto !important;
+}
+
 @media (max-width: 576px) {
 
     .product-preview-image,
@@ -674,6 +749,33 @@
 
 }
 
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    .admin-auth-label-card,
+    .admin-auth-label-card * {
+        visibility: visible !important;
+    }
+
+    .admin-auth-label-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100mm;
+        margin: 0;
+        padding: 8mm;
+        background: #fff;
+        box-shadow: none;
+    }
+
+    .admin-auth-label-card > .admin-section-title,
+    .admin-auth-label-card > #printAuthLabel {
+        display: none;
+    }
+}
+
 </style>
 
 @endpush
@@ -681,11 +783,41 @@
 
 @push('scripts')
 
+@if(isset($product) && $product->authenticity_code)
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        new QRCode(document.getElementById('productAuthQr'), {
+            text: @json(route('products.verify', $product->authenticity_code)),
+            width: 240,
+            height: 240,
+            colorDark: '#080808',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        document.getElementById('printAuthLabel').addEventListener('click', function () {
+            window.print();
+        });
+    </script>
+@endif
+
 <script>
 
 $(document).ready(function () {
     let variantIndex =
     $('.variant-row').length;
+
+    function syncVariantSkus() {
+        const masterSku = $('.variant-row').first().find('input[name$="[sku]"]').val();
+
+        if (!masterSku) {
+            return;
+        }
+
+        $('.variant-row input[name$="[sku]"]').val(masterSku);
+    }
+
+    $(document).on('input', '.variant-row:first-child input[name$="[sku]"]', syncVariantSkus);
 
 
     $('#addVariant').on('click', function () {
@@ -727,23 +859,6 @@ $(document).ready(function () {
                             name="variants[${index}][weight]"
                             class="form-control"
                             placeholder="e.g. 1 Gram"
-                            required
-                        >
-
-                    </div>
-
-
-                    <div class="col-12 col-md-4">
-
-                        <label class="form-label">
-                            SKU <span class="text-danger">*</span>
-                        </label>
-
-                        <input
-                            type="text"
-                            name="variants[${index}][sku]"
-                            class="form-control"
-                            placeholder="PG-001"
                             required
                         >
 
@@ -860,6 +975,7 @@ $(document).ready(function () {
         `;
 
         $('#variantsWrapper').append(html);
+        syncVariantSkus();
 
     });
 
@@ -946,6 +1062,8 @@ $(document).ready(function () {
     $('#productForm').on('submit', function (e) {
 
         e.preventDefault();
+
+        syncVariantSkus();
 
         const form = this;
 

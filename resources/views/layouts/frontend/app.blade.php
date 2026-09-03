@@ -48,18 +48,20 @@
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
     <link rel="stylesheet"
-          href="{{ asset('assets/frontend/css/app.css') }}">
+          href="{{ asset('assets/frontend/css/app.css') }}?v={{ filemtime(public_path('assets/frontend/css/app.css')) }}">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
           <link rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @stack('styles')
 
 </head>
 
-<body>
+<body class="{{ request()->routeIs('account.*') ? 'account-layout' : '' }}">
 
       @include('frontend.partials.announcement-bar')
 
@@ -69,6 +71,15 @@
 
     {{-- Main Content --}}
     <main>
+
+            @if(request()->routeIs('account.*'))
+                  <div class="account-back-wrap">
+                        <button type="button" class="account-back-button" id="accountBackButton">
+                              <i class="bi bi-arrow-left"></i>
+                              Back
+                        </button>
+                  </div>
+            @endif
 
         @yield('content')
 
@@ -91,7 +102,74 @@
 
     <script src="{{ asset('assets/frontend/js/app.js') }}"></script>
 
+      @if(request()->routeIs('account.*'))
+            <script>
+                  document.getElementById('accountBackButton').addEventListener('click', function () {
+                        if (document.referrer.indexOf(window.location.origin) === 0) {
+                              window.history.back();
+                              return;
+                        }
+
+                        window.location.href = '{{ route('account.dashboard') }}';
+                  });
+            </script>
+      @endif
+
     @stack('scripts')
+
+      @if(auth()->check() && auth()->user()->google_id && blank(auth()->user()->mobile))
+            <script>
+                  document.addEventListener('DOMContentLoaded', function () {
+                        Swal.fire({
+                              customClass: {
+                                    popup: 'pg-phone-popup'
+                              },
+                              title: 'Add your phone number',
+                              text: 'Please add your phone number to continue using Purusham Gold.',
+                              input: 'tel',
+                              inputLabel: 'Phone number',
+                              inputPlaceholder: 'Enter your phone number',
+                              inputAttributes: {
+                                    maxlength: 20,
+                                    autocomplete: 'tel'
+                              },
+                              showCancelButton: false,
+                              allowOutsideClick: false,
+                              allowEscapeKey: false,
+                              confirmButtonText: 'Update & Continue',
+                              confirmButtonColor: '#d4a43c',
+                              inputValidator: function (value) {
+                                    if (!value || !/^[0-9+()\-\s]{7,20}$/.test(value)) {
+                                          return 'Please enter a valid phone number.';
+                                    }
+                              },
+                              preConfirm: function (mobile) {
+                                    return fetch('{{ route('account.mobile.update') }}', {
+                                          method: 'POST',
+                                          headers: {
+                                                'Content-Type': 'application/json',
+                                                'Accept': 'application/json',
+                                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                                          },
+                                          body: JSON.stringify({ mobile: mobile })
+                                    }).then(function (response) {
+                                          if (!response.ok) {
+                                                throw new Error('Unable to update phone number.');
+                                          }
+
+                                          return response.json();
+                                    }).catch(function (error) {
+                                          Swal.showValidationMessage(error.message);
+                                    });
+                              }
+                        }).then(function (result) {
+                              if (result.isConfirmed) {
+                                    window.location.reload();
+                              }
+                        });
+                  });
+            </script>
+      @endif
 
 </body>
 

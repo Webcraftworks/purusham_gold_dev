@@ -35,7 +35,7 @@
             @endif
 
             <div class="pg-blog-article-content">
-                {!! nl2br(e($blog->content)) !!}
+                {!! $blog->content!!}
             </div>
 
             <a href="{{ route('blogs.index') }}" class="btn btn-gold mt-4">

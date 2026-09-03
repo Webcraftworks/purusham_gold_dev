@@ -60,7 +60,7 @@
 
                                 <div class="mt-2">
                                     SKU:
-                                    {{ $item->variant->sku ?? '-' }}
+                                    {{ $item->product->sku ?? '-' }}
                                 </div>
 
                             </div>

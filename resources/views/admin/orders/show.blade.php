@@ -789,88 +789,94 @@ $('#generateShippingLabelBtn').on('click', function () {
 
     const button = $(this);
 
-    $.ajax({
-        url: "{{ route('admin.orders.shipping-label.generate', $order) }}",
-        type: "POST",
-
-        data: {
-            _token: "{{ csrf_token() }}",
-
-            courier_name: prompt(
-                'Courier name:',
-                ''
-            ),
-
-            tracking_number: prompt(
-                'Tracking number:',
-                ''
-            ),
-
-            shipping_date: new Date()
-                .toISOString()
-                .slice(0, 10)
+    Swal.fire({
+        title: 'Generate Shipping Label',
+        html: `
+            <input id="swalCourierName" class="swal2-input" placeholder="Courier name">
+            <input id="swalTrackingNumber" class="swal2-input" placeholder="Tracking number">
+        `,
+        customClass: {
+            popup: 'admin-swal-popup',
+            confirmButton: 'admin-swal-confirm',
+            cancelButton: 'admin-swal-cancel'
         },
+        focusConfirm: false,
+        showCancelButton: true,
+        confirmButtonText: 'Generate Label',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#d4a43c',
+        cancelButtonColor: '#292929',
+        preConfirm: function () {
+            const courierName = document.getElementById('swalCourierName').value.trim();
+            const trackingNumber = document.getElementById('swalTrackingNumber').value.trim();
 
-        beforeSend: function () {
-            button
-                .prop('disabled', true)
-                .text('Generating...');
-        },
-
-        success: function (response) {
-
-            if (! response.success) {
-                showToast(
-                    'error',
-                    response.message ||
-                    'Unable to generate shipping label.'
-                );
-
-                return;
+            if (!courierName && !trackingNumber) {
+                Swal.showValidationMessage('Enter a courier name or tracking number.');
+                return false;
             }
 
-            showToast(
-                'success',
-                response.message
-            );
-
-            setTimeout(function () {
-                window.open(
-                    response.print_url,
-                    '_blank'
-                );
-
-                window.location.reload();
-
-            }, 500);
-        },
-
-        error: function (xhr) {
-
-            let message =
-                'Unable to generate shipping label.';
-
-            if (xhr.responseJSON?.errors) {
-                message = Object
-                    .values(xhr.responseJSON.errors)
-                    .flat()
-                    .join('<br>');
-            } else if (xhr.responseJSON?.message) {
-                message =
-                    xhr.responseJSON.message;
-            }
-
-            showToast(
-                'error',
-                message
-            );
-        },
-
-        complete: function () {
-            button
-                .prop('disabled', false)
-                .text('Generate Shipping Label');
+            return { courierName, trackingNumber };
         }
+    }).then(function (result) {
+        if (!result.isConfirmed) {
+            return;
+        }
+
+        button
+            .prop('disabled', true)
+            .text('Generating...');
+
+        $.ajax({
+            url: "{{ route('admin.orders.shipping-label.generate', $order) }}",
+            type: "POST",
+            data: {
+                _token: "{{ csrf_token() }}",
+                courier_name: result.value.courierName,
+                tracking_number: result.value.trackingNumber,
+                shipping_date: new Date().toISOString().slice(0, 10)
+            },
+            success: function (response) {
+                if (!response.success) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Unable to generate label',
+                        text: response.message || 'Please try again.',
+                        customClass: { popup: 'admin-swal-popup' },
+                        confirmButtonColor: '#d4a43c'
+                    });
+                    return;
+                }
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Label Generated',
+                    text: response.message,
+                    customClass: { popup: 'admin-swal-popup' },
+                    confirmButtonColor: '#d4a43c',
+                    timer: 1600,
+                    showConfirmButton: false
+                }).then(function () {
+                    window.open(response.print_url, '_blank');
+                    window.location.reload();
+                });
+            },
+            error: function (xhr) {
+                const message = xhr.responseJSON?.message || 'Unable to generate shipping label.';
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Something went wrong',
+                    text: message,
+                    customClass: { popup: 'admin-swal-popup' },
+                    confirmButtonColor: '#d4a43c'
+                });
+            },
+            complete: function () {
+                button
+                    .prop('disabled', false)
+                    .text('Generate Shipping Label');
+            }
+        });
     });
 });
 

@@ -14,6 +14,7 @@ class Product extends Model
         'description',
         'featured_image',
         'status',
+        'authenticity_code',
         'meta_title',
         'meta_description',
         'meta_keywords',
@@ -22,6 +23,7 @@ class Product extends Model
         'og_image',
         'canonical_url',
         'robots',
+        'sku',
     ];
 
     protected function casts(): array
@@ -45,5 +47,10 @@ class Product extends Model
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function getAuthenticityUrlAttribute(): string
+    {
+        return route('products.verify', $this->authenticity_code);
     }
 }

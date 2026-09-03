@@ -69,6 +69,12 @@
 
         </a>
 
+                <a href="{{ route('admin.qr-code') }}"
+                            class="sidebar-link {{ request()->routeIs('admin.qr-code') ? 'active' : '' }}">
+                        <i class="bi bi-qr-code"></i>
+                        QR Code
+                </a>
+
 
         <div class="menu-label">
             CONTENT

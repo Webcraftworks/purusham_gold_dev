@@ -72,15 +72,28 @@
                         </a>
                     </li>
 
-
-                    {{-- How To Order --}}
+                     {{-- Shop --}}
+                    <li class="nav-item">
+                        <a href="{{ route('products.index') }}"
+                        class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                            Our Products
+                        </a>
+                    </li>
+                    <!-- {{-- How To Order --}}
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('how-to-order') ? 'active' : '' }}"
                            href="{{ route('how-to-order') }}">
                             How To Order
                         </a>
-                    </li>
+                    </li> -->
 
+                    {{-- Contact --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
+                           href="{{ route('contact') }}">
+                            Contact Us
+                        </a>
+                    </li>
 
                     {{-- Blogs --}}
                     <li class="nav-item">
@@ -90,25 +103,6 @@
                         </a>
                     </li>
 
-
-                    {{-- Contact --}}
-                    <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}"
-                           href="{{ route('contact') }}">
-                            Contact
-                        </a>
-                    </li>
-
-
-                    {{-- Shop --}}
-                    <li class="nav-item ms-lg-3">
-                        <a href="{{ route('products.index') }}"
-                           class="btn btn-gold {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                            Shop Now
-                        </a>
-                    </li>
-
-
                     {{-- Desktop Cart --}}
                     <li class="nav-item ms-lg-3 d-none d-lg-block">
 
@@ -117,10 +111,6 @@
                            aria-label="Shopping Cart">
 
                             <i class="bi bi-cart3 fs-5"></i>
-
-                            <span class="ms-1">
-                                Cart
-                            </span>
 
                             <span
                                 class="cart-count badge rounded-pill bg-warning text-dark position-absolute top-0 start-100 translate-middle"
@@ -143,9 +133,7 @@
                                href="{{ route('login') }}">
                                 Login
                             </a>
-                        </li>
-
-
+                        </li>/
                         {{-- Register --}}
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('register') ? 'active' : '' }}"
@@ -168,7 +156,7 @@
 
                                 <i class="bi bi-person-circle me-1"></i>
 
-                                Account
+                                
 
                             </a>
 
@@ -186,7 +174,7 @@
 
                                 <button type="submit"
                                         class="nav-link logout-btn">
-                                    Logout
+                                     <i class="bi bi-box-arrow-right me-1"></i>
                                 </button>
 
                             </form>

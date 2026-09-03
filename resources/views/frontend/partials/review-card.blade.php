@@ -23,7 +23,7 @@
             @endfor
         </div>
 
-        <p class="pg-review-text">“{{ $review->review }}”</p>
+        <p class="pg-review-text">“{{ \Illuminate\Support\Str::limit($review->review, 100) }}”</p>
 
         <div class="pg-review-footer">
             <span><i class="bi bi-patch-check-fill"></i> Verified Review</span>

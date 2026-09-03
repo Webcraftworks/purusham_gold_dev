@@ -60,7 +60,13 @@ body.admin-body {
 
     min-width: 260px;
 
-    min-height: 100vh;
+    height: 100vh;
+
+    position: sticky;
+
+    top: 0;
+
+    overflow-y: auto;
 
     background: #0b0b0b;
 
@@ -74,10 +80,73 @@ body.admin-body {
 
 }
 
+.admin-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pg-gold) #0b0b0b;
+}
+
+.admin-sidebar::-webkit-scrollbar {
+    width: 1px;
+}
+
+.admin-sidebar::-webkit-scrollbar-track {
+    background: #0b0b0b;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb {
+    background: var(--pg-gold);
+    border-radius: 4px;
+}
+
+.admin-sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--pg-light-gold);
+}
+
+.admin-authenticity-box {
+    padding: 18px;
+    background: rgba(212,164,60,.06);
+    border: 1px solid rgba(212,164,60,.24);
+    border-radius: 8px;
+}
+
+.admin-authenticity-code {
+    margin: 8px 0;
+    color: var(--pg-light-gold);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: .14em;
+}
+
+.admin-swal-popup {
+    color: #eeeeee !important;
+    background: #101010 !important;
+    border: 1px solid rgba(212,164,60,.28) !important;
+    border-radius: 8px !important;
+}
+
+.admin-swal-popup .swal2-title {
+    color: var(--pg-light-gold) !important;
+}
+
+.admin-swal-popup .swal2-html-container {
+    color: #999 !important;
+}
+
+.admin-swal-popup .swal2-input {
+    color: #eeeeee !important;
+    background: #0b0b0b !important;
+    border: 1px solid rgba(212,164,60,.3) !important;
+}
+
+.admin-swal-popup .swal2-input:focus {
+    border-color: var(--pg-gold) !important;
+    box-shadow: 0 0 0 2px rgba(212,164,60,.15) !important;
+}
+
 
 .admin-brand {
 
-    padding: 28px 24px;
+    padding: 16px 24px;
 
     border-bottom:
         1px solid
@@ -107,11 +176,11 @@ body.admin-body {
 
 .admin-logo {
     display: block;
-    width: 205px;
+    width: 212px;
     max-width: 100%;
-    height: 42px;
+    height: 88px;
     object-fit: contain;
-    object-position: left center;
+    object-position: center;
 }
 
 .admin-favicon {
@@ -744,6 +813,12 @@ body.admin-body {
 .admin-topbar {
 
     height: 76px;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
 
     background: #0a0a0a;
 

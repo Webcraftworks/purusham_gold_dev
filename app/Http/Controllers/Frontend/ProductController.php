@@ -9,6 +9,14 @@ use App\Models\Review;
 
 class ProductController extends Controller
 {
+    public function verify(string $code)
+    {
+        $product = Product::where('authenticity_code', strtoupper($code))
+            ->where('status', true)
+            ->first();
+
+        return view('frontend.products.verify', compact('product', 'code'));
+    }
     public function show(Product $product)
     {
         $product->load([

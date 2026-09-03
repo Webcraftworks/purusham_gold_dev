@@ -532,7 +532,6 @@
     </div>
 </section>
 {{-- STEP 9 : PREMIUM CTA --}}
-@if($homeBlogs->count())
 <section class="pg-blog-home">
     <div class="container">
         <div class="pg-section-head">
@@ -572,7 +571,6 @@
         </div>
     </div>
 </section>
-@endif
 <section class="pg-cta">
     <div class="container">
 

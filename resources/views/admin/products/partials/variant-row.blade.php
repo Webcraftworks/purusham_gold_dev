@@ -50,26 +50,6 @@
         </div>
 
 
-        {{-- SKU --}}
-        <div class="col-12 col-md-4">
-
-            <label class="form-label">
-                SKU
-                <span class="text-danger">*</span>
-            </label>
-
-            <input
-                type="text"
-                name="variants[{{ $index }}][sku]"
-                class="form-control"
-                value="{{ $variant?->sku ?? '' }}"
-                placeholder="PG-001"
-                required
-            >
-
-        </div>
-
-
         {{-- Stock --}}
         <div class="col-12 col-md-4">
 

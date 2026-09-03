@@ -34,7 +34,7 @@
                 <div class="col-12 col-md-4">
                     <label class="form-label" for="blogCategory">Category</label>
                     <select name="blog_category_id" id="blogCategory" class="form-select">
-                        <option value="">Uncategorized</option>
+                        <option value="">Select Category</option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}">{{ $category->name }}</option>
                         @endforeach

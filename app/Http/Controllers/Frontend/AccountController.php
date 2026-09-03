@@ -66,6 +66,27 @@ class AccountController extends Controller
         ]);
     }
 
+    public function updateMobile(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'mobile' => [
+                'required',
+                'string',
+                'max:20',
+                'regex:/^[0-9+()\-\s]{7,20}$/',
+            ],
+        ]);
+
+        /** @var User $user */
+        $user = Auth::guard('web')->user();
+        $user->update(['mobile' => $validated['mobile']]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Phone number updated successfully.',
+        ]);
+    }
+
 
     public function orders(Request $request)
     {

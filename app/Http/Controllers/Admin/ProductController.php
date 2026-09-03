@@ -11,6 +11,7 @@ use Illuminate\Validation\Rule;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -109,6 +110,9 @@ class ProductController extends Controller
             $validated
         );
 
+        $data['authenticity_code'] = strtoupper(Str::random(8));
+        $data['sku'] = $this->generateSku();
+
 
         /*
         |--------------------------------------------------------------------------
@@ -163,7 +167,8 @@ class ProductController extends Controller
 
         $this->syncVariants(
             $request,
-            $product
+            $product,
+            $product->sku
         );
 
 
@@ -219,6 +224,9 @@ class ProductController extends Controller
         $data = $this->productData(
             $validated
         );
+
+        $data['authenticity_code'] ??= $product->authenticity_code ?: strtoupper(Str::random(8));
+        $data['sku'] = $product->sku ?: $this->generateSku();
 
 
         /*
@@ -300,7 +308,8 @@ class ProductController extends Controller
 
         $this->syncVariants(
             $request,
-            $product
+            $product,
+            $product->sku
         );
 
 
@@ -461,7 +470,6 @@ class ProductController extends Controller
                 'string',
             ],
 
-
             /*
             |--------------------------------------------------------------------------
             | Featured Image
@@ -549,7 +557,6 @@ class ProductController extends Controller
             | Product Variants
             |--------------------------------------------------------------------------
             */
-
             'variants' => [
                 'required',
                 'array',
@@ -562,12 +569,6 @@ class ProductController extends Controller
             ],
 
             'variants.*.weight' => [
-                'required',
-                'string',
-                'max:100',
-            ],
-
-            'variants.*.sku' => [
                 'required',
                 'string',
                 'max:100',
@@ -683,7 +684,8 @@ class ProductController extends Controller
 
     private function syncVariants(
         Request $request,
-        Product $product
+        Product $product,
+        string $sku
     ): void {
 
         $variants =
@@ -744,9 +746,7 @@ class ProductController extends Controller
             $payload = [
 
                 'sku' =>
-                    trim(
-                        $variantData['sku']
-                    ),
+                    $sku,
 
                 'weight' =>
                     trim(
@@ -848,8 +848,16 @@ class ProductController extends Controller
         $query->delete();
     }
 
+    private function generateSku(): string
+    {
+        do {
+            $sku = 'PG-' . now()->format('Ymd') . '-' . strtoupper(Str::random(6));
+        } while (Product::where('sku', $sku)->exists());
 
-    public function storeImage(Request $request, Product $product)
+        return $sku;
+    }
+
+    public function storeImage(Request $request, Product $product): JsonResponse
     {
         $validated = $request->validate([
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],

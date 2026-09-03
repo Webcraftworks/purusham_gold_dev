@@ -22,6 +22,7 @@ use App\Http\Controllers\Frontend\ReviewController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Admin\ShippingLabelController;
+use App\Http\Controllers\Admin\QrCodeController;
 use App\Http\Controllers\Frontend\PageController;
 
 use App\Http\Controllers\Frontend\HomeController;
@@ -129,6 +130,9 @@ Route::get('/refund-policy', [PageController::class, 'refundPolicy'])
 Route::get('/products', [FrontendProductController::class, 'index'])
     ->name('products.index');
 
+Route::get('/verify/{code}', [FrontendProductController::class, 'verify'])
+    ->name('products.verify');
+
 Route::get('/products/data', [FrontendProductController::class, 'data'])
     ->name('products.data');
 
@@ -210,6 +214,11 @@ Route::middleware('auth')
             AccountController::class,
             'updateProfile',
         ])->name('profile.update');
+
+        Route::post('/mobile/update', [
+            AccountController::class,
+            'updateMobile',
+        ])->name('mobile.update');
 
         Route::view('/orders', 'frontend.account.orders')
             ->name('orders');
@@ -309,6 +318,9 @@ Route::prefix('admin')
 
             Route::get('/dashboard/stats', [DashboardController::class, 'stats'])
                 ->name('dashboard.stats');
+
+            Route::get('/qr-code', [QrCodeController::class, 'index'])
+                ->name('qr-code');
 
             Route::post('/logout', [
                 AdminAuthController::class,
