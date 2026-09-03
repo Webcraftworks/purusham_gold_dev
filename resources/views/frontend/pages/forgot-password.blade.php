@@ -5,27 +5,28 @@
 @section('content')
 
 <div class="auth-section">
-
     <div class="container">
-
-        <div class="auth-card">
-
-            <div class="text-center mb-4">
-
-                <small class="gold-text">
-                    ACCOUNT RECOVERY
-                </small>
-
-                <h1>
-                    Forgot Password?
-                </h1>
-
-                <p class="text-secondary">
-                    Enter your email and we'll send you
-                    a password reset link.
-                </p>
-
+        <div class="auth-layout auth-layout-recovery">
+            <div class="auth-brand-panel">
+                <a href="{{ route('home') }}" class="auth-brand-logo">
+                    PURUSHAM <span>GOLD</span>
+                </a>
+                <div class="auth-brand-copy">
+                    <span class="auth-kicker">A SIMPLE RESET</span>
+                    <h1>Back to your daily ritual.</h1>
+                    <p>We will help you securely get back into your Purusham Gold account.</p>
+                </div>
+                <div class="auth-brand-seal" aria-hidden="true">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
             </div>
+
+            <div class="auth-card">
+                <div class="auth-heading">
+                    <span class="auth-mobile-kicker">ACCOUNT RECOVERY</span>
+                    <h2>Forgot password?</h2>
+                    <p>Enter your email and we will send you a reset link.</p>
+                </div>
 
 
             <form id="forgotPasswordForm">
@@ -34,25 +35,19 @@
 
                 <div class="mb-4">
 
-                    <label>
-                        Email
-                    </label>
+                    <label for="forgotEmail">Email address</label>
 
-                    <input
-                        type="email"
-                        name="email"
-                        class="form-control"
-                        required
-                    >
+                    <div class="auth-input-wrap">
+                        <i class="bi bi-envelope"></i>
+                        <input id="forgotEmail" type="email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+                    </div>
 
                 </div>
 
 
-                <button
-                    type="submit"
-                    class="btn btn-gold w-100"
-                >
-                    Send Reset Link
+                <button type="submit" class="btn btn-gold w-100 auth-submit-button">
+                    <span>Send reset link</span>
+                    <i class="bi bi-arrow-right"></i>
                 </button>
 
             </form>
@@ -60,9 +55,7 @@
 
             <div class="text-center mt-4">
 
-                <a href="{{ route('login') }}">
-                    ← Back to Login
-                </a>
+                <a href="{{ route('login') }}"><i class="bi bi-arrow-left"></i> Back to sign in</a>
 
             </div>
 
@@ -87,7 +80,9 @@ $('#forgotPasswordForm').on('submit', function (e) {
 
     const button = form.find('button');
 
-    button.prop('disabled', true);
+    button.prop('disabled', true).html(
+        '<span class="spinner-border spinner-border-sm me-2"></span> Sending...'
+    );
 
     $.ajax({
 
@@ -120,7 +115,9 @@ $('#forgotPasswordForm').on('submit', function (e) {
 
         complete: function () {
 
-            button.prop('disabled', false);
+            button.prop('disabled', false).html(
+                '<span>Send reset link</span><i class="bi bi-arrow-right"></i>'
+            );
 
         }
 

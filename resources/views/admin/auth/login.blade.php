@@ -1,4 +1,4 @@
-@extends('layouts.admin.app')
+@extends('layouts.admin.auth')
 
 @section('title', 'Admin Login | Purusham Gold')
 
@@ -6,35 +6,46 @@
 
 <div class="admin-auth">
 
-    <div class="admin-auth-card">
+    <div class="admin-auth-shell">
+        <div class="admin-auth-brand-panel">
+            <a href="{{ route('home') }}" class="admin-auth-logo">
+                <img src="{{ asset('assets/frontend/images/horizontel.png') }}"
+                     alt="Purusham Gold"
+                     class="admin-auth-logo-image">
+            </a>
 
-        <div class="text-center mb-4">
+            <div class="admin-auth-brand-copy">
+                <span class="admin-auth-kicker">CONTROL CENTRE</span>
+                <h1>Everything your store needs, in one place.</h1>
+                <p>Manage products, orders, content and customer relationships with clarity.</p>
+            </div>
 
-            <h1>
-                Purusham Gold
-            </h1>
-
-            <p>
-                Admin Panel
-            </p>
-
+            <div class="admin-auth-brand-mark" aria-hidden="true">
+                <span>PG</span>
+            </div>
         </div>
 
+        <div class="admin-auth-card">
+            <div class="admin-auth-heading">
+                <span class="admin-auth-mobile-kicker">PURUSHAM GOLD ADMIN</span>
+                <h2>Welcome back</h2>
+                <p>Sign in to continue to your dashboard.</p>
+            </div>
 
-        <form id="adminLoginForm">
+            <form id="adminLoginForm">
 
             @csrf
 
             <div class="mb-3">
 
-                <label class="form-label">
-                    Email
-                </label>
+                <label class="form-label" for="adminEmail">Email address</label>
 
                 <input
+                    id="adminEmail"
                     type="email"
                     name="email"
                     class="form-control"
+                    placeholder="you@company.com"
                     required
                     autocomplete="email"
                 >
@@ -44,22 +55,27 @@
 
             <div class="mb-3">
 
-                <label class="form-label">
-                    Password
-                </label>
+                <label class="form-label" for="adminPassword">Password</label>
 
-                <input
-                    type="password"
-                    name="password"
-                    class="form-control"
-                    required
-                    autocomplete="current-password"
-                >
+                <div class="admin-password-field">
+                    <input
+                        id="adminPassword"
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                    <button type="button" class="admin-password-toggle" id="toggleAdminPassword" aria-label="Show password" title="Show password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
 
             </div>
 
 
-            <div class="mb-4">
+            <div class="admin-auth-options mb-4">
 
                 <label class="d-flex gap-2 align-items-center">
 
@@ -78,15 +94,19 @@
             </div>
 
 
-            <button
-                type="submit"
-                class="btn btn-gold w-100"
-            >
-                Login
+            <button type="submit" class="btn btn-gold w-100" id="adminLoginButton">
+                <span>Sign in to dashboard</span>
+                <i class="bi bi-arrow-right"></i>
             </button>
 
-        </form>
+            </form>
 
+            <div class="admin-auth-footer">
+                <i class="bi bi-shield-check"></i>
+                Secure administrator access
+            </div>
+
+        </div>
     </div>
 
 </div>
@@ -107,7 +127,9 @@ $('#adminLoginForm').on('submit', function (e) {
     const button =
         form.find('button[type="submit"]');
 
-    button.prop('disabled', true);
+    button.prop('disabled', true).html(
+        '<span class="spinner-border spinner-border-sm me-2"></span> Signing in...'
+    );
 
     $.ajax({
 
@@ -144,12 +166,25 @@ $('#adminLoginForm').on('submit', function (e) {
 
         complete: function () {
 
-            button.prop('disabled', false);
+            button.prop('disabled', false).html(
+                '<span>Sign in to dashboard</span><i class="bi bi-arrow-right"></i>'
+            );
 
         }
 
     });
 
+});
+
+$('#toggleAdminPassword').on('click', function () {
+    const password = $('#adminPassword');
+    const icon = $(this).find('i');
+    const showing = password.attr('type') === 'text';
+
+    password.attr('type', showing ? 'password' : 'text');
+    icon.toggleClass('bi-eye bi-eye-slash');
+    $(this).attr('aria-label', showing ? 'Show password' : 'Hide password');
+    $(this).attr('title', showing ? 'Show password' : 'Hide password');
 });
 
 </script>

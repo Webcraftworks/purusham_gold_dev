@@ -685,6 +685,13 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 let appliedCoupon = null;
+
+function resetPlaceOrderButton() {
+    $('#placeOrderBtn').prop('disabled', false);
+    $('#placeOrderText').text('Place Order');
+    $('#placeOrderLoader').hide();
+}
+
 function openRazorpayCheckout() {
     const couponCode = appliedCoupon || '';
     const paymentMethod =
@@ -700,6 +707,8 @@ function openRazorpayCheckout() {
         success: function (response) {
 
             if (!response.success) {
+                resetPlaceOrderButton();
+
                 showToast(
                     response.message || 'Unable to start payment.',
                     'error'
@@ -736,6 +745,8 @@ function openRazorpayCheckout() {
 
                 modal: {
                     ondismiss: function () {
+                        resetPlaceOrderButton();
+
                         showToast(
                             'Payment was cancelled.',
                             'error'
@@ -747,6 +758,8 @@ function openRazorpayCheckout() {
             const razorpay = new Razorpay(options);
 
             razorpay.on('payment.failed', function (response) {
+                resetPlaceOrderButton();
+
                 showToast(
                     response.error?.description ||
                     'Payment failed.',
@@ -758,6 +771,8 @@ function openRazorpayCheckout() {
         },
 
         error: function (xhr) {
+            resetPlaceOrderButton();
+
             console.log('CREATE RAZORPAY ERROR:', xhr.status);
             console.log('RESPONSE:', xhr.responseJSON);
             console.log('RAW:', xhr.responseText);
@@ -767,6 +782,7 @@ function openRazorpayCheckout() {
                 'Unable to create Razorpay order.'
             );
         }
+
     });
 }
 
@@ -787,7 +803,7 @@ function verifyRazorpayPayment(paymentResponse) {
 
             payment_method:
             $('input[name="payment_method"]:checked').val(),
-    
+
             razorpay_signature:
                 paymentResponse.razorpay_signature,
 
@@ -1593,6 +1609,10 @@ $(document).ready(function () {
             paymentMethod === 'razorpay' ||
             paymentMethod === 'cod'
         ) {
+            $('#placeOrderBtn').prop('disabled', true);
+            $('#placeOrderText').text('Processing...');
+            $('#placeOrderLoader').show();
+
             openRazorpayCheckout();
             return;
         }

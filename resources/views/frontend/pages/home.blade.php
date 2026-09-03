@@ -39,14 +39,14 @@
                     <div class="pg-hero-actions">
 
                         <a href="{{ route('products.index') }}"
-                           class="pg-btn pg-btn-primary">
-                            SHOP NOW
+                           class="btn btn-gold">
+                            Shop Now
                             <i class="bi bi-arrow-right"></i>
                         </a>
 
                         <a href="{{ route('products.index') }}"
-                           class="pg-btn pg-btn-secondary">
-                            EXPLORE PRODUCT
+                           class="btn btn-gold">
+                            Explore Product
                             <i class="bi bi-arrow-up-right"></i>
                         </a>
 
@@ -182,7 +182,7 @@
     </div>
 </section>
 {{-- STEP 3 : PRODUCTS --}}
-<!-- <section class="pg-products">
+<section class="pg-products">
     <div class="container">
 
         <div class="pg-section-head">
@@ -197,7 +197,7 @@
             </a>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-4 pg-product-grid">
 
             @foreach($homeProducts as $product)
                 @php
@@ -272,8 +272,8 @@
                             </div>
 
                             <a href="{{ route('products.show', $product->slug) }}"
-                               class="pg-product-btn">
-                                VIEW PRODUCT
+                               class="btn btn-gold">
+                                View Product
                                 <i class="bi bi-arrow-right"></i>
                             </a>
 
@@ -287,7 +287,7 @@
         </div>
 
     </div>
-</section> -->
+</section>
 {{-- STEP 4 : WHY CHOOSE PURUSHAM GOLD --}}
 <section class="pg-why">
     <div class="container">
@@ -460,8 +460,8 @@
                     </div>
 
                     <a href="{{ route('products.index') }}"
-                       class="pg-power-btn">
-                        DISCOVER PURUSHAM GOLD
+                       class="btn btn-gold">
+                        Discover Purusham Gold
                         <i class="bi bi-arrow-right"></i>
                     </a>
 
@@ -490,70 +490,33 @@
             </p>
         </div>
 
-        <div class="row g-4">
+        <div class="pg-review-section-content">
 
             @php
                 $homeReviews = \App\Models\Review::with('product')
                     ->where('is_approved', 1)
                     ->latest()
-                    ->take(4)
+                    ->take(10)
                     ->get();
             @endphp
 
-            @forelse($homeReviews as $review)
-
-                <div class="col-12 col-md-4">
-
-                    <div class="pg-review-card">
-
-                        <div class="pg-review-top">
-
-                            <div class="pg-review-avatar">
-                                @if($review->image)
-                                    <img src="{{ asset('storage/' . $review->image) }}"
-                                         alt="{{ $review->name }}">
-                                @else
-                                    {{ strtoupper(substr($review->name, 0, 1)) }}
-                                @endif
-                            </div>
-
-                            <div>
-                                <h3>{{ $review->name }}</h3>
-
-                                <span class="pg-review-product">
-                                    {{ $review->product->name ?? 'Purusham Gold' }}
-                                </span>
-                            </div>
-
+            @if($homeReviews->count())
+                <div class="pg-review-marquee">
+                    <div class="pg-review-marquee-track">
+                        <div class="pg-review-marquee-group">
+                            @foreach($homeReviews as $review)
+                                @include('frontend.partials.review-card', compact('review'))
+                            @endforeach
                         </div>
 
-                        <div class="pg-review-stars">
-                            @for($i = 1; $i <= 5; $i++)
-                                <i class="bi bi-star-fill"
-                                   style="{{ $i <= $review->rating ? '' : 'opacity:.25;' }}"></i>
-                            @endfor
+                        <div class="pg-review-marquee-group" aria-hidden="true">
+                            @foreach($homeReviews as $review)
+                                @include('frontend.partials.review-card', compact('review'))
+                            @endforeach
                         </div>
-
-                        <p class="pg-review-text">
-                            “{{ $review->review }}”
-                        </p>
-
-                        <div class="pg-review-footer">
-                            <span>
-                                <i class="bi bi-patch-check-fill"></i>
-                                Verified Review
-                            </span>
-
-                            <span>
-                                {{ $review->created_at->format('d M Y') }}
-                            </span>
-                        </div>
-
                     </div>
-
                 </div>
-
-            @empty
+            @else
 
                 <div class="col-12">
                     <div class="pg-review-empty">
@@ -562,13 +525,54 @@
                     </div>
                 </div>
 
-            @endforelse
+            @endif
 
         </div>
 
     </div>
 </section>
 {{-- STEP 9 : PREMIUM CTA --}}
+@if($homeBlogs->count())
+<section class="pg-blog-home">
+    <div class="container">
+        <div class="pg-section-head">
+            <div>
+                <span class="pg-section-kicker">FROM THE JOURNAL</span>
+                <h2>Wellness Insights</h2>
+            </div>
+
+            <a href="{{ route('blogs.index') }}" class="btn btn-gold">
+                View All Blogs <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </div>
+
+        <div id="homeBlogsCarousel" class="carousel slide" data-bs-ride="false">
+            <div class="carousel-inner">
+                @foreach($homeBlogs->chunk(3) as $blogChunk)
+                    <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
+                        <div class="row g-4">
+                            @foreach($blogChunk as $blog)
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    @include('frontend.blogs.partials.card', compact('blog'))
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            @if($homeBlogs->count() > 3)
+                <button class="carousel-control-prev" type="button" data-bs-target="#homeBlogsCarousel" data-bs-slide="prev" aria-label="Previous blogs">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#homeBlogsCarousel" data-bs-slide="next" aria-label="Next blogs">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            @endif
+        </div>
+    </div>
+</section>
+@endif
 <section class="pg-cta">
     <div class="container">
 
@@ -593,8 +597,8 @@
                 </p>
 
                 <a href="{{ route('products.index') }}"
-                   class="pg-cta-btn">
-                    SHOP NOW
+                   class="btn btn-gold">
+                    Shop Now
                     <i class="bi bi-arrow-right"></i>
                 </a>
 
@@ -609,56 +613,64 @@
 
     </div>
 </section>
-{{-- STEP 10 : NEWSLETTER --}}
+
 <section class="pg-newsletter">
     <div class="container">
-
         <div class="pg-newsletter-box">
-
             <div class="pg-newsletter-content">
-
-                <span class="pg-section-kicker">
-                    STAY CONNECTED
-                </span>
-
-                <h2>
-                    Join The
-                    <span>Purusham Community</span>
-                </h2>
-
-                <p>
-                    Get product updates, wellness insights and exclusive
-                    offers directly in your inbox.
-                </p>
-
+                <span class="pg-section-kicker">STAY CONNECTED</span>
+                <h2>Join The <span>Purusham Community</span></h2>
+                <p>Get product updates, wellness insights and exclusive offers directly in your inbox.</p>
             </div>
 
-            <form class="pg-newsletter-form"
-                  action="#"
-                  method="POST">
-
+            <form class="pg-newsletter-form" id="newsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST">
                 @csrf
-
                 <div class="pg-newsletter-input">
                     <i class="bi bi-envelope"></i>
-
-                    <input type="email"
-                           name="email"
-                           placeholder="Enter your email address"
-                           required>
-
+                    <input type="email" name="email" placeholder="Enter your email address" required>
                 </div>
-
-                <button type="submit">
-                    SUBSCRIBE
+                <button type="submit" class="btn btn-gold">
+                    Subscribe
                     <i class="bi bi-arrow-right"></i>
                 </button>
-
             </form>
-
         </div>
-
     </div>
 </section>
+
+@push('scripts')
+<script>
+$('#newsletterForm').on('submit', function (event) {
+    event.preventDefault();
+
+    const form = $(this);
+    const button = form.find('button[type="submit"]');
+
+    button.prop('disabled', true).html(
+        '<span class="spinner-border spinner-border-sm me-2"></span> Subscribing...'
+    );
+
+    $.ajax({
+        url: form.attr('action'),
+        type: 'POST',
+        data: form.serialize(),
+        success: function (response) {
+            if (response.success) {
+                showToast('success', response.message);
+                form[0].reset();
+            }
+        },
+        error: function (xhr) {
+            showToast('error', xhr.responseJSON?.message || 'Unable to subscribe right now.');
+        },
+        complete: function () {
+            button.prop('disabled', false).html(
+                'Subscribe <i class="bi bi-arrow-right"></i>'
+            );
+        }
+    });
+});
+</script>
+@endpush
 
 @endsection

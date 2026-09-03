@@ -1,10 +1,23 @@
 @extends('layouts.frontend.app')
 
 @section('title', $product->meta_title ?: $product->name)
+@section('meta_description', $product->meta_description ?: $product->short_description)
+@section('meta_keywords', $product->meta_keywords)
+@section('og_title', $product->og_title ?: $product->meta_title ?: $product->name)
+@section('og_description', $product->og_description ?: $product->meta_description ?: $product->short_description)
+@section('og_image', $product->og_image ? asset('storage/' . ltrim($product->og_image, '/')) : '')
+@section('canonical_url', $product->canonical_url ?: url()->current())
+@section('robots', $product->robots ?: 'index,follow')
 
 @section('content')
 
-<div class="container py-5">
+<div class="container product-detail-page py-5">
+
+    <div class="product-breadcrumb">
+        <a href="{{ route('products.index') }}">Shop</a>
+        <i class="bi bi-chevron-right"></i>
+        <span>{{ $product->name }}</span>
+    </div>
 
     <div class="row g-5">
 
@@ -12,6 +25,11 @@
         <div class="col-lg-6">
 
             <div class="product-detail-image-wrapper">
+
+                <span class="product-image-label">
+                    <i class="bi bi-patch-check-fill"></i>
+                    Premium Wellness
+                </span>
 
                 <img
                     id="mainProductImage"
@@ -60,12 +78,14 @@
 
             <div class="product-detail-content">
 
+                <span class="product-detail-kicker">PURUSHAM GOLD / AYURVEDIC WELLNESS</span>
+
                 <h1 class="mb-3">
                     {{ $product->name }}
                 </h1>
 
 
-                @if($product->reviews->count())
+                @if($approvedReviewsCount)
 
                     <div class="product-rating mb-3">
 
@@ -83,7 +103,7 @@
 
                         <span class="text-muted">
                             {{ number_format($averageRating, 1) }}
-                            ({{ $product->reviews->count() }} reviews)
+                            ({{ $approvedReviewsCount }} reviews)
                         </span>
 
                     </div>
@@ -101,7 +121,7 @@
 
 
                 {{-- Variant Selection --}}
-                <div class="mt-4">
+                <div class="product-purchase-panel mt-4">
 
                     <label class="form-label fw-bold">
                         Select Weight
@@ -141,7 +161,7 @@
 
 
                 {{-- Price --}}
-                <div class="mt-4">
+                <div class="product-purchase-panel mt-4">
 
                     <span class="product-detail-price"
                           id="productPrice">
@@ -296,7 +316,7 @@
                             </div>
 
                             <small>
-                                {{ $product->reviews->count() }} reviews
+                                {{ $approvedReviewsCount }} reviews
                             </small>
                         </div>
 
@@ -755,6 +775,8 @@ $(document).ready(function () {
                     response.message
                 );
 
+                window.location.href = "{{ route('cart.index') }}";
+
 
                 /*
                 | Header Cart Count
@@ -775,11 +797,7 @@ $(document).ready(function () {
 
                 if (xhr.status === 401) {
 
-                    showToast(
-                        'error',
-                        xhr.responseJSON?.message ||
-                        'Please login to add products to your cart.'
-                    );
+                    window.location.href = "{{ route('login') }}";
 
                     return;
                 }

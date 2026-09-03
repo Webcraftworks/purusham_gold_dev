@@ -9,25 +9,30 @@
     <div class="container">
 
         {{-- Page Header --}}
-        <div class="text-center mb-5">
-            <span class="section-subtitle">PURUSHAM GOLD</span>
+        <div class="products-intro mb-5">
+            <span class="section-subtitle">PURUSHAM GOLD / THE COLLECTION</span>
 
             <h1 class="section-title mt-2">
                 Shop Our Collection
             </h1>
 
-            <p class="text-muted">
+            <p class="text-muted mb-0">
                 Explore our premium collection crafted for the modern man.
             </p>
         </div>
 
 
-        {{-- Search / Sort --}}
-        <div class="products-toolbar mb-4">
+        <div class="row g-4 align-items-start">
 
-            <div class="row g-3 align-items-center">
+            {{-- Filters --}}
+            <aside class="col-12 col-lg-3">
 
-                <div class="col-lg-6">
+                <div class="products-filter-panel">
+
+                    <div class="products-filter-heading">
+                        <span>REFINE</span>
+                        <h2>Find Your Product</h2>
+                    </div>
 
                     <div class="product-search">
                         <input
@@ -40,10 +45,9 @@
                         <i class="bi bi-search"></i>
                     </div>
 
-                </div>
-
-
-                <div class="col-lg-3 ms-lg-auto">
+                    <label for="productSort" class="products-filter-label">
+                        Sort By
+                    </label>
 
                     <select id="productSort" class="form-select">
 
@@ -65,29 +69,35 @@
 
                     </select>
 
+                    <div class="products-filter-note">
+                        <i class="bi bi-shield-check"></i>
+                        Premium quality, carefully selected for everyday wellness.
+                    </div>
                 </div>
 
+            </aside>
+
+            {{-- Products --}}
+            <div class="col-12 col-lg-9">
+
+                <div id="productsContainer">
+
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-warning"></div>
+                        <p class="mt-3 text-muted">
+                            Loading products...
+                        </p>
+                    </div>
+
+                </div>
+
+
+                {{-- Pagination --}}
+                <div id="productsPagination" class="mt-5"></div>
+
             </div>
 
         </div>
-
-
-        {{-- Products --}}
-        <div id="productsContainer">
-
-            <div class="text-center py-5">
-                <div class="spinner-border text-warning"></div>
-                <p class="mt-3 text-muted">
-                    Loading products...
-                </p>
-            </div>
-
-        </div>
-
-
-        {{-- Pagination --}}
-        <div id="productsPagination" class="mt-5"></div>
-
     </div>
 
 </section>

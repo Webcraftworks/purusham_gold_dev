@@ -41,7 +41,7 @@
             @endphp
 
 
-            <div class="col-6 col-md-4 col-lg-3">
+            <div class="col-12 col-md-6 col-xl-4">
 
                 <div class="product-card h-100">
 
@@ -162,6 +162,7 @@
                                 class="btn btn-gold product-view-btn"
                             >
                                 View Product
+                                <i class="bi bi-arrow-up-right"></i>
                             </a>
 
                         @else
@@ -171,6 +172,7 @@
                                 class="btn btn-outline-secondary product-view-btn"
                             >
                                 View Product
+                                <i class="bi bi-arrow-up-right"></i>
                             </a>
 
                         @endif

@@ -108,9 +108,19 @@
 
                         };
 
+                        $statusStyle = match($order->status) {
+                            'pending' => 'background: rgba(216,172,88,.18) !important; border: 1px solid #d8ac58 !important; color: #f0c978 !important;',
+                            'confirmed' => 'background: rgba(114,169,198,.18) !important; border: 1px solid #72a9c6 !important; color: #a8d8ec !important;',
+                            'processing' => 'background: rgba(154,131,196,.18) !important; border: 1px solid #9a83c4 !important; color: #d0c1ed !important;',
+                            'shipped' => 'background: rgba(212,164,60,.18) !important; border: 1px solid #d4a43c !important; color: #e8c46a !important;',
+                            'delivered' => 'background: rgba(108,191,132,.18) !important; border: 1px solid #6cbf84 !important; color: #a8e1b7 !important;',
+                            'cancelled' => 'background: rgba(187,107,107,.18) !important; border: 1px solid #bb6b6b !important; color: #e5aaaa !important;',
+                            default => 'background: rgba(128,128,128,.18) !important; border: 1px solid #888 !important; color: #ddd !important;',
+                        };
+
                     @endphp
 
-                    <span class="badge {{ $statusClass }}">
+                    <span class="badge order-status-badge order-status-{{ $order->status }} {{ $statusClass }}" style="{{ $statusStyle }}">
                         {{ ucfirst($order->status) }}
                     </span>
 

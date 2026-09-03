@@ -6,8 +6,9 @@
 
             {{-- Logo --}}
             <a class="navbar-brand" href="{{ route('home') }}">
-                PURUSHAM
-                <span>GOLD</span>
+                <img src="{{ asset('assets/frontend/images/horizontel.png') }}"
+                     alt="Purusham Gold"
+                     class="site-logo">
             </a>
 
 
@@ -77,6 +78,15 @@
                         <a class="nav-link {{ request()->routeIs('how-to-order') ? 'active' : '' }}"
                            href="{{ route('how-to-order') }}">
                             How To Order
+                        </a>
+                    </li>
+
+
+                    {{-- Blogs --}}
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('blogs.*') ? 'active' : '' }}"
+                           href="{{ route('blogs.index') }}">
+                            Blogs
                         </a>
                     </li>
 

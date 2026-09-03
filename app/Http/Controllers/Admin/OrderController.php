@@ -74,8 +74,19 @@ class OrderController extends Controller
         |--------------------------------------------------------------------------
         */
 
+        $financials = (clone $query)
+            ->reorder()
+            ->selectRaw('COALESCE(SUM(total_amount), 0) as revenue')
+            ->selectRaw('COALESCE(SUM(advance_amount), 0) as advance_received')
+            ->selectRaw('COALESCE(SUM(total_amount - advance_amount), 0) as pending_amount')
+            ->first() ?: (object) [
+                'revenue' => 0,
+                'advance_received' => 0,
+                'pending_amount' => 0,
+            ];
+
         $orders = $query
-            ->paginate(15)
+            ->paginate(5)
             ->withQueryString();
 
         return response()->json([
@@ -90,6 +101,12 @@ class OrderController extends Controller
                 'admin.orders.partials.pagination',
                 compact('orders')
             )->render(),
+
+            'financials' => [
+                'revenue' => (float) $financials->revenue,
+                'advance_received' => (float) $financials->advance_received,
+                'pending_amount' => (float) $financials->pending_amount,
+            ],
         ]);
     }
 

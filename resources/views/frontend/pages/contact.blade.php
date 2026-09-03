@@ -85,7 +85,7 @@
                     <form
                         id="contactForm"
                         method="POST"
-                        action="#"
+                        action="{{ route('contact.enquiry.store') }}"
                     >
 
                         @csrf
@@ -120,6 +120,21 @@
                                     class="form-control"
                                     placeholder="Mobile Number"
                                     required
+                                >
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label>
+                                    Subject
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="subject"
+                                    class="form-control"
+                                    placeholder="What can we help with?"
                                 >
 
                             </div>
@@ -182,3 +197,36 @@
 </section>
 
 @endsection
+
+@push('scripts')
+<script>
+$('#contactForm').on('submit', function (e) {
+    e.preventDefault();
+
+    const form = $(this);
+    const button = form.find('button[type="submit"]');
+
+    button.prop('disabled', true).html(
+        '<span class="spinner-border spinner-border-sm me-2"></span> Sending...'
+    );
+
+    $.ajax({
+        url: form.attr('action'),
+        type: 'POST',
+        data: form.serialize(),
+        success: function (response) {
+            if (response.success) {
+                showToast('success', response.message);
+                form[0].reset();
+            }
+        },
+        error: function (xhr) {
+            showToast('error', xhr.responseJSON?.message || 'Unable to send enquiry.');
+        },
+        complete: function () {
+            button.prop('disabled', false).html('Send Enquiry');
+        }
+    });
+});
+</script>
+@endpush

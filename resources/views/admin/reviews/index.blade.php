@@ -1,0 +1,255 @@
+@extends('layouts.admin.app')
+
+@section('title', 'Reviews | Admin Panel')
+
+@section('content')
+
+<div class="container-fluid">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="mb-1">Reviews</h2>
+            <p class="text-muted mb-0">Review, approve and add customer feedback.</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <div class="admin-page-count" id="reviewTotal">
+                Loading reviews...
+            </div>
+
+            <button type="button" class="btn btn-gold" id="showReviewForm">
+                <i class="bi bi-plus-lg"></i>
+                Add Review
+            </button>
+        </div>
+    </div>
+
+    <div class="admin-card mb-4" id="reviewFormCard" style="display:none;">
+        <div class="admin-section-title">
+            <h5>Add Admin Review</h5>
+        </div>
+
+        <form id="reviewForm">
+            @csrf
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label for="reviewProduct" class="form-label">Product</label>
+                    <select id="reviewProduct" name="product_id" class="form-select" required>
+                        <option value="">Select product</option>
+                        @foreach($products as $product)
+                            <option value="{{ $product->id }}">{{ $product->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label for="reviewName" class="form-label">Customer Name</label>
+                    <input type="text" id="reviewName" name="name" class="form-control" required>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label for="reviewEmail" class="form-label">Email</label>
+                    <input type="email" id="reviewEmail" name="email" class="form-control">
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label for="reviewRating" class="form-label">Rating</label>
+                    <select id="reviewRating" name="rating" class="form-select" required>
+                        <option value="">Select rating</option>
+                        @for($rating = 5; $rating >= 1; $rating--)
+                            <option value="{{ $rating }}">{{ $rating }} / 5</option>
+                        @endfor
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-9">
+                    <label for="reviewText" class="form-label">Review</label>
+                    <textarea id="reviewText" name="review" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="col-12 d-flex justify-content-end gap-2">
+                    <button type="button" class="btn btn-outline-light" id="cancelReviewForm">Cancel</button>
+                    <button type="submit" class="btn btn-gold" id="saveReviewBtn">Save Review</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-card mb-4">
+        <form id="reviewSearchForm">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-9">
+                    <label for="reviewSearch" class="form-label">Search Reviews</label>
+                    <input
+                        type="search"
+                        id="reviewSearch"
+                        class="form-control"
+                        placeholder="Search customer, email, product or review..."
+                    >
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label for="reviewStatus" class="form-label">Status</label>
+                    <select id="reviewStatus" class="form-select">
+                        <option value="">All Reviews</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-card">
+        <div id="reviewTableWrapper">
+            <div class="text-center py-5">Loading reviews...</div>
+        </div>
+
+        <div id="reviewPagination" class="mt-4"></div>
+    </div>
+
+</div>
+
+@endsection
+
+@push('scripts')
+<script>
+
+$(document).ready(function () {
+
+    let searchTimer;
+
+    loadReviews();
+
+    $('#showReviewForm').on('click', function () {
+        $('#reviewFormCard').slideDown(150);
+        $('#reviewProduct').trigger('focus');
+    });
+
+    $('#cancelReviewForm').on('click', function () {
+        $('#reviewForm')[0].reset();
+        $('#reviewFormCard').slideUp(150);
+    });
+
+    $('#reviewForm').on('submit', function (e) {
+        e.preventDefault();
+
+        const form = $(this);
+        const button = $('#saveReviewBtn');
+
+        button.prop('disabled', true).text('Saving...');
+
+        $.ajax({
+            url: "{{ route('admin.reviews.store') }}",
+            type: 'POST',
+            data: form.serialize(),
+            success: function (response) {
+                if (response.success) {
+                    showToast('success', response.message);
+                    form[0].reset();
+                    $('#reviewFormCard').slideUp(150);
+                    loadReviews(1);
+                    return;
+                }
+
+                showToast('error', response.message || 'Unable to add review.');
+            },
+            error: function (xhr) {
+                showToast(
+                    'error',
+                    xhr.responseJSON?.message || 'Unable to add review.'
+                );
+            },
+            complete: function () {
+                button.prop('disabled', false).text('Save Review');
+            }
+        });
+    });
+
+    $('#reviewSearch').on('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+            loadReviews(1);
+        }, 350);
+    });
+
+    $('#reviewStatus').on('change', function () {
+        loadReviews(1);
+    });
+
+    $(document).on('click', '#reviewPagination a', function (e) {
+        e.preventDefault();
+
+        const url = new URL($(this).attr('href'));
+        loadReviews(url.searchParams.get('page') || 1);
+    });
+
+    $(document).on('click', '.toggle-review-approval', function () {
+        const button = $(this);
+
+        button.prop('disabled', true);
+
+        $.ajax({
+            url: button.data('url'),
+            type: 'POST',
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                if (response.success) {
+                    showToast('success', response.message);
+                    loadReviews();
+                    return;
+                }
+
+                showToast('error', response.message || 'Unable to update review.');
+            },
+            error: function (xhr) {
+                showToast(
+                    'error',
+                    xhr.responseJSON?.message || 'Unable to update review.'
+                );
+            },
+            complete: function () {
+                button.prop('disabled', false);
+            }
+        });
+    });
+
+});
+
+
+function loadReviews(page = 1)
+{
+    $('#reviewTableWrapper').html(`
+        <div class="text-center py-5">Loading reviews...</div>
+    `);
+
+    $.ajax({
+        url: "{{ route('admin.reviews.data') }}",
+        type: 'GET',
+        data: {
+            search: $('#reviewSearch').val(),
+            status: $('#reviewStatus').val(),
+            page: page
+        },
+        success: function (response) {
+            if (!response.success) {
+                showToast('error', 'Unable to load reviews.');
+                return;
+            }
+
+            $('#reviewTableWrapper').html(response.html);
+            $('#reviewPagination').html(response.pagination);
+            $('#reviewTotal').text(response.total + ' total reviews');
+        },
+        error: function (xhr) {
+            console.error(xhr.responseText);
+            showToast('error', 'Unable to load reviews.');
+        }
+    });
+}
+
+</script>
+@endpush

@@ -29,9 +29,47 @@
 
     $('#sidebarToggle').on('click', function () {
 
-        $('.admin-sidebar').toggleClass('show');
+        const sidebar = $('.admin-sidebar');
+
+        if (window.innerWidth <= 767.98) {
+            sidebar.toggleClass('show');
+            return;
+        }
+
+        $('.admin-wrapper').toggleClass('sidebar-collapsed');
 
     });
+
+    $(document).on('click', function (event) {
+        if (
+            window.innerWidth <= 767.98 &&
+            $('.admin-sidebar').hasClass('show') &&
+            !$(event.target).closest('.admin-sidebar, #sidebarToggle').length
+        ) {
+            $('.admin-sidebar').removeClass('show');
+        }
+    });
+
+    $('#adminNotificationBtn').on('click', function () {
+        window.location.href = $(this).data('url');
+    });
+
+    function loadEnquiryNotification() {
+        const button = $('#adminNotificationBtn');
+
+        if (!button.length) {
+            return;
+        }
+
+        $.get(button.data('count-url'), function (response) {
+            if (response.success) {
+                $('.notification-count').text(response.unread)
+                    .toggle(response.unread > 0);
+            }
+        });
+    }
+
+    loadEnquiryNotification();
 
 
     /*

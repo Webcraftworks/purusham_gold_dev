@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Review;
 
 class ProductController extends Controller
 {
@@ -21,11 +22,16 @@ class ProductController extends Controller
             },
         ]);
 
-        $averageRating = $product->reviews->avg('rating') ?? 0;
+        $approvedReviews = Review::where('product_id', $product->id)
+            ->where('is_approved', true);
+
+        $approvedReviewsCount = (clone $approvedReviews)->count();
+        $averageRating = (clone $approvedReviews)->avg('rating') ?? 0;
 
         return view('frontend.products.show', compact(
             'product',
-            'averageRating'
+            'averageRating',
+            'approvedReviewsCount'
         ));
     }
 

@@ -144,6 +144,21 @@
     {{-- Orders Table --}}
     <div class="admin-card">
 
+        <div id="ordersFinancialSummary" class="admin-order-financial-summary mb-4" style="display:none;">
+            <div>
+                <span>Total Revenue</span>
+                <strong id="ordersRevenueTotal">Rs. 0.00</strong>
+            </div>
+            <div>
+                <span>Advance Received</span>
+                <strong id="ordersAdvanceTotal">Rs. 0.00</strong>
+            </div>
+            <div>
+                <span>Pending Amount</span>
+                <strong id="ordersPendingTotal">Rs. 0.00</strong>
+            </div>
+        </div>
+
         <div id="ordersTableWrapper">
 
             <div class="text-center py-5">
@@ -236,6 +251,8 @@ $(document).ready(function () {
 
                 $('#ordersPagination')
                     .html(response.pagination);
+
+                renderOrderFinancials(response.financials);
             },
 
             error: function (xhr) {
@@ -254,6 +271,15 @@ $(document).ready(function () {
             }
 
         });
+    }
+
+    function renderOrderFinancials(financials) {
+        if (!financials) return;
+
+        $('#ordersRevenueTotal').text('Rs. ' + Number(financials.revenue).toFixed(2));
+        $('#ordersAdvanceTotal').text('Rs. ' + Number(financials.advance_received).toFixed(2));
+        $('#ordersPendingTotal').text('Rs. ' + Number(financials.pending_amount).toFixed(2));
+        $('#ordersFinancialSummary').show();
     }
 
 

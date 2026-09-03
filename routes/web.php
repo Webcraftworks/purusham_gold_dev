@@ -10,6 +10,12 @@ use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\CustomerController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\BlogController as AdminBlogController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
+use App\Http\Controllers\Admin\NewsletterSubscriberController;
 use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\ProductController as FrontendProductController;
 use App\Http\Controllers\Frontend\ReviewController;
@@ -19,6 +25,9 @@ use App\Http\Controllers\Admin\ShippingLabelController;
 use App\Http\Controllers\Frontend\PageController;
 
 use App\Http\Controllers\Frontend\HomeController;
+use App\Http\Controllers\Frontend\BlogController as FrontendBlogController;
+use App\Http\Controllers\Frontend\EnquiryController as FrontendEnquiryController;
+use App\Http\Controllers\Frontend\NewsletterController;
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
@@ -104,6 +113,10 @@ Route::delete('/clear', [CartController::class, 'clear'])
 Route::get('/about-us', [PageController::class, 'about'])->name('about');
 Route::get('/how-to-order', [PageController::class, 'howToOrder'])->name('how-to-order');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::post('/contact/enquiry', [FrontendEnquiryController::class, 'store'])
+    ->name('contact.enquiry.store');
+Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])
+    ->name('newsletter.subscribe');
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])
     ->name('privacy-policy');
 
@@ -122,6 +135,12 @@ Route::get('/products/data', [FrontendProductController::class, 'data'])
 Route::get('/products/{product:slug}', [FrontendProductController::class, 'show'])
     ->name('products.show');
 Route::post('/products/{product}/reviews', [ReviewController::class,'store'])->middleware('auth')->name('products.reviews.store');
+
+Route::get('/blogs', [FrontendBlogController::class, 'index'])
+    ->name('blogs.index');
+
+Route::get('/blogs/{blog:slug}', [FrontendBlogController::class, 'show'])
+    ->name('blogs.show');
 /*
 |--------------------------------------------------------------------------
 | Customer Account
@@ -268,7 +287,7 @@ Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
 
-        Route::middleware('guest')->group(function () {
+        Route::middleware('guest:admin')->group(function () {
 
             Route::get('/login', [
                 AdminAuthController::class,
@@ -350,6 +369,49 @@ Route::prefix('admin')
                         '/{order}/shipping-label/print',
                         [ShippingLabelController::class, 'print']
                     )->name('shipping-label.print');
+            });
+
+            Route::get('/customers', [CustomerController::class, 'index'])
+                ->name('customers.index');
+
+            Route::get('/customers/data', [CustomerController::class, 'data'])
+                ->name('customers.data');
+
+            Route::prefix('reviews')->name('reviews.')->group(function () {
+                Route::get('/', [AdminReviewController::class, 'index'])->name('index');
+                Route::get('/data', [AdminReviewController::class, 'data'])->name('data');
+                Route::post('/', [AdminReviewController::class, 'store'])->name('store');
+                Route::post('/{review}/toggle-approval', [AdminReviewController::class, 'toggleApproval'])
+                    ->name('toggle-approval');
+            });
+
+            Route::prefix('blogs')->name('blogs.')->group(function () {
+                Route::get('/', [AdminBlogController::class, 'index'])->name('index');
+                Route::get('/data', [AdminBlogController::class, 'data'])->name('data');
+                Route::post('/', [AdminBlogController::class, 'store'])->name('store');
+                Route::put('/{blog}', [AdminBlogController::class, 'update'])->name('update');
+                Route::delete('/{blog}', [AdminBlogController::class, 'destroy'])->name('destroy');
+            });
+
+            Route::get('/settings', [SettingController::class, 'index'])
+                ->name('settings.index');
+            Route::post('/settings/announcement', [SettingController::class, 'updateAnnouncement'])
+                ->name('settings.announcement.update');
+            Route::get('/seo', [SettingController::class, 'seo'])
+                ->name('seo.index');
+            Route::post('/seo', [SettingController::class, 'updateSeo'])
+                ->name('seo.update');
+
+            Route::prefix('enquiries')->name('enquiries.')->group(function () {
+                Route::get('/', [AdminEnquiryController::class, 'index'])->name('index');
+                Route::get('/data', [AdminEnquiryController::class, 'data'])->name('data');
+                Route::get('/unread-count', [AdminEnquiryController::class, 'unreadCount'])->name('unread-count');
+                Route::post('/{enquiry}/read', [AdminEnquiryController::class, 'markRead'])->name('read');
+            });
+
+            Route::prefix('subscribers')->name('subscribers.')->group(function () {
+                Route::get('/', [NewsletterSubscriberController::class, 'index'])->name('index');
+                Route::get('/data', [NewsletterSubscriberController::class, 'data'])->name('data');
             });
 
             Route::prefix('coupons')->name('coupons.')->group(function () {

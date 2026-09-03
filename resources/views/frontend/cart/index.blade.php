@@ -4,7 +4,7 @@
 
 @section('content')
 
-<div class="container py-5">
+<div class="container cart-page py-5">
 
     <div class="mb-4">
         <h1 class="text-gold">

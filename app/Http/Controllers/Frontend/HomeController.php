@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\Blog;
 use App\Models\Product;
 
 class HomeController extends Controller
@@ -33,8 +34,16 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
+        $homeBlogs = Blog::with('category:id,name')
+            ->where('status', true)
+            ->whereNotNull('published_at')
+            ->latest('published_at')
+            ->take(10)
+            ->get();
+
         return view('frontend.pages.home', compact(
-            'homeProducts'
+            'homeProducts',
+            'homeBlogs'
         ));
     }
 }

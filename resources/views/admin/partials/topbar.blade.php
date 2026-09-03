@@ -26,7 +26,11 @@
     <div class="topbar-right">
 
         <button type="button"
-                class="notification-btn">
+            class="notification-btn"
+            id="adminNotificationBtn"
+            data-url="{{ route('admin.enquiries.index') }}"
+                data-count-url="{{ route('admin.enquiries.unread-count') }}"
+            aria-label="View enquiries">
 
             🔔
 
@@ -56,6 +60,20 @@
             </div>
 
         </div>
+
+        <form method="POST"
+              action="{{ route('admin.logout') }}"
+              class="admin-logout-form">
+
+            @csrf
+
+            <button type="submit"
+                    class="admin-logout-btn"
+                    title="Logout">
+                Logout
+            </button>
+
+        </form>
 
     </div>
 

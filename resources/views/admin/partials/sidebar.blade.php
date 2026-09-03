@@ -3,9 +3,12 @@
     <div class="admin-brand">
 
         <a href="{{ route('admin.dashboard') }}">
-
-            PURUSHAM
-            <span>GOLD</span>
+            <img src="{{ asset('assets/frontend/images/horizontel.png') }}"
+                 alt="Purusham Gold"
+                 class="admin-logo">
+              <img src="{{ asset('assets/frontend/images/favicon.png') }}"
+                  alt="Purusham Gold"
+                  class="admin-favicon">
 
         </a>
 
@@ -20,7 +23,7 @@
 
 
         <a href="{{ route('admin.dashboard') }}"
-           class="sidebar-link">
+              class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
 
             <span>▦</span>
             Dashboard
@@ -33,15 +36,15 @@
         </div>
 
 
-        <a href="#"
-           class="sidebar-link">
+        <a href="{{ route('admin.products.index') }}"
+              class="sidebar-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
 
             <span>◈</span>
             Products
 
         </a>
-       <a href="{{ route('admin.coupons.index') }}"
-           class="sidebar-link">
+        <a href="{{ route('admin.coupons.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}">
 
             <i class="bi bi-ticket-perforated"></i>
             Coupons
@@ -49,8 +52,8 @@
         </a>
 
 
-        <a href="#"
-           class="sidebar-link">
+        <a href="{{ route('admin.orders.index') }}"
+              class="sidebar-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
 
             <span>▤</span>
             Orders
@@ -58,8 +61,8 @@
         </a>
 
 
-        <a href="#"
-           class="sidebar-link">
+          <a href="{{ route('admin.customers.index') }}"
+              class="sidebar-link {{ request()->routeIs('admin.customers.index') ? 'active' : '' }}">
 
             <span>♙</span>
             Customers
@@ -72,8 +75,8 @@
         </div>
 
 
-        <a href="#"
-           class="sidebar-link">
+          <a href="{{ route('admin.reviews.index') }}"
+              class="sidebar-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
 
             <span>✦</span>
             Reviews
@@ -81,7 +84,7 @@
         </a>
 
 
-        <a href="#"
+          <a href="#"
            class="sidebar-link">
 
             <span>♡</span>
@@ -90,8 +93,8 @@
         </a>
 
 
-        <a href="#"
-           class="sidebar-link">
+        <a href="{{ route('admin.blogs.index') }}"
+              class="sidebar-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}">
 
             <span>▧</span>
             Blogs
@@ -104,11 +107,20 @@
         </div>
 
 
-        <a href="#"
-           class="sidebar-link">
+           <a href="{{ route('admin.enquiries.index') }}"
+              class="sidebar-link {{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}">
 
             <span>✉</span>
             Enquiries
+
+        </a>
+
+
+        <a href="{{ route('admin.subscribers.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}">
+
+            <span>✉</span>
+            Subscribers
 
         </a>
 
@@ -118,8 +130,8 @@
         </div>
 
 
-        <a href="#"
-           class="sidebar-link">
+          <a href="{{ route('admin.seo.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.seo.*') ? 'active' : '' }}">
 
             <span>⌕</span>
             SEO
@@ -127,8 +139,8 @@
         </a>
 
 
-        <a href="#"
-           class="sidebar-link">
+        <a href="{{ route('admin.settings.index') }}"
+              class="sidebar-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
 
             <span>⚙</span>
             Settings

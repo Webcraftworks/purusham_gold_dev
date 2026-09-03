@@ -1,6 +1,6 @@
 @if($orders->hasPages())
 
-    <div class="d-flex justify-content-center mt-4">
+    <div class="frontend-pagination d-flex justify-content-center mt-4">
 
         {{ $orders->links() }}
 

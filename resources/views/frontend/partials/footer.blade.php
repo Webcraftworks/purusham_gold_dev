@@ -8,7 +8,8 @@
             <div class="pg-footer-brand">
 
                 <div class="pg-footer-logo">
-                    PURUSHAM <span>GOLD</span>
+                    <img src="{{ asset('assets/frontend/images/horizontel.png') }}"
+                         alt="Purusham Gold">
                 </div>
 
                 <div class="pg-footer-line"></div>
@@ -52,6 +53,10 @@
 
                 <a href="{{ route('about') }}">
                     About Us
+                </a>
+
+                <a href="{{ route('blogs.index') }}">
+                    Blogs
                 </a>
 
                 <a href="{{ route('products.index') }}">
@@ -140,6 +145,15 @@
             <div>
                 © {{ date('Y') }} <strong>PURUSHAM GOLD</strong>.
                 All Rights Reserved.
+            </div>
+
+            <div class="pg-footer-credit">
+                Designed &amp; Developed by
+                <a href="https://www.instagram.com/elitewebsdesign_?igsi=MXNjZzAwZXV0cnp6&amp;utm_source=qr"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <strong>Elite Webs</strong>
+                </a>
             </div>
 
             <div class="pg-footer-social">
