@@ -42,7 +42,7 @@
             @endphp
 
 
-            <div class="col-12 col-md-6 col-xl-4">
+            <div class="col-12 col-md-6 col-xl-3">
 
                 <div class="product-card h-100">
 

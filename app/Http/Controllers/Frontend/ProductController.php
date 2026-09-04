@@ -128,16 +128,27 @@ class ProductController extends Controller
 
         $products = $query->paginate(12);
 
-
         return response()->json([
             'success' => true,
-
             'html' => view(
                 'frontend.products.partials.cards',
                 compact('products')
             )->render(),
-
-            'pagination' => $products->links(),
+            'pagination' => view(
+                'frontend.products.partials.pagination',
+                compact('products')
+            )->render(),
         ]);
+
+        // return response()->json([
+        //     'success' => true,
+
+        //     'html' => view(
+        //         'frontend.products.partials.cards',
+        //         compact('products')
+        //     )->render(),
+
+        //     'pagination' => $products->links(),
+        // ]);
     }
 }

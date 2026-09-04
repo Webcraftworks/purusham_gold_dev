@@ -7,7 +7,7 @@
 <div class="pg-faq-page">
 
     {{-- HERO --}}
-    <section class="pg-faq-hero">
+    <section class="page-hero">
         <div class="container">
             <div class="pg-faq-hero-inner">
 
@@ -453,7 +453,7 @@
                 </div>
                 <a
                     href="{{ route('contact') }}"
-                    class="btn btn-gold mt-3"
+                    class="btn btn-gold"
                 >
                      CONTACT US
                     <i class="bi bi-arrow-right"></i>

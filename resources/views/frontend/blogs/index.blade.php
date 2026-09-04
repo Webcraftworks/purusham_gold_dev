@@ -3,13 +3,26 @@
 @section('title', 'Blogs | Purusham Gold')
 
 @section('content')
+ {{-- HERO --}}
+    <section class="page-hero">
+        <div class="container">
+            <div class="pg-faq-hero-inner">
+
+                <span class="pg-faq-kicker">
+                   PURUSHAM GOLD JOURNAL
+                </span>
+
+                <h1>Wellness Insights</h1>
+
+                <p>
+                    Practical herbal wellness knowledge for your everyday vitality.
+                </p>
+
+            </div>
+        </div>
+    </section>
 <section class="pg-blog-page">
     <div class="container">
-        <div class="pg-blog-page-head">
-            <span class="pg-section-kicker">PURUSHAM GOLD JOURNAL</span>
-            <h1>Wellness Insights</h1>
-            <p>Practical Ayurvedic knowledge for your everyday vitality.</p>
-        </div>
 
         <div class="row g-4">
             @forelse($blogs as $blog)
