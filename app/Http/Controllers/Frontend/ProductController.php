@@ -12,13 +12,18 @@ class ProductController extends Controller
     public function verify(string $code)
     {
         $product = Product::where('authenticity_code', strtoupper($code))
-            ->where('status', true)
+            ->where('status', 'active')
             ->first();
 
         return view('frontend.products.verify', compact('product', 'code'));
     }
     public function show(Product $product)
     {
+        abort_if(
+            $product->status === 'inactive',
+            404
+        );
+
         $product->load([
             'variants',
             'images',
@@ -53,7 +58,7 @@ class ProductController extends Controller
     public function data(Request $request)
     {
         $query = Product::query()
-            ->where('status', true)
+            ->whereIn('status', ['active', 'coming_soon'])
             ->with([
                 'variants',
                 'images',

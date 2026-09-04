@@ -36,4 +36,9 @@ class PageController extends Controller
     {
         return view('frontend.pages.refund-policy');
     }
+
+    public function faq(): View
+    {
+        return view('frontend.pages.faq');
+    }
 }

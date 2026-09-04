@@ -67,15 +67,13 @@
             <h2>3. COD Orders with Advance Payment</h2>
 
             <p>
-                For eligible Cash on Delivery orders, an advance amount
-                may be collected before the order is processed.
+                For eligible Cash on Delivery orders, an advance payment
+                may be required before the order is processed.
             </p>
 
             <p>
-                If the order is cancelled before dispatch and the advance
-                is eligible for refund under the applicable cancellation
-                conditions, the refundable amount will be processed through
-                the applicable payment method.
+                The COD advance payment is non-refundable once the order
+                has been successfully placed.
             </p>
 
             <p>
@@ -236,13 +234,15 @@
 
             <p>
                 For cancellation, refund, return or replacement requests,
-                please contact Purusham Gold through our Contact Us page.
+                please contact Purusham Gold through our
+                <a href="{{ route('contact') }}">Contact Us</a> page.
             </p>
 
 
-            <p class="legal-updated">
-                Last Updated:
-                {{ now()->format('d M Y') }}
+            <p class="legal-disclaimer">
+                Nothing in this policy is intended to limit or exclude
+                any rights or remedies available to customers under
+                applicable law.
             </p>
 
         </div>

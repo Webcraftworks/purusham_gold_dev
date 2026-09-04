@@ -186,7 +186,35 @@
             </p>
 
 
-            <h2>11. Data Retention</h2>
+            <h2>11. Product Authenticity Verification</h2>
+
+            <p>
+                Purusham Gold products may include a QR code, unique authentication
+                code or similar verification feature to help customers verify product
+                authenticity.
+            </p>
+
+            <p>
+                When a customer scans the QR code or enters an authentication code,
+                the verification system may process the submitted code and related
+                verification information to determine whether the code is valid and
+                whether the product can be verified through our website.
+            </p>
+
+            <p>
+                Authentication codes are intended for product verification purposes
+                and should not be shared publicly or with unauthorised persons.
+            </p>
+
+            <p>
+                A successful verification result indicates that the submitted
+                authentication code has been recognised by our verification system
+                at the time of verification. Verification results may be subject to
+                our records, security checks and system availability.
+            </p>
+
+
+            <h2>12. Data Retention</h2>
 
             <p>
                 We may retain account, order, transaction and support
@@ -196,7 +224,7 @@
             </p>
 
 
-            <h2>12. Your Information</h2>
+            <h2>13. Your Information</h2>
 
             <p>
                 Depending on applicable law, you may have rights relating
@@ -210,7 +238,7 @@
             </p>
 
 
-            <h2>13. Children's Privacy</h2>
+            <h2>14. Children's Privacy</h2>
 
             <p>
                 Our website and products are intended for adults. We do
@@ -219,7 +247,7 @@
             </p>
 
 
-            <h2>14. Changes to This Policy</h2>
+            <h2>15. Changes to This Policy</h2>
 
             <p>
                 We may update this Privacy Policy from time to time to
@@ -229,17 +257,12 @@
             </p>
 
 
-            <h2>15. Contact Us</h2>
+            <h2>16. Contact Us</h2>
 
             <p>
                 For questions regarding this Privacy Policy, please
                 contact Purusham Gold through the contact information
                 provided on our Contact Us page.
-            </p>
-
-            <p class="legal-updated">
-                Last Updated:
-                {{ now()->format('d M Y') }}
             </p>
 
         </div>

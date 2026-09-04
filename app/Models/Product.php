@@ -26,12 +26,6 @@ class Product extends Model
         'sku',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'status' => 'boolean',
-        ];
-    }
 
     public function variants(): HasMany
     {

@@ -22,7 +22,8 @@
                 $hasSale = $variant && $variant->sale_price !== null;
 
                 $inStock = $product->variants->sum('stock') > 0;
-
+                $isComingSoon = $product->status === 'coming_soon';
+                $canPurchase = $product->status === 'active' && $inStock;
                 $image = $product->featured_image;
 
                 if (!$image && $product->images->count()) {
@@ -81,12 +82,14 @@
 
 
                         {{-- Stock Badge --}}
-                        @if(!$inStock)
-
+                        @if($isComingSoon)
+                            <span class="product-badge coming-soon-badge">
+                                COMING SOON
+                            </span>
+                        @elseif(!$inStock)
                             <span class="product-badge stock-badge">
                                 OUT OF STOCK
                             </span>
-
                         @endif
 
                     </div>
@@ -155,7 +158,17 @@
 
 
                         {{-- Button --}}
-                        @if($inStock)
+                        @if($isComingSoon)
+
+                            <a
+                                href="{{ route('products.show', $product->slug) }}"
+                                class="btn btn-outline-gold product-view-btn"
+                            >
+                                Coming Soon
+                                <i class="bi bi-clock"></i>
+                            </a>
+
+                        @elseif($inStock)
 
                             <a
                                 href="{{ route('products.show', $product->slug) }}"

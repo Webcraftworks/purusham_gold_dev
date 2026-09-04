@@ -70,6 +70,43 @@
 
             @endif
 
+            {{-- PRODUCT ASSURANCE --}}
+            <div class="product-assurance-grid">
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-star-fill"></i>
+                    <div>
+                        <strong>Herbal Blend</strong>
+                        <span>12 powerful herbs</span>
+                    </div>
+                </div>
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-gem"></i>
+                    <div>
+                        <strong>Premium Quality</strong>
+                        <span>Carefully crafted formula</span>
+                    </div>
+                </div>
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-shield-lock"></i>
+                    <div>
+                        <strong>Secure Checkout</strong>
+                        <span>Safe online payments</span>
+                    </div>
+                </div>
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-truck"></i>
+                    <div>
+                        <strong>Reliable Delivery</strong>
+                        <span>Order tracking available</span>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
 
 
@@ -78,7 +115,9 @@
 
             <div class="product-detail-content">
 
-                <span class="product-detail-kicker">PURUSHAM GOLD / AYURVEDIC WELLNESS</span>
+                <span class="product-detail-kicker">
+                    PURUSHAM GOLD / PREMIUM HERBAL WELLNESS
+                </span>
 
                 <h1 class="mb-3">
                     {{ $product->name }}
@@ -247,15 +286,34 @@
                 {{-- Add To Cart --}}
                 <div class="mt-4">
 
-                    <button
-                        type="button"
-                        id="addToCartBtn"
-                        class="btn btn-gold btn-lg w-100"
-                        data-product-id="{{ $product->id }}"
-                    >
-                        <i class="bi bi-cart-plus"></i>
-                        Add to Cart
-                    </button>
+                    @if($product->status === 'coming_soon')
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-gold btn-lg w-100"
+                            disabled
+                        >
+                            <i class="bi bi-clock"></i>
+                            Coming Soon
+                        </button>
+
+                        <div class="coming-soon-message mt-3">
+                            This product will be available shortly.
+                        </div>
+
+                    @else
+
+                        <button
+                            type="button"
+                            id="addToCartBtn"
+                            class="btn btn-gold btn-lg w-100"
+                            data-product-id="{{ $product->id }}"
+                        >
+                            <i class="bi bi-cart-plus"></i>
+                            Add to Cart
+                        </button>
+
+                    @endif
 
                 </div>
 

@@ -1,3 +1,6 @@
+<style>
+   .badge, .product-badge {margin-top: 10px !important;}
+</style>
 <header class="site-header">
 
     <nav class="navbar navbar-expand-lg navbar-dark">
@@ -133,7 +136,7 @@
                                href="{{ route('login') }}">
                                 Login
                             </a>
-                        </li>/
+                        </li>
                         {{-- Register --}}
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('register') ? 'active' : '' }}"
@@ -156,7 +159,7 @@
 
                                 <i class="bi bi-person-circle me-1"></i>
 
-                                
+
 
                             </a>
 

@@ -492,7 +492,11 @@ class ProductController extends Controller
 
             'status' => [
                 'required',
-                'boolean',
+                Rule::in([
+                    'active',
+                    'coming_soon',
+                    'inactive',
+                ]),
             ],
 
 
@@ -633,10 +637,7 @@ class ProductController extends Controller
                 ?? '',
 
             'status' =>
-                (bool) (
-                    $validated['status']
-                    ?? true
-                ),
+                $validated['status'] ?? 'active',
 
             'meta_title' =>
                 $validated['meta_title']

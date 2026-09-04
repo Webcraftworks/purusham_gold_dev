@@ -117,7 +117,6 @@
 
 
                 <div class="col-12 col-md-6">
-
                     <label class="form-label">
                         Status
                     </label>
@@ -125,31 +124,50 @@
                     <select
                         name="status"
                         class="form-select"
+                        required
                     >
-
                         <option
-                            value="1"
-                            @selected(old('status', $product->status ?? true))
+                            value="active"
+                            @selected(
+                                old(
+                                    'status',
+                                    $product->status ?? 'active'
+                                ) === 'active'
+                            )
                         >
                             Active
                         </option>
 
                         <option
-                            value="0"
+                            value="coming_soon"
                             @selected(
                                 old(
                                     'status',
-                                    isset($product)
-                                        ? $product->status
-                                        : true
-                                ) == false
+                                    $product->status ?? 'active'
+                                ) === 'coming_soon'
+                            )
+                        >
+                            Coming Soon
+                        </option>
+
+                        <option
+                            value="inactive"
+                            @selected(
+                                old(
+                                    'status',
+                                    $product->status ?? 'active'
+                                ) === 'inactive'
                             )
                         >
                             Inactive
                         </option>
-
                     </select>
 
+                    <small class="text-muted">
+                        Active products can be purchased.
+                        Coming Soon products are visible but cannot be purchased.
+                        Inactive products are hidden from the storefront.
+                    </small>
                 </div>
 
 

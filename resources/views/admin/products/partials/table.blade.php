@@ -100,18 +100,22 @@
 
             <td>
 
-                @if($product->status)
+                @php
+                    $status = $product->status;
+                @endphp
 
+                @if($status === 'active')
                     <span class="badge bg-success">
                         Active
                     </span>
-
+                @elseif($status === 'coming_soon')
+                    <span class="badge bg-warning text-dark">
+                        Coming Soon
+                    </span>
                 @else
-
                     <span class="badge bg-secondary">
                         Inactive
                     </span>
-
                 @endif
 
             </td>

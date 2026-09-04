@@ -83,7 +83,7 @@ class CartController extends Controller
         |--------------------------------------------------------------------------
         */
         $product = Product::where('id', $validated['product_id'])
-            ->where('status', true)
+            ->where('status', 'active')
             ->first();
 
         if (!$product) {

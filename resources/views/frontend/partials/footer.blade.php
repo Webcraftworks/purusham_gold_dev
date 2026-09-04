@@ -1,5 +1,106 @@
 <footer class="pg-footer">
 
+    {{-- FOOTER TRUST MARQUEE --}}
+    <div class="pg-footer-trust">
+
+        <div class="pg-footer-trust-track">
+
+            {{-- GROUP 1 --}}
+            <div class="pg-footer-trust-group">
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>SECURE CHECKOUT</strong>
+                        <span>Safe &amp; secure payments</span>
+                    </div>
+                </div>
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-patch-check"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>QUALITY FOCUSED</strong>
+                        <span>Premium wellness products</span>
+                    </div>
+                </div>
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>RELIABLE DELIVERY</strong>
+                        <span>Track your order easily</span>
+                    </div>
+                </div>
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>CUSTOMER SUPPORT</strong>
+                        <span>We're here to help</span>
+                    </div>
+                </div>
+
+            </div>
+
+            {{-- GROUP 2 --}}
+            <div class="pg-footer-trust-group" aria-hidden="true">
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>SECURE CHECKOUT</strong>
+                        <span>Safe &amp; secure payments</span>
+                    </div>
+                </div>
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-patch-check"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>QUALITY FOCUSED</strong>
+                        <span>Premium wellness products</span>
+                    </div>
+                </div>
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>RELIABLE DELIVERY</strong>
+                        <span>Track your order easily</span>
+                    </div>
+                </div>
+
+                <div class="pg-footer-trust-card">
+                    <div class="pg-footer-trust-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <div class="pg-footer-trust-text">
+                        <strong>CUSTOMER SUPPORT</strong>
+                        <span>We're here to help</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {{-- FOOTER CONTENT --}}
     <div class="container">
 
         <div class="pg-footer-main">
@@ -15,7 +116,7 @@
                 <div class="pg-footer-line"></div>
 
                 <p>
-                    Premium Ayurvedic wellness crafted for modern men.
+                    Premium herbal wellness crafted for modern men.
                     Discover a refined blend of tradition, quality and
                     everyday vitality.
                 </p>
@@ -23,8 +124,8 @@
                 <div class="pg-footer-badges">
 
                     <div>
-                        <i class="bi bi-leaf"></i>
-                        <span>Ayurvedic<br>Blend</span>
+                        <i class="bi bi-star-fill"></i>
+                        <span>Herbal<br>Blend</span>
                     </div>
 
                     <div>
@@ -47,25 +148,11 @@
 
                 <h6>COMPANY</h6>
 
-                <a href="{{ route('home') }}">
-                    Home
-                </a>
-
-                <a href="{{ route('about') }}">
-                    About Us
-                </a>
-
-                <a href="{{ route('blogs.index') }}">
-                    Blogs
-                </a>
-
-                <a href="{{ route('products.index') }}">
-                    Shop
-                </a>
-
-                <a href="{{ route('contact') }}">
-                    Contact Us
-                </a>
+                <a href="{{ route('home') }}">Home</a>
+                <a href="{{ route('about') }}">About Us</a>
+                <a href="{{ route('blogs.index') }}">Blogs</a>
+                <a href="{{ route('products.index') }}">Shop</a>
+                <a href="{{ route('contact') }}">Contact Us</a>
 
             </div>
 
@@ -75,17 +162,10 @@
 
                 <h6>POLICIES</h6>
 
-                <a href="{{ route('privacy') }}">
-                    Privacy Policy
-                </a>
-
-                <a href="{{ route('refund') }}">
-                    Refund Policy
-                </a>
-
-                <a href="{{ route('terms') }}">
-                    Terms & Conditions
-                </a>
+                <a href="{{ route('faq') }}">FAQ</a>
+                <a href="{{ route('privacy') }}">Privacy Policy</a>
+                <a href="{{ route('refund') }}">Cancellation & Refund Policy</a>
+                <a href="{{ route('terms') }}">Terms &amp; Conditions</a>
 
             </div>
 
@@ -95,45 +175,16 @@
 
                 <h6>ORDER</h6>
 
-                <a href="{{ route('how-to-order') }}">
-                    How To Order
-                </a>
+                <a href="{{ route('how-to-order') }}">How To Order</a>
 
                 @auth
-                    <a href="{{ route('account.orders') }}">
-                        My Orders
-                    </a>
+                    <a href="{{ route('account.orders') }}">My Orders</a>
                 @else
-                    <a href="{{ route('login') }}">
-                        Track Order
-                    </a>
+                    <a href="{{ route('login') }}">Track Order</a>
                 @endauth
 
-                <a href="{{ route('products.index') }}">
-                    Shop Now
-                </a>
+                <a href="{{ route('products.index') }}">Shop Now</a>
 
-            </div>
-
-        </div>
-
-
-        {{-- FOOTER TRUST BAR --}}
-        <div class="pg-footer-trust">
-
-            <div>
-                <i class="bi bi-lock-fill"></i>
-                <span>SECURE PAYMENTS</span>
-            </div>
-
-            <div>
-                <i class="bi bi-patch-check-fill"></i>
-                <span>QUALITY FOCUSED</span>
-            </div>
-
-            <div>
-                <i class="bi bi-headset"></i>
-                <span>CUSTOMER SUPPORT</span>
             </div>
 
         </div>
@@ -143,13 +194,15 @@
         <div class="pg-footer-bottom">
 
             <div>
-                © {{ date('Y') }} <strong>PURUSHAM GOLD</strong>.
+                © {{ date('Y') }}
+                <strong>PURUSHAM GOLD</strong>.
                 All Rights Reserved.
             </div>
 
             <div class="pg-footer-credit">
                 Designed &amp; Developed by
-                <a href="https://www.instagram.com/elitewebsdesign_?igsi=MXNjZzAwZXV0cnp6&amp;utm_source=qr"
+
+                <a href="https://www.instagram.com/elitewebsdesign_?igsi=MXNjZzAwZXV0cnp6&utm_source=qr"
                    target="_blank"
                    rel="noopener noreferrer">
                     <strong>Elite Webs</strong>

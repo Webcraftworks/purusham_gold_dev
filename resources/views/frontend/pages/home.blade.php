@@ -1,6 +1,6 @@
 @extends('layouts.frontend.app')
 
-@section('title', 'Purusham Gold | Premium Ayurvedic Wellness')
+@section('title', 'Purusham Gold | Premium Herbal Wellness')
 
 @section('content')
 
@@ -32,8 +32,8 @@
                     </h2>
 
                     <p>
-                        A premium Ayurvedic blend crafted for men's
-                        daily wellness, energy and vitality.
+                        A premium herbal blend crafted with traditionally
+                        used Indian herbs for men's daily wellness.
                     </p>
 
                     <div class="pg-hero-actions">
@@ -55,7 +55,7 @@
                     <div class="pg-hero-trust">
 
                         <div>
-                            <i class="bi bi-leaf"></i>
+                            <i class="bi bi-star-fill"></i>
                             <span>12 Powerful Herbs</span>
                         </div>
 
@@ -83,7 +83,7 @@
                     <div class="pg-orbit pg-orbit-outer"></div>
                     <div class="pg-orbit pg-orbit-middle"></div>
 
-                    <div class="pg-logo-circle">
+                    {{-- <div class="pg-logo-circle">
 
                         <div class="pg-logo-inner">
 
@@ -103,15 +103,21 @@
                             </div>
 
                             <small>
-                                PREMIUM AYURVEDIC WELLNESS
+                                PREMIUM HERBAL WELLNESS
                             </small>
 
                         </div>
 
+                    </div> --}}
+                    <div class="pg-hero-logo">
+                        <img
+                            src="{{ asset('assets/frontend/images/favicon.png') }}"
+                            alt="Purusham Gold"
+                        >
                     </div>
 
                     <div class="pg-circle-tag">
-                        <i class="bi bi-leaf"></i>
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                         12 POWERFUL HERBS
                     </div>
 
@@ -155,12 +161,12 @@
             <div class="col-6 col-lg-3">
                 <div class="pg-benefit-item">
                     <div class="pg-benefit-icon">
-                        <i class="bi bi-leaf"></i>
+                        <i class="bi bi-star-fill"></i>
                     </div>
 
                     <div>
-                        <strong>AYURVEDIC BLEND</strong>
-                        <span>12 powerful herbs</span>
+                        <strong>HERBAL WELLNESS BLEND</strong>
+                        <span>12 traditionally used herbs</span>
                     </div>
                 </div>
             </div>
@@ -301,7 +307,7 @@
             </h2>
 
             <p>
-                A premium Ayurvedic wellness blend made with carefully
+                A premium herbal wellness blend made with carefully
                 selected ingredients and crafted for everyday use.
             </p>
         </div>
@@ -315,7 +321,7 @@
                     <div class="pg-why-number">01</div>
 
                     <div class="pg-why-icon">
-                        <i class="bi bi-leaf"></i>
+                        <i class="bi bi-star-fill"></i>
                     </div>
 
                     <h3>12 Powerful Herbs</h3>
@@ -372,7 +378,7 @@
 
     </div>
 </section>
-{{-- STEP 5 : AYURVEDIC POWER --}}
+{{-- STEP 5 : HERBAL WELLNESS --}}
 <section class="pg-power">
     <div class="container">
 
@@ -406,27 +412,27 @@
                     </span>
 
                     <h2>
-                        Ancient Ayurveda.
+                          Traditional Herbs.
                         <span>Premium Wellness.</span>
                     </h2>
 
                     <p class="pg-power-intro">
                         Purusham Gold brings together a carefully selected
-                        blend of powerful Ayurvedic herbs enriched with
-                        Shilajit for a premium daily wellness experience.
+                        blend of traditionally used Indian herbs enriched
+                        with Shilajit for a premium daily wellness experience.
                     </p>
 
                     <div class="pg-power-points">
 
                         <div class="pg-power-point">
                             <div class="pg-power-point-icon">
-                                <i class="bi bi-leaf"></i>
+                                <i class="bi bi-star-fill"></i>
                             </div>
 
                             <div>
                                 <strong>12 Powerful Herbs</strong>
                                 <span>
-                                    Carefully selected Ayurvedic ingredients.
+                                    Carefully selected herbal ingredients.
                                 </span>
                             </div>
                         </div>
@@ -590,7 +596,7 @@
                 </h2>
 
                 <p>
-                    Discover our premium Ayurvedic wellness range
+                    Discover our premium herbal wellness range
                     crafted for men's daily vitality.
                 </p>
 
@@ -635,7 +641,6 @@
         </div>
     </div>
 </section>
-
 @push('scripts')
 <script>
 $('#newsletterForm').on('submit', function (event) {

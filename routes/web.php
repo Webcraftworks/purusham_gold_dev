@@ -112,6 +112,7 @@ Route::delete('/clear', [CartController::class, 'clear'])
 });
 
 Route::get('/about-us', [PageController::class, 'about'])->name('about');
+Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 Route::get('/how-to-order', [PageController::class, 'howToOrder'])->name('how-to-order');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact/enquiry', [FrontendEnquiryController::class, 'store'])
