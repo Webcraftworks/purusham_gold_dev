@@ -4,12 +4,22 @@
 
 @section('content')
 
+@php
+    $currentHour = now()->hour;
+    $greeting = match (true) {
+        $currentHour < 12 => 'Good morning',
+        $currentHour < 17 => 'Good afternoon',
+        $currentHour < 21 => 'Good evening',
+        default => 'Good night',
+    };
+@endphp
+
 <div class="container-fluid">
 
     <div class="admin-dashboard-heading">
         <div>
             <span class="admin-dashboard-kicker">PURUSHAM GOLD / CONTROL CENTRE</span>
-            <h2 class="mb-1">Good morning, Administrator</h2>
+            <h2 class="mb-1">{{ $greeting }}, Administrator</h2>
             <p class="text-muted mb-0">Here is what is happening across your store.</p>
         </div>
         <div class="admin-dashboard-date">

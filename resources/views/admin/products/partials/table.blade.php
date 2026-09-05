@@ -55,7 +55,7 @@
                             alt="{{ $product->name }}"
                             width="55"
                             height="55"
-                            class="rounded object-fit-cover"
+                            class="rounded object-fit-contain"
                         >
 
                     @else

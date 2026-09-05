@@ -694,7 +694,7 @@
 .product-preview-image {
     width: 180px;
     height: 180px;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 12px;
     border: 1px solid rgba(212, 175, 55, 0.25);
 }
