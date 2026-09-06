@@ -171,6 +171,9 @@ class ProductController extends Controller
             $product->sku
         );
 
+        $this->syncFaqs($request, $product);
+        $this->storeVideos($request, $product);
+
 
         return response()->json([
 
@@ -199,6 +202,8 @@ class ProductController extends Controller
         $product->load([
             'variants',
             'images',
+            'videos',
+            'faqs',
         ]);
 
         return view('admin.products.form', compact('product'));
@@ -312,6 +317,9 @@ class ProductController extends Controller
             $product->sku
         );
 
+        $this->syncFaqs($request, $product);
+        $this->storeVideos($request, $product);
+
 
         return response()->json([
 
@@ -401,6 +409,13 @@ class ProductController extends Controller
             ->images()
             ->delete();
 
+        foreach ($product->videos()->get() as $video) {
+            Storage::disk('public')->delete($video->video);
+        }
+
+        $product->videos()->delete();
+        $product->faqs()->delete();
+
 
         /*
         |--------------------------------------------------------------------------
@@ -481,6 +496,42 @@ class ProductController extends Controller
                 'image',
                 'mimes:jpg,jpeg,png,webp',
                 'max:4096',
+            ],
+
+            'videos' => [
+                'nullable',
+                'array',
+                'max:10',
+            ],
+
+            'videos.*' => [
+                'file',
+                'mimes:mp4,mov,webm,avi',
+                'max:15360',
+            ],
+
+            'faqs' => [
+                'nullable',
+                'array',
+                'max:30',
+            ],
+
+            'faqs.*.question' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+
+            'faqs.*.answer' => [
+                'nullable',
+                'string',
+                'max:2000',
+            ],
+
+            'faqs.*.sort_order' => [
+                'nullable',
+                'integer',
+                'min:0',
             ],
 
 
@@ -847,6 +898,40 @@ class ProductController extends Controller
 
 
         $query->delete();
+    }
+
+    private function syncFaqs(Request $request, Product $product): void
+    {
+        $product->faqs()->delete();
+
+        foreach ($request->input('faqs', []) as $index => $faqData) {
+            $question = trim((string) ($faqData['question'] ?? ''));
+            $answer = trim((string) ($faqData['answer'] ?? ''));
+
+            if ($question === '' || $answer === '') {
+                continue;
+            }
+
+            $product->faqs()->create([
+                'question' => $question,
+                'answer' => $answer,
+                'sort_order' => (int) ($faqData['sort_order'] ?? $index),
+                'status' => true,
+            ]);
+        }
+    }
+
+    private function storeVideos(Request $request, Product $product): void
+    {
+        $sortOrder = $product->videos()->count();
+
+        foreach ($request->file('videos', []) as $index => $video) {
+            $product->videos()->create([
+                'video' => $video->store('products/videos', 'public'),
+                'sort_order' => $sortOrder + $index,
+                'status' => true,
+            ]);
+        }
     }
 
     private function generateSku(): string

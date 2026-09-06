@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Review;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ReviewController extends Controller
 {
@@ -21,18 +22,43 @@ class ReviewController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        $mediaRules = [
+            'nullable',
+            'file',
+            'mimes:jpg,jpeg,png,webp,mp4,mov,webm,avi',
+            'max:15360',
+        ];
+
+        if ($request->hasFile('media') && str_starts_with($request->file('media')->getMimeType(), 'image/')) {
+            $mediaRules[] = 'max:1024';
+        }
+
         $validated = $request->validate([
             'product_id' => ['required', 'integer', 'exists:products,id'],
             'name' => ['required', 'string', 'max:150'],
             'email' => ['nullable', 'email', 'max:255'],
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'review' => ['required', 'string', 'min:5', 'max:2000'],
+            'media' => $mediaRules,
         ]);
+
+        $mediaPath = null;
+        $mediaType = null;
+
+        if ($request->hasFile('media')) {
+            $media = $request->file('media');
+            $mediaPath = $media->store('reviews', 'public');
+            $mediaType = str_starts_with($media->getMimeType(), 'video/')
+                ? 'video'
+                : 'image';
+        }
 
         Review::create([
             'product_id' => $validated['product_id'],
             'name' => $validated['name'],
             'email' => $validated['email'] ?? null,
+            'image' => $mediaPath,
+            'media_type' => $mediaType,
             'rating' => $validated['rating'],
             'review' => $validated['review'],
             'source' => 'admin',

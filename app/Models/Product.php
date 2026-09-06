@@ -38,6 +38,20 @@ class Product extends Model
             ->orderBy('sort_order');
     }
 
+    public function videos(): HasMany
+    {
+        return $this->hasMany(ProductVideo::class)
+            ->where('status', true)
+            ->orderBy('sort_order');
+    }
+
+    public function faqs(): HasMany
+    {
+        return $this->hasMany(ProductFaq::class)
+            ->where('status', true)
+            ->orderBy('sort_order');
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);

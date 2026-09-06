@@ -414,6 +414,95 @@
         </div>
         @endif
 
+        {{-- Product Videos --}}
+        <div class="admin-card mb-4">
+            <div class="admin-section-title">
+                <h5>Product Videos</h5>
+            </div>
+
+            <label class="form-label" for="productVideos">Upload Videos</label>
+            <input
+                type="file"
+                name="videos[]"
+                id="productVideos"
+                class="form-control"
+                accept="video/mp4,video/quicktime,video/webm,video/x-msvideo"
+                multiple
+            >
+            <small class="text-muted">MP4, MOV, WebM or AVI. Maximum 15 MB per video, up to 10 videos.</small>
+
+            @if(isset($product) && $product->videos->count())
+                <div class="row g-3 mt-2">
+                    @foreach($product->videos as $video)
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <video class="w-100 rounded bg-dark" controls preload="metadata">
+                                <source src="{{ asset('storage/' . $video->video) }}">
+                            </video>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
+        </div>
+
+        {{-- Product FAQs --}}
+        <div class="admin-card mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="admin-section-title mb-0">
+                    <h5>Product FAQs</h5>
+                </div>
+                <button type="button" class="btn btn-sm btn-gold" id="addProductFaq">
+                    <i class="bi bi-plus-lg"></i> Add FAQ
+                </button>
+            </div>
+
+            <div id="productFaqs">
+                @if(isset($product) && $product->faqs->count())
+                    @foreach($product->faqs as $index => $faq)
+                        <div class="product-faq-row row g-3 mb-3 align-items-end">
+                            <div class="col-12 col-lg-5">
+                                <label class="form-label">Question</label>
+                                <input type="text" name="faqs[{{ $index }}][question]" class="form-control" value="{{ $faq->question }}" maxlength="255">
+                            </div>
+                            <div class="col-12 col-lg-5">
+                                <label class="form-label">Answer</label>
+                                <textarea name="faqs[{{ $index }}][answer]" class="form-control" rows="2" maxlength="2000">{{ $faq->answer }}</textarea>
+                            </div>
+                            <div class="col-8 col-lg-1">
+                                <label class="form-label">Order</label>
+                                <input type="number" name="faqs[{{ $index }}][sort_order]" class="form-control" value="{{ $faq->sort_order }}" min="0">
+                            </div>
+                            <div class="col-4 col-lg-1">
+                                <button type="button" class="btn btn-outline-danger remove-product-faq" title="Remove FAQ">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    @endforeach
+                @else
+                    <div class="product-faq-row row g-3 mb-3 align-items-end">
+                        <div class="col-12 col-lg-5">
+                            <label class="form-label">Question</label>
+                            <input type="text" name="faqs[0][question]" class="form-control" maxlength="255">
+                        </div>
+                        <div class="col-12 col-lg-5">
+                            <label class="form-label">Answer</label>
+                            <textarea name="faqs[0][answer]" class="form-control" rows="2" maxlength="2000"></textarea>
+                        </div>
+                        <div class="col-8 col-lg-1">
+                            <label class="form-label">Order</label>
+                            <input type="number" name="faqs[0][sort_order]" class="form-control" value="0" min="0">
+                        </div>
+                        <div class="col-4 col-lg-1">
+                            <button type="button" class="btn btn-outline-danger remove-product-faq" title="Remove FAQ">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                @endif
+            </div>
+            <small class="text-muted">Blank FAQ rows are ignored.</small>
+        </div>
+
         {{-- Product Variants --}}
         <div class="admin-card mb-4">
 
@@ -822,6 +911,40 @@
 <script>
 
 $(document).ready(function () {
+
+    let productFaqIndex = $('#productFaqs .product-faq-row').length;
+
+    $('#addProductFaq').on('click', function () {
+        $('#productFaqs').append(`
+            <div class="product-faq-row row g-3 mb-3 align-items-end">
+                <div class="col-12 col-lg-5">
+                    <label class="form-label">Question</label>
+                    <input type="text" name="faqs[${productFaqIndex}][question]" class="form-control" maxlength="255">
+                </div>
+                <div class="col-12 col-lg-5">
+                    <label class="form-label">Answer</label>
+                    <textarea name="faqs[${productFaqIndex}][answer]" class="form-control" rows="2" maxlength="2000"></textarea>
+                </div>
+                <div class="col-8 col-lg-1">
+                    <label class="form-label">Order</label>
+                    <input type="number" name="faqs[${productFaqIndex}][sort_order]" class="form-control" value="${productFaqIndex}" min="0">
+                </div>
+                <div class="col-4 col-lg-1">
+                    <button type="button" class="btn btn-outline-danger remove-product-faq" title="Remove FAQ"><i class="bi bi-trash"></i></button>
+                </div>
+            </div>
+        `);
+        productFaqIndex++;
+    });
+
+    $(document).on('click', '.remove-product-faq', function () {
+        const rows = $('#productFaqs .product-faq-row');
+        if (rows.length > 1) {
+            $(this).closest('.product-faq-row').remove();
+        } else {
+            $(this).closest('.product-faq-row').find('input, textarea').val('');
+        }
+    });
     let variantIndex =
     $('.variant-row').length;
 
@@ -1080,6 +1203,15 @@ $(document).ready(function () {
     $('#productForm').on('submit', function (e) {
 
         e.preventDefault();
+
+        const maxVideoSize = 15 * 1024 * 1024;
+        const oversizedVideo = Array.from($('#productVideos')[0]?.files || [])
+            .find(file => file.size > maxVideoSize);
+
+        if (oversizedVideo) {
+            showToast('error', 'Each product video must be 15 MB or smaller.');
+            return;
+        }
 
         syncVariantSkus();
 

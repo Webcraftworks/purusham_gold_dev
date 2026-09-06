@@ -12,20 +12,45 @@ class ReviewController extends Controller
 {
     public function store(Request $request, Product $product)
     {
+        $mediaRules = [
+            'nullable',
+            'file',
+            'mimes:jpg,jpeg,png,webp,mp4,mov,webm,avi',
+            'max:15360',
+        ];
+
+        if ($request->hasFile('media') && str_starts_with($request->file('media')->getMimeType(), 'image/')) {
+            $mediaRules[] = 'max:1024';
+        }
+
         $validated = $request->validate([
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'review' => ['required', 'string', 'min:5', 'max:2000'],
+            'media' => $mediaRules,
         ]);
+
+        $mediaPath = null;
+        $mediaType = null;
+
+        if ($request->hasFile('media')) {
+            $media = $request->file('media');
+            $mediaPath = $media->store('reviews', 'public');
+            $mediaType = str_starts_with($media->getMimeType(), 'video/')
+                ? 'video'
+                : 'image';
+        }
 
         $review = Review::create([
             'product_id' => $product->id,
             'user_id' => Auth::id(),
             'name' => Auth::user()->name,
             'email' => Auth::user()->email,
+            'image' => $mediaPath,
+            'media_type' => $mediaType,
             'rating' => $validated['rating'],
             'review' => $validated['review'],
             'source' => 'website',
-            'is_approved' => false,
+            'is_approved' => $validated['rating'] >= 4,
         ]);
 
         return response()->json([

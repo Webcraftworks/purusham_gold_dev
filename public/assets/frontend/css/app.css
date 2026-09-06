@@ -5271,7 +5271,8 @@ select:focus-visible {
     font-weight: 900;
 }
 
-.pg-review-avatar img {
+.pg-review-avatar img,
+.pg-review-avatar video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -6583,6 +6584,11 @@ body .btn-lg {
 /* =========================================================
    ANNOUNCEMENT BAR
 ========================================================= */
+
+html,
+body {
+    overflow-x: hidden;
+}
 
 .pg-announcement-bar {
     position: sticky;

@@ -13,6 +13,7 @@ class Review extends Model
         'name',
         'email',
         'image',
+        'media_type',
         'rating',
         'review',
         'source',

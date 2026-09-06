@@ -24,50 +24,93 @@
         {{-- Product Images --}}
         <div class="col-lg-6">
 
-            <div class="product-detail-image-wrapper">
+            @php
+                $productImages = collect();
 
-                <span class="product-image-label">
-                    <i class="bi bi-patch-check-fill"></i>
-                    Premium Wellness
-                </span>
+                if ($product->featured_image) {
+                    $productImages->push([
+                        'src' => asset('storage/' . $product->featured_image),
+                        'alt' => $product->name,
+                    ]);
+                }
 
-                <img
-                    id="mainProductImage"
-                    src="{{ asset('storage/' . $product->featured_image) }}"
-                    alt="{{ $product->name }}"
-                    class="product-detail-image"
-                >
+                foreach ($product->images as $image) {
+                    $productImages->push([
+                        'src' => asset('storage/' . $image->image),
+                        'alt' => $image->alt_text ?: $product->name,
+                    ]);
+                }
+            @endphp
 
-            </div>
+            @if($productImages->count())
+                <div id="productImageCarousel" class="product-image-carousel carousel slide" data-bs-ride="false">
+                    <div class="carousel-inner">
+                        @foreach($productImages as $index => $image)
+                            <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                                <div class="product-detail-image-wrapper">
+                                    @if($index === 0)
+                                        <span class="product-image-label">
+                                            <i class="bi bi-patch-check-fill"></i>
+                                            Premium Wellness
+                                        </span>
+                                    @endif
 
+                                    <img
+                                        src="{{ $image['src'] }}"
+                                        alt="{{ $image['alt'] }}"
+                                        class="product-detail-image"
+                                    >
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
 
-            @if($product->images->count())
+                    @if($productImages->count() > 1)
+                        <button class="carousel-control-prev" type="button" data-bs-target="#productImageCarousel" data-bs-slide="prev" aria-label="Previous product image">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#productImageCarousel" data-bs-slide="next" aria-label="Next product image">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
 
-                <div class="row g-2 mt-3">
-
-                    @foreach($product->images as $image)
-
-                        <div class="col-3 col-md-2">
-
-                            <button
-                                type="button"
-                                class="product-thumb"
-                                data-image="{{ asset('storage/' . $image->image) }}"
-                            >
-
-                                <img
-                                    src="{{ asset('storage/' . $image->image) }}"
-                                    alt="{{ $image->alt_text }}"
-                                >
-
-                            </button>
-
+                        <div class="product-image-dots" role="tablist" aria-label="Product images">
+                            @foreach($productImages as $index => $image)
+                                <button
+                                    type="button"
+                                    class="{{ $index === 0 ? 'active' : '' }}"
+                                    data-bs-target="#productImageCarousel"
+                                    data-bs-slide-to="{{ $index }}"
+                                    aria-label="Show product image {{ $index + 1 }}"
+                                    aria-current="{{ $index === 0 ? 'true' : 'false' }}"
+                                ></button>
+                            @endforeach
                         </div>
-
-                    @endforeach
-
+                    @endif
                 </div>
+            @endif
 
+            @if($product->videos->count())
+                <div id="productVideoCarousel" class="product-video-carousel carousel slide mt-4" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-inner">
+                        @foreach($product->videos as $index => $video)
+                            <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                                <video class="product-detail-video" controls muted playsinline preload="metadata">
+                                    <source src="{{ asset('storage/' . $video->video) }}">
+                                    Your browser does not support video playback.
+                                </video>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    @if($product->videos->count() > 1)
+                        <button class="carousel-control-prev" type="button" data-bs-target="#productVideoCarousel" data-bs-slide="prev" aria-label="Previous video">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#productVideoCarousel" data-bs-slide="next" aria-label="Next video">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    @endif
+                </div>
             @endif
 
             {{-- PRODUCT ASSURANCE --}}
@@ -325,6 +368,7 @@
                 >
                 </div>
 
+                @if(false)
 
                 {{-- Description --}}
                 @if($product->description)
@@ -341,6 +385,28 @@
 
                     </div>
 
+                @endif
+
+                @if($product->faqs->count())
+                    <section class="product-faqs mt-5">
+                        <span class="section-subtitle">PRODUCT FAQS</span>
+                        <h2 class="section-title">Questions & Answers</h2>
+
+                        <div class="accordion mt-4" id="productFaqAccordion">
+                            @foreach($product->faqs as $index => $faq)
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="productFaqHeading{{ $faq->id }}">
+                                        <button class="accordion-button {{ $index ? 'collapsed' : '' }}" type="button" data-bs-toggle="collapse" data-bs-target="#productFaq{{ $faq->id }}" aria-expanded="{{ $index ? 'false' : 'true' }}" aria-controls="productFaq{{ $faq->id }}">
+                                            {{ $faq->question }}
+                                        </button>
+                                    </h3>
+                                    <div id="productFaq{{ $faq->id }}" class="accordion-collapse collapse {{ $index ? '' : 'show' }}" data-bs-parent="#productFaqAccordion">
+                                        <div class="accordion-body">{{ $faq->answer }}</div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
                 @endif
 
 
@@ -381,12 +447,15 @@
                     </div>
 
 
-                    {{-- Review List --}}
-                    <div class="review-list">
+                    {{-- Review Slider --}}
+                    <div id="productReviewCarousel" class="review-slider carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
 
-                        @forelse($product->reviews as $review)
+                        <div class="carousel-inner">
 
-                            <div class="review-item mb-4">
+                            @forelse($product->reviews as $index => $review)
+
+                                <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                                    <div class="review-item">
 
                                 <div class="review-top">
 
@@ -406,15 +475,39 @@
                                     {{ $review->review }}
                                 </p>
 
-                            </div>
+                                    @if($review->image)
+                                        @if($review->media_type === 'video' || (!$review->media_type && \Illuminate\Support\Str::endsWith(strtolower($review->image), ['.mp4', '.mov', '.webm', '.avi'])))
+                                            <video class="review-media mt-3" controls playsinline preload="metadata">
+                                                <source src="{{ asset('storage/' . $review->image) }}">
+                                            </video>
+                                        @else
+                                            <img class="review-media mt-3" src="{{ asset('storage/' . $review->image) }}" alt="Review by {{ $review->name }}" loading="lazy">
+                                        @endif
+                                    @endif
 
-                        @empty
+                                    </div>
+                                </div>
 
-                            <p class="text-muted">
-                                No reviews yet. Be the first to review this product.
-                            </p>
+                            @empty
 
-                        @endforelse
+                                <div class="carousel-item active">
+                                    <p class="text-muted mb-0">
+                                        No reviews yet. Be the first to review this product.
+                                    </p>
+                                </div>
+
+                            @endforelse
+
+                        </div>
+
+                        @if($product->reviews->count() > 1)
+                            <button class="carousel-control-prev" type="button" data-bs-target="#productReviewCarousel" data-bs-slide="prev" aria-label="Previous review">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#productReviewCarousel" data-bs-slide="next" aria-label="Next review">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        @endif
 
                     </div>
 
@@ -464,6 +557,17 @@
 
                                     </div>
 
+                                    <div class="mb-3">
+                                        <label class="form-label">Photo or Video <span class="text-muted">(optional)</span></label>
+                                        <label class="review-upload-zone" for="reviewMedia">
+                                            <i class="bi bi-cloud-arrow-up"></i>
+                                            <span class="review-upload-title">Add a photo or video</span>
+                                            <span class="review-upload-subtitle">Tap to choose a file</span>
+                                            <span class="review-upload-file" id="reviewMediaName">JPG, PNG, WebP up to 1 MB or video up to 15 MB</span>
+                                        </label>
+                                        <input type="file" name="media" id="reviewMedia" class="visually-hidden" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,video/x-msvideo">
+                                    </div>
+
                                     <button type="submit" class="btn btn-gold">
                                         Submit Review
                                     </button>
@@ -490,15 +594,399 @@
 
                     </section>
 
+                @endif
+
             </div>
 
         </div>
 
     </div>
 
+    @include('frontend.products.partials.detail-lower')
+
+    @if($similarProducts->count())
+        <section class="similar-products mt-5" aria-labelledby="similarProductsTitle">
+            <div class="d-flex align-items-end justify-content-between gap-3 mb-3">
+                <div>
+                    <span class="section-subtitle">KEEP EXPLORING</span>
+                    <h2 id="similarProductsTitle" class="section-title mb-0">You May Also Like</h2>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="similar-products-arrow" data-direction="prev" aria-label="Previous similar products">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button type="button" class="similar-products-arrow" data-direction="next" aria-label="Next similar products">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <a href="{{ route('products.index') }}" class="similar-products-link">View all <i class="bi bi-arrow-up-right"></i></a>
+                </div>
+            </div>
+
+            <div id="similarProductsTrack" class="similar-products-track" tabindex="0">
+                @foreach($similarProducts as $similarProduct)
+                    @php
+                        $similarImage = $similarProduct->featured_image;
+                        if (!$similarImage && $similarProduct->images->count()) {
+                            $similarImage = $similarProduct->images->first()->image;
+                        }
+                        $similarVariant = $similarProduct->variants->sortBy(function ($variant) {
+                            return $variant->sale_price ?? $variant->price;
+                        })->first();
+                        $similarPrice = $similarVariant?->sale_price ?? $similarVariant?->price;
+                    @endphp
+
+                    <article class="similar-product-card">
+                        <a href="{{ route('products.show', $similarProduct->slug) }}" class="similar-product-image">
+                            @if($similarImage)
+                                <img src="{{ asset('storage/' . ltrim($similarImage, '/')) }}" alt="{{ $similarProduct->name }}" loading="lazy">
+                            @else
+                                <i class="bi bi-image"></i>
+                            @endif
+                        </a>
+                        <div class="similar-product-body">
+                            <h3><a href="{{ route('products.show', $similarProduct->slug) }}">{{ $similarProduct->name }}</a></h3>
+                            @if($similarPrice !== null)
+                                <strong>₹{{ number_format($similarPrice, 2) }}</strong>
+                            @endif
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
 </div>
 
 @endsection
+
+@push('styles')
+<style>
+.product-video-carousel {
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, .28);
+    border-radius: 12px;
+    background: #090909;
+}
+
+.product-image-carousel {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.product-image-carousel .product-detail-image-wrapper {
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.product-image-carousel .product-detail-image {
+    height: 410px;
+}
+
+.product-image-carousel .carousel-control-prev,
+.product-image-carousel .carousel-control-next {
+    width: 12%;
+}
+
+.product-image-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 28px;
+    margin-top: 8px;
+}
+
+.product-image-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, .35);
+    transition: width .2s ease, background .2s ease;
+}
+
+.product-image-dots button.active {
+    width: 24px;
+    border-radius: 999px;
+    background: var(--pg-gold);
+}
+
+.product-detail-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
+    object-fit: contain;
+    background: #000;
+}
+
+.product-video-carousel .carousel-control-prev,
+.product-video-carousel .carousel-control-next {
+    width: 12%;
+}
+
+.product-faqs .accordion-item {
+    overflow: hidden;
+    border-color: rgba(212, 175, 55, .2);
+    background: #11100c;
+}
+
+.product-faqs .accordion-button {
+    color: #f5eee2;
+    background: #11100c;
+    box-shadow: none;
+}
+
+.product-faqs .accordion-button:not(.collapsed) {
+    color: #080808;
+    background: var(--pg-gold);
+}
+
+.product-faqs .accordion-body {
+    color: var(--pg-muted);
+}
+
+.review-media {
+    display: block;
+    width: min(100%, 230px);
+    max-height: 155px;
+    object-fit: contain;
+    border: 1px solid rgba(212, 175, 55, .2);
+    border-radius: 8px;
+    background: #090909;
+}
+
+.review-slider {
+    width: 100%;
+    min-height: 170px;
+    padding: 0 48px;
+    border: 1px solid rgba(212, 175, 55, .18);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(212, 175, 55, .08), rgba(17, 16, 12, .92));
+    box-shadow: 8px 8px 0 rgba(212, 175, 55, .04);
+}
+
+.review-slider .carousel-inner {
+    width: 100%;
+}
+
+.review-slider .review-item {
+    min-height: 170px;
+    padding: 24px 10px;
+}
+
+.review-slider .carousel-control-prev,
+.review-slider .carousel-control-next {
+    width: 42px;
+}
+
+.product-detail-lower {
+    width: 100%;
+    margin-top: 26px;
+}
+
+@media (max-width: 991.98px) {
+    .product-image-carousel .product-detail-image {
+        height: 320px;
+    }
+
+    .product-detail-page {
+        padding-bottom: 92px !important;
+    }
+}
+
+.review-upload-zone {
+    display: flex;
+    min-height: 130px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 18px;
+    cursor: pointer;
+    border: 1px dashed rgba(212, 175, 55, .55);
+    border-radius: 10px;
+    color: var(--pg-muted);
+    background: rgba(212, 175, 55, .06);
+    text-align: center;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.review-upload-zone:hover,
+.review-upload-zone:focus-within {
+    border-color: var(--pg-gold);
+    background: rgba(212, 175, 55, .12);
+}
+
+.review-upload-zone > i {
+    color: var(--pg-gold);
+    font-size: 28px;
+}
+
+.review-upload-title {
+    color: var(--pg-light-gold);
+    font-weight: 700;
+}
+
+.review-upload-subtitle,
+.review-upload-file {
+    font-size: 12px;
+}
+
+.review-upload-file {
+    color: var(--pg-muted);
+}
+
+.similar-products {
+    padding-top: 28px;
+    border-top: 1px solid rgba(212, 175, 55, .14);
+}
+
+.similar-products-link {
+    flex: 0 0 auto;
+    color: var(--pg-gold);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.similar-products-arrow {
+    display: inline-grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(212, 175, 55, .35);
+    border-radius: 50%;
+    color: var(--pg-light-gold);
+    background: #11100c;
+    transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.similar-products-arrow:hover {
+    border-color: var(--pg-gold);
+    color: #080808;
+    background: var(--pg-gold);
+}
+
+.similar-products-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 2px 14px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+}
+
+.similar-products-track::-webkit-scrollbar {
+    display: none;
+}
+
+.similar-product-card {
+    flex: 0 0 210px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    border: 1px solid rgba(212, 175, 55, .22);
+    border-radius: 10px;
+    background: #11100c;
+    box-shadow: 5px 5px 0 rgba(212, 175, 55, .04);
+}
+
+.similar-product-image {
+    display: grid;
+    height: 170px;
+    place-items: center;
+    color: var(--pg-gold);
+    background: #181818;
+}
+
+.similar-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.similar-product-body {
+    padding: 13px 14px 15px;
+}
+
+.similar-product-body h3 {
+    min-height: 38px;
+    margin: 0 0 8px;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.similar-product-body h3 a {
+    color: #f5eee2;
+    text-decoration: none;
+}
+
+.similar-product-body strong {
+    color: var(--pg-light-gold);
+    font-size: 14px;
+}
+
+@media (max-width: 575.98px) {
+    .similar-products-arrow {
+        width: 30px;
+        height: 30px;
+    }
+
+    .similar-products-link {
+        display: none;
+    }
+
+    .similar-product-card {
+        flex-basis: 182px;
+    }
+
+    .similar-product-image {
+        height: 145px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .product-detail-lower {
+        margin-top: 18px;
+    }
+
+    .product-image-carousel {
+        max-width: none;
+    }
+
+    .product-image-carousel .product-detail-image {
+        height: 330px;
+    }
+
+    .product-detail-video {
+        aspect-ratio: 4 / 3;
+    }
+
+    .product-faqs .accordion-button {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .review-slider {
+        padding: 0 30px;
+    }
+
+    .review-slider .review-item {
+        padding: 20px 4px;
+    }
+
+    .review-media {
+        width: min(100%, 200px);
+        max-height: 135px;
+    }
+}
+</style>
+@endpush
+
 @push('scripts')
 
 <script>
@@ -915,6 +1403,37 @@ $(document).ready(function () {
             .attr('src', image);
     });
 
+    $('#productVideoCarousel').on('slide.bs.carousel', function (event) {
+        $(this).find('video').each(function () {
+            this.pause();
+            this.currentTime = 0;
+        });
+
+        const nextVideo = $(event.relatedTarget).find('video')[0];
+        if (nextVideo) {
+            nextVideo.play().catch(function () {});
+        }
+    });
+
+    $('#productVideoCarousel .carousel-item.active video').each(function () {
+        this.play().catch(function () {});
+    });
+
+    $('#reviewMedia').on('change', function () {
+        const file = this.files[0];
+        const label = $('#reviewMediaName');
+
+        if (!file) {
+            label.text('JPG, PNG, WebP up to 1 MB or video up to 15 MB');
+            return;
+        }
+
+        label.text(file.name);
+        $('.review-upload-zone > i')
+            .removeClass('bi-cloud-arrow-up')
+            .addClass(file.type.startsWith('video/') ? 'bi-film' : 'bi-image');
+    });
+
 
     /*
     |--------------------------------------------------------------------------
@@ -949,6 +1468,21 @@ $(document).ready(function () {
         const button =
             form.find('button[type="submit"]');
 
+        const media = form.find('input[name="media"]')[0]?.files[0];
+
+        if (media) {
+            const maxSize = media.type.startsWith('video/')
+                ? 15 * 1024 * 1024
+                : 1 * 1024 * 1024;
+
+            if (media.size > maxSize) {
+                showToast('error', media.type.startsWith('video/')
+                    ? 'Video must be 15 MB or smaller.'
+                    : 'Image must be 1 MB or smaller.');
+                return;
+            }
+        }
+
 
         button.prop('disabled', true);
 
@@ -960,8 +1494,11 @@ $(document).ready(function () {
 
             type: "POST",
 
-            data:
-                form.serialize(),
+            data: new FormData(form[0]),
+
+            processData: false,
+
+            contentType: false,
 
 
             success: function (response) {
@@ -1013,6 +1550,57 @@ $(document).ready(function () {
         });
 
     });
+
+    const similarProductsTrack = document.getElementById('similarProductsTrack');
+    let similarProductsTimer;
+
+    if (similarProductsTrack) {
+        const getSimilarProductsStep = function () {
+            const card = similarProductsTrack.querySelector('.similar-product-card');
+            return card ? card.getBoundingClientRect().width + 16 : 226;
+        };
+
+        const moveSimilarProducts = function (direction) {
+            const maxScroll = similarProductsTrack.scrollWidth - similarProductsTrack.clientWidth;
+            if (maxScroll <= 0) {
+                return;
+            }
+
+            if (direction === 'next') {
+                if (similarProductsTrack.scrollLeft >= maxScroll - 4) {
+                    similarProductsTrack.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    similarProductsTrack.scrollBy({ left: getSimilarProductsStep(), behavior: 'smooth' });
+                }
+            } else if (similarProductsTrack.scrollLeft <= 4) {
+                similarProductsTrack.scrollTo({ left: maxScroll, behavior: 'smooth' });
+            } else {
+                similarProductsTrack.scrollBy({ left: -getSimilarProductsStep(), behavior: 'smooth' });
+            }
+        };
+
+        const startSimilarProductsSlider = function () {
+            clearInterval(similarProductsTimer);
+            similarProductsTimer = setInterval(function () {
+                moveSimilarProducts('next');
+            }, 3500);
+        };
+
+        $('.similar-products-arrow').on('click', function () {
+            moveSimilarProducts($(this).data('direction'));
+            startSimilarProductsSlider();
+        });
+
+        $(similarProductsTrack)
+            .on('mouseenter focusin touchstart', function () {
+                clearInterval(similarProductsTimer);
+            })
+            .on('mouseleave focusout touchend', function () {
+                startSimilarProductsSlider();
+            });
+
+        startSimilarProductsSlider();
+    }
 
 });
 

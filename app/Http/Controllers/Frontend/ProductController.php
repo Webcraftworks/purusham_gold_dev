@@ -27,24 +27,49 @@ class ProductController extends Controller
         $product->load([
             'variants',
             'images',
+            'videos',
+            'faqs',
             'reviews' => function ($query) {
-                $query->where('is_approved', true)
+                $query->where(function ($reviewQuery) {
+                    $reviewQuery
+                        ->where('rating', '>=', 4)
+                        ->orWhere('is_approved', true);
+                })
                     ->latest()
-                    ->take(3)
+                    ->take(15)
                     ->get();
             },
         ]);
 
         $approvedReviews = Review::where('product_id', $product->id)
-            ->where('is_approved', true);
+            ->where(function ($query) {
+                $query
+                    ->where('rating', '>=', 4)
+                    ->orWhere('is_approved', true);
+            });
 
         $approvedReviewsCount = (clone $approvedReviews)->count();
         $averageRating = (clone $approvedReviews)->avg('rating') ?? 0;
 
+        $similarProducts = Product::query()
+            ->whereIn('status', ['active', 'coming_soon'])
+            ->where('id', '!=', $product->id)
+            ->with([
+                'variants',
+                'images',
+                'reviews' => function ($query) {
+                    $query->where('is_approved', true);
+                },
+            ])
+            ->latest('id')
+            ->take(8)
+            ->get();
+
         return view('frontend.products.show', compact(
             'product',
             'averageRating',
-            'approvedReviewsCount'
+            'approvedReviewsCount',
+            'similarProducts'
         ));
     }
 

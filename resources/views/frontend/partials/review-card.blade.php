@@ -3,7 +3,11 @@
         <div class="pg-review-top">
             <div class="pg-review-avatar">
                 @if($review->image)
-                    <img src="{{ asset('storage/' . $review->image) }}" alt="{{ $review->name }}">
+                    @if($review->media_type === 'video' || (!$review->media_type && \Illuminate\Support\Str::endsWith(strtolower($review->image), ['.mp4', '.mov', '.webm', '.avi'])))
+                        <video src="{{ asset('storage/' . $review->image) }}" muted playsinline preload="metadata" aria-label="Review video by {{ $review->name }}"></video>
+                    @else
+                        <img src="{{ asset('storage/' . $review->image) }}" alt="{{ $review->name }}">
+                    @endif
                 @else
                     {{ strtoupper(substr($review->name, 0, 1)) }}
                 @endif
