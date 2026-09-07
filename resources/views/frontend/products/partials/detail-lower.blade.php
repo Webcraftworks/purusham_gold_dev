@@ -124,7 +124,7 @@
                     <button
                         type="button"
                         class="product-reviews-section__write-btn"
-                        onclick="document.getElementById('productReviewForm').scrollIntoView({ behavior: 'smooth' });">
+                        id="openReviewFormBtn">
                         Write a review
                     </button>
                 @else
@@ -676,5 +676,37 @@ document.addEventListener('DOMContentLoaded', function () {
     renderReviews();
 
 });
+
+
+// Write a review expand
+const openReviewFormBtn = document.getElementById('openReviewFormBtn');
+const reviewForm = document.getElementById('productReviewForm');
+
+if (openReviewFormBtn && reviewForm) {
+
+    openReviewFormBtn.addEventListener('click', function () {
+
+        reviewForm.classList.toggle('is-open');
+
+        if (reviewForm.classList.contains('is-open')) {
+
+            setTimeout(() => {
+                reviewForm.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 100);
+
+            openReviewFormBtn.textContent = 'Close review form';
+
+        } else {
+
+            openReviewFormBtn.textContent = 'Write a review';
+
+        }
+
+    });
+
+}
 </script>
 @endpush
