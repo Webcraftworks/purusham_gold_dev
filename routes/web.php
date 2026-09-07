@@ -72,6 +72,7 @@ Route::get('/products/{product:slug}', [FrontendProductController::class, 'show'
 
 Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->middleware('auth:web')->name('products.reviews.store');
 Route::post('/delivery/check', [CheckoutController::class, 'checkDelivery'])->name('delivery.check');
+Route::post('/webhooks/shiprocket', [ShippingLabelController::class, 'webhook'])->name('webhooks.shiprocket');
 
 Route::get('/blogs', [FrontendBlogController::class, 'index'])->name('blogs.index');
 Route::get('/blogs/{blog:slug}', [FrontendBlogController::class, 'show'])->name('blogs.show');
@@ -144,8 +145,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/{order}', [OrderController::class, 'show'])->name('show');
             Route::post('/{order}/status', [OrderController::class, 'updateStatus'])->name('status.update');
             Route::post('/{order}/check-delivery', [ShippingLabelController::class, 'checkDelivery'])->name('check-delivery');
-            Route::post('/{order}/shipping-label', [ShippingLabelController::class, 'generate'])->name('shipping-label.generate');
-            Route::get('/{order}/shipping-label/print', [ShippingLabelController::class, 'print'])->name('shipping-label.print');
+            Route::post('/{order}/shiprocket/create', [ShippingLabelController::class, 'createShiprocketShipment'])->name('shiprocket.create');
+            Route::post('/{order}/shiprocket/awb', [ShippingLabelController::class, 'assignAwb'])->name('shiprocket.awb');
+            Route::post('/{order}/shiprocket/label', [ShippingLabelController::class, 'generateShiprocketLabel'])->name('shiprocket.label');
+            Route::post('/{order}/shiprocket/pickup', [ShippingLabelController::class, 'requestPickup'])->name('shiprocket.pickup');
+            Route::post('/{order}/shiprocket/tracking', [ShippingLabelController::class, 'refreshTracking'])->name('shiprocket.tracking');
         });
 
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');

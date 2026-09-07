@@ -508,6 +508,41 @@
                     <h5>Shipping</h5>
                 </div>
                 <div class="mb-3">
+                    <div class="d-grid gap-2 mb-3">
+                        <button type="button" class="btn btn-gold shiprocket-action" data-action="create" {{ $order->shippingLabel?->shipment_id ? 'disabled' : '' }}>
+                            Create Shiprocket Shipment
+                        </button>
+                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="awb" {{ $order->shippingLabel?->shipment_id && !$order->shippingLabel?->awb_code ? '' : 'disabled' }}>
+                            Assign AWB / Courier
+                        </button>
+                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="label" {{ $order->shippingLabel?->shipment_id ? '' : 'disabled' }}>
+                            Generate Shiprocket Label
+                        </button>
+                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="pickup" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>
+                            Request Pickup
+                        </button>
+                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="tracking" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>
+                            Refresh Tracking / RTO
+                        </button>
+                    </div>
+
+                    @if($order->shippingLabel?->shipment_id || $order->shippingLabel?->awb_code)
+                        <div class="payment-detail mb-3">
+                            <div><span>Shiprocket Order</span><strong>{{ $order->shippingLabel->shiprocket_order_id ?? '-' }}</strong></div>
+                            <div><span>Shipment ID</span><strong>{{ $order->shippingLabel->shipment_id ?? '-' }}</strong></div>
+                            <div><span>AWB</span><strong>{{ $order->shippingLabel->awb_code ?? '-' }}</strong></div>
+                            <div><span>Courier</span><strong>{{ $order->shippingLabel->courier_name ?? '-' }}</strong></div>
+                            <div><span>Shipping Status</span><strong>{{ $order->shippingLabel->status ?? '-' }}</strong></div>
+                            <div><span>RTO Status</span><strong>{{ $order->shippingLabel->rto_status ?? '-' }}</strong></div>
+                        </div>
+                        @if($order->shippingLabel?->label_url)
+                            <a href="{{ $order->shippingLabel->label_url }}" target="_blank" rel="noopener" class="btn btn-gold w-100 mb-2">Open Shiprocket Label</a>
+                        @endif
+                        @if($order->shippingLabel?->tracking_url)
+                            <a href="{{ $order->shippingLabel->tracking_url }}" target="_blank" rel="noopener" class="btn btn-outline-light w-100 mb-2">Track Shipment</a>
+                        @endif
+                    @endif
+
                     <button
                         type="button"
                         id="checkDeliveryBtn"
@@ -515,52 +550,11 @@
                     >
                         Check Delivery Serviceability
                     </button>
-                    <button
-                        type="button"
-                        id="generateShippingLabelBtn"
-                        class="btn btn-gold w-100"
-                    >
-                        Generate Shipping Label
-                    </button>
-
                 </div>
-                @if($order->shippingLabel)
-
-                    <div class="payment-detail">
-
-                        <div>
-                            <span>Courier</span>
-                            <strong>
-                                {{ $order->shippingLabel->courier_name ?? '-' }}
-                            </strong>
-                        </div>
-
-                        <div>
-                            <span>Tracking</span>
-                            <strong>
-                                {{ $order->shippingLabel->tracking_number ?? '-' }}
-                            </strong>
-                        </div>
-
-                    </div>
-
-                @else
-
+                @if(!$order->shippingLabel?->shipment_id)
                     <p class="text-muted mb-0">
-                        Shipping label has not been generated yet.
+                        Create a Shiprocket shipment to begin fulfillment.
                     </p>
-
-                @endif
-                @if($order->shippingLabel)
-                    <div class="mt-3">
-                        <a
-                            href="{{ route('admin.orders.shipping-label.print', $order) }}"
-                            target="_blank"
-                            class="btn btn-gold"
-                        >
-                            🖨 Print / Download Label
-                        </a>
-                    </div>
                 @endif
 
             </div>
@@ -832,98 +826,49 @@ $(document).ready(function () {
     }
 
 });
-$('#generateShippingLabelBtn').on('click', function () {
-
+$('.shiprocket-action').on('click', function () {
     const button = $(this);
+    const action = button.data('action');
+    const routes = {
+        create: "{{ route('admin.orders.shiprocket.create', $order) }}",
+        awb: "{{ route('admin.orders.shiprocket.awb', $order) }}",
+        label: "{{ route('admin.orders.shiprocket.label', $order) }}",
+        pickup: "{{ route('admin.orders.shiprocket.pickup', $order) }}",
+        tracking: "{{ route('admin.orders.shiprocket.tracking', $order) }}"
+    };
 
-    Swal.fire({
-        title: 'Generate Shipping Label',
-        html: `
-            <input id="swalCourierName" class="swal2-input" placeholder="Courier name">
-            <input id="swalTrackingNumber" class="swal2-input" placeholder="Tracking number">
-        `,
-        customClass: {
-            popup: 'admin-swal-popup',
-            confirmButton: 'admin-swal-confirm',
-            cancelButton: 'admin-swal-cancel'
+    let data = { _token: "{{ csrf_token() }}" };
+    if (action === 'awb') {
+        const courierId = window.prompt('Optional Shiprocket courier ID:');
+        if (courierId) data.courier_id = courierId;
+    }
+
+    button.prop('disabled', true).text('Processing...');
+    $.ajax({
+        url: routes[action],
+        type: 'POST',
+        data: data,
+        success: function (response) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Shiprocket Updated',
+                text: response.message,
+                customClass: { popup: 'admin-swal-popup' },
+                confirmButtonColor: '#d4a43c'
+            }).then(() => window.location.reload());
         },
-        focusConfirm: false,
-        showCancelButton: true,
-        confirmButtonText: 'Generate Label',
-        cancelButtonText: 'Cancel',
-        confirmButtonColor: '#d4a43c',
-        cancelButtonColor: '#292929',
-        preConfirm: function () {
-            const courierName = document.getElementById('swalCourierName').value.trim();
-            const trackingNumber = document.getElementById('swalTrackingNumber').value.trim();
-
-            if (!courierName && !trackingNumber) {
-                Swal.showValidationMessage('Enter a courier name or tracking number.');
-                return false;
-            }
-
-            return { courierName, trackingNumber };
+        error: function (xhr) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Shiprocket Action Failed',
+                text: xhr.responseJSON?.message || 'Unable to complete Shiprocket action.',
+                customClass: { popup: 'admin-swal-popup' },
+                confirmButtonColor: '#d4a43c'
+            });
+        },
+        complete: function () {
+            button.prop('disabled', false).text('Retry');
         }
-    }).then(function (result) {
-        if (!result.isConfirmed) {
-            return;
-        }
-
-        button
-            .prop('disabled', true)
-            .text('Generating...');
-
-        $.ajax({
-            url: "{{ route('admin.orders.shipping-label.generate', $order) }}",
-            type: "POST",
-            data: {
-                _token: "{{ csrf_token() }}",
-                courier_name: result.value.courierName,
-                tracking_number: result.value.trackingNumber,
-                shipping_date: new Date().toISOString().slice(0, 10)
-            },
-            success: function (response) {
-                if (!response.success) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Unable to generate label',
-                        text: response.message || 'Please try again.',
-                        customClass: { popup: 'admin-swal-popup' },
-                        confirmButtonColor: '#d4a43c'
-                    });
-                    return;
-                }
-
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Label Generated',
-                    text: response.message,
-                    customClass: { popup: 'admin-swal-popup' },
-                    confirmButtonColor: '#d4a43c',
-                    timer: 1600,
-                    showConfirmButton: false
-                }).then(function () {
-                    window.open(response.print_url, '_blank');
-                    window.location.reload();
-                });
-            },
-            error: function (xhr) {
-                const message = xhr.responseJSON?.message || 'Unable to generate shipping label.';
-
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Something went wrong',
-                    text: message,
-                    customClass: { popup: 'admin-swal-popup' },
-                    confirmButtonColor: '#d4a43c'
-                });
-            },
-            complete: function () {
-                button
-                    .prop('disabled', false)
-                    .text('Generate Shipping Label');
-            }
-        });
     });
 });
 
