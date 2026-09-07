@@ -109,6 +109,51 @@
                     </div>
                 @endif
             @endif
+
+            <!-- @if($product->short_description)
+            <div class="mt-3">
+                <blockquote class="blockquote">
+                    <p>{{ $product->short_description }}</p>
+                </blockquote>
+            </div>
+            @endif -->
+
+            {{-- PRODUCT ASSURANCE --}}
+            <div class="product-assurance-grid">
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-star-fill"></i>
+                    <div>
+                        <strong>Herbal Blend</strong>
+                        <span>12 powerful herbs</span>
+                    </div>
+                </div>
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-gem"></i>
+                    <div>
+                        <strong>Premium Quality</strong>
+                        <span>Carefully crafted formula</span>
+                    </div>
+                </div>
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-shield-lock"></i>
+                    <div>
+                        <strong>Secure Checkout</strong>
+                        <span>Safe online payments</span>
+                    </div>
+                </div>
+
+                <div class="product-assurance-card">
+                    <i class="bi bi-truck"></i>
+                    <div>
+                        <strong>Reliable Delivery</strong>
+                        <span>Order tracking available</span>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
 
@@ -167,16 +212,6 @@
                         <span>Zero Side Effects</span>
                     </div>
                 </div>
-
-
-
-                @if($product->short_description)
-
-                    <p class="text-muted">
-                        {{ $product->short_description }}
-                    </p>
-
-                @endif
 
 
                 {{-- Variant Selection --}}
@@ -363,43 +398,6 @@
                     @endif
                 </div>
 
-                {{-- PRODUCT ASSURANCE --}}
-                <div class="product-assurance-grid">
-
-                    <div class="product-assurance-card">
-                        <i class="bi bi-star-fill"></i>
-                        <div>
-                            <strong>Herbal Blend</strong>
-                            <span>12 powerful herbs</span>
-                        </div>
-                    </div>
-
-                    <div class="product-assurance-card">
-                        <i class="bi bi-gem"></i>
-                        <div>
-                            <strong>Premium Quality</strong>
-                            <span>Carefully crafted formula</span>
-                        </div>
-                    </div>
-
-                    <div class="product-assurance-card">
-                        <i class="bi bi-shield-lock"></i>
-                        <div>
-                            <strong>Secure Checkout</strong>
-                            <span>Safe online payments</span>
-                        </div>
-                    </div>
-
-                    <div class="product-assurance-card">
-                        <i class="bi bi-truck"></i>
-                        <div>
-                            <strong>Reliable Delivery</strong>
-                            <span>Order tracking available</span>
-                        </div>
-                    </div>
-
-                </div>
-
                 <!-- <div class="product-badges d-flex flex-wrap gap-2 mt-3">
                     <span class="trust-badge">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-leaf" viewBox="0 0 16 16">
@@ -453,7 +451,7 @@
                     <div class="product-description mt-5">
 
                         <h4>
-                            Description
+                            Purusham Gold {{ $product->name }}
                         </h4>
 
                         <div class="mt-3">
@@ -741,84 +739,89 @@
                     </div>
 
                 </div>
-                <div class="text-center mt-5">
-                    <p class="mb-0" style="color: #dbe7f2; font-size: 15px;">
-                    <i class="bi bi-check-circle-fill me-2" style="color: #f4dfac;"></i>
-                    Use once daily after a meal.
-                    </p>
-                </div>
             </div>
 
             <!-- Benefits Panel -->
             <div class="col-lg-12">
-            <div class="benefits-card">
+                <div class="benefits-card">
+                    <h2 class="benefits-heading text-center">
+                        Designed for Men’s Wellness
+                    </h2>
 
-                <h2 class="benefits-heading">
-                Designed for Men’s Wellness
-                </h2>
+                    <div class="row">
 
-                <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="bi bi-lightning-charge"></i>
-                </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="bi bi-lightning-charge"></i>
+                                </div>
 
-                <div>
-                    <h3 class="benefit-title">Strength & Stamina</h3>
-                    <p class="benefit-text">
-                    Supports your everyday strength, stamina and active lifestyle.
-                    </p>
-                </div>
-                </div>
+                                <div>
+                                    <h3 class="benefit-title">Strength & Stamina</h3>
+                                    <p class="benefit-text">
+                                        Supports your everyday strength, stamina and active lifestyle.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="bi bi-fire"></i>
-                </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="bi bi-fire"></i>
+                                </div>
 
-                <div>
-                    <h3 class="benefit-title">Daily Energy</h3>
-                    <p class="benefit-text">
-                    A convenient daily routine to help you feel energetic and
-                    ready for the day.
-                    </p>
-                </div>
-                </div>
+                                <div>
+                                    <h3 class="benefit-title">Daily Energy</h3>
+                                    <p class="benefit-text">
+                                        A convenient daily routine to help you feel energetic and
+                                        ready for the day.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="bi bi-person-check"></i>
-                </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="bi bi-person-check"></i>
+                                </div>
 
-                <div>
-                    <h3 class="benefit-title">Men’s Vitality</h3>
-                    <p class="benefit-text">
-                    Created for men who value confidence, vitality and consistent
-                    wellness.
-                    </p>
-                </div>
-                </div>
+                                <div>
+                                    <h3 class="benefit-title">Men’s Vitality</h3>
+                                    <p class="benefit-text">
+                                        Created for men who value confidence, vitality and consistent
+                                        wellness.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="benefit-item">
-                <div class="benefit-icon">
-                    <i class="bi bi-arrow-repeat"></i>
-                </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="bi bi-arrow-repeat"></i>
+                                </div>
 
-                <div>
-                    <h3 class="benefit-title">Easy Daily Habit</h3>
-                    <p class="benefit-text">
-                    One simple serving after a meal makes it easy to stay
-                    consistent.
-                    </p>
-                </div>
-                </div>
+                                <div>
+                                    <h3 class="benefit-title">Easy Daily Habit</h3>
+                                    <p class="benefit-text">
+                                        One simple serving after a meal makes it easy to stay
+                                        consistent.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="daily-note">
-                <i class="bi bi-info-circle-fill"></i>
-                Best used consistently once a day after a meal, followed by milk
-                or water.
-                </div>
+                    </div>
 
-            </div>
+                    <div class="daily-note">
+                        <i class="bi bi-info-circle-fill"></i>
+                        Best used consistently once a day after a meal, followed by milk
+                        or water.
+                    </div>
+
+                </div>
             </div>
         </div>
 
