@@ -20,7 +20,6 @@
                         PURUSHAM GOLD
                         <span></span>
                     </div>
-
                     <h1>
                         Strength.<br>
                         Stamina.<br>

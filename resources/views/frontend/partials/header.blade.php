@@ -9,7 +9,7 @@
 
             {{-- Logo --}}
             <a class="navbar-brand" href="{{ route('home') }}">
-                <img src="{{ asset('assets/frontend/images/horizontel.png') }}"
+                <img src="{{ asset('assets/frontend/images/logo.png') }}"
                      alt="Purusham Gold"
                      class="site-logo">
             </a>
