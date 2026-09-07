@@ -60,6 +60,12 @@
 
         </a>
 
+                <a href="{{ route('admin.analytics.index') }}"
+                            class="sidebar-link {{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        Analytics
+                </a>
+
 
           <a href="{{ route('admin.customers.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.customers.index') ? 'active' : '' }}">

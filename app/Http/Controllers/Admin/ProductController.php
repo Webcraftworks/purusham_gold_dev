@@ -635,6 +635,12 @@ class ProductController extends Controller
                 'min:0',
             ],
 
+            'variants.*.cost_price' => [
+                'required',
+                'numeric',
+                'min:0',
+            ],
+
             'variants.*.sale_price' => [
                 'nullable',
                 'numeric',
@@ -807,6 +813,9 @@ class ProductController extends Controller
 
                 'price' =>
                     $variantData['price'],
+
+                'cost_price' =>
+                    $variantData['cost_price'],
 
                 'sale_price' =>
                     !empty(

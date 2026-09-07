@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Frontend\CheckoutController;
 use App\Http\Controllers\Admin\ShippingLabelController;
 use App\Http\Controllers\Admin\QrCodeController;
+use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\BlogController as FrontendBlogController;
@@ -122,6 +123,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->name('dashboard.stats');
+        Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+        Route::get('/analytics/data', [AnalyticsController::class, 'data'])->name('analytics.data');
         Route::get('/qr-code', [QrCodeController::class, 'index'])->name('qr-code');
 
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
