@@ -87,6 +87,27 @@
                         </div>
                     @endif
                 </div>
+                <!-- Thumbnail Images -->
+                @if($productImages->count() > 1)
+                    <div class="product-image-thumbnails">
+
+                        @foreach($productImages as $index => $image)
+                            <button
+                                type="button"
+                                class="product-image-thumbnail {{ $index === 0 ? 'active' : '' }}"
+                                data-bs-target="#productImageCarousel"
+                                data-bs-slide-to="{{ $index }}"
+                                aria-label="Show product image {{ $index + 1 }}"
+                            >
+                                <img
+                                    src="{{ $image['src'] }}"
+                                    alt="{{ $image['alt'] }}"
+                                >
+                            </button>
+                        @endforeach
+
+                    </div>
+                @endif
             @endif
 
             @if($product->videos->count())
@@ -162,7 +183,7 @@
                     PURUSHAM GOLD / PREMIUM HERBAL WELLNESS
                 </span>
 
-                <h1 class="mb-3">
+                <h1 class="mb-2">
                     {{ $product->name }}
                 </h1>
 
@@ -694,7 +715,7 @@
     justify-content: center;
     gap: 8px;
     min-height: 28px;
-    margin-top: 8px;
+    margin-top: -30px;
 }
 
 .product-image-dots button {
@@ -990,6 +1011,30 @@
 @push('scripts')
 
 <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const carousel = document.getElementById('productImageCarousel');
+
+        if (!carousel) return;
+
+        const thumbnails = document.querySelectorAll('.product-image-thumbnail');
+
+        carousel.addEventListener('slid.bs.carousel', function (event) {
+
+            thumbnails.forEach(function (thumbnail) {
+                thumbnail.classList.remove('active');
+            });
+
+            const activeThumbnail = thumbnails[event.to];
+
+            if (activeThumbnail) {
+                activeThumbnail.classList.add('active');
+            }
+        });
+
+    });
+
 
 $(document).ready(function () {
 
