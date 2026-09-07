@@ -111,6 +111,12 @@
 
         </div>
 
+        {{-- Cost Price --}}
+        <div class="col-12 col-md-4">
+            <label class="form-label">Cost Price <span class="text-danger">*</span></label>
+            <input type="number" name="variants[{{ $index }}][cost_price]" class="form-control" value="{{ $variant?->cost_price ?? 0 }}" min="0" step="0.01" placeholder="Purchase cost" required>
+        </div>
+
 
         {{-- COD --}}
         <div class="col-12 col-md-4">

@@ -12,6 +12,7 @@ class ProductVariant extends Model
         'sku',
         'weight',
         'price',
+        'cost_price',
         'sale_price',
         'stock',
         'cod_available',
@@ -22,6 +23,7 @@ class ProductVariant extends Model
     {
         return [
             'price' => 'decimal:2',
+            'cost_price' => 'decimal:2',
             'sale_price' => 'decimal:2',
             'stock' => 'integer',
             'cod_available' => 'boolean',

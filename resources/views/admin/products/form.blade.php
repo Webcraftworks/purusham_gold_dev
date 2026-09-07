@@ -1058,6 +1058,11 @@ $(document).ready(function () {
 
                     </div>
 
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Cost Price <span class="text-danger">*</span></label>
+                        <input type="number" name="variants[${index}][cost_price]" class="form-control" min="0" step="0.01" placeholder="Purchase cost" required>
+                    </div>
+
 
                     <div class="col-12 col-md-4">
 
