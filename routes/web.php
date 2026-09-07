@@ -61,6 +61,8 @@ Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 Route::get('/how-to-order', [PageController::class, 'howToOrder'])->name('how-to-order');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact/enquiry', [FrontendEnquiryController::class, 'store'])->name('contact.enquiry.store');
+Route::get('/campaign', [FrontendEnquiryController::class, 'campaign'])->name('campaign');
+Route::post('/campaign/enquiry', [FrontendEnquiryController::class, 'campaignStore'])->name('campaign.enquiry.store');
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->name('newsletter.subscribe');
 Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
 Route::get('/terms-and-conditions', [PageController::class, 'terms'])->name('terms');
@@ -145,6 +147,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::prefix('orders')->name('orders.')->group(function () {
             Route::get('/', [OrderController::class, 'index'])->name('index');
             Route::get('/data', [OrderController::class, 'data'])->name('data');
+            Route::get('/{order}/invoice', [OrderController::class, 'invoice'])->name('invoice');
             Route::get('/{order}', [OrderController::class, 'show'])->name('show');
             Route::post('/{order}/status', [OrderController::class, 'updateStatus'])->name('status.update');
             Route::post('/{order}/check-delivery', [ShippingLabelController::class, 'checkDelivery'])->name('check-delivery');
@@ -175,6 +178,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings/announcement', [SettingController::class, 'updateAnnouncement'])->name('settings.announcement.update');
+        Route::post('/settings/notifications', [SettingController::class, 'updateNotifications'])->name('settings.notifications.update');
         Route::get('/seo', [SettingController::class, 'seo'])->name('seo.index');
         Route::post('/seo', [SettingController::class, 'updateSeo'])->name('seo.update');
 
@@ -184,6 +188,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/unread-count', [AdminEnquiryController::class, 'unreadCount'])->name('unread-count');
             Route::post('/{enquiry}/read', [AdminEnquiryController::class, 'markRead'])->name('read');
         });
+
+        Route::get('/campaign-enquiries', [AdminEnquiryController::class, 'campaign'])->name('campaign-enquiries.index');
+        Route::get('/campaign-enquiries/data', [AdminEnquiryController::class, 'campaignData'])->name('campaign-enquiries.data');
 
         Route::prefix('subscribers')->name('subscribers.')->group(function () {
             Route::get('/', [NewsletterSubscriberController::class, 'index'])->name('index');

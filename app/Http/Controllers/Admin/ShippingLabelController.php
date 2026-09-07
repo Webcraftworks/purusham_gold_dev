@@ -15,8 +15,9 @@ class ShippingLabelController extends Controller
 {
     public function webhook(Request $request): JsonResponse
     {
-        $secret = config('services.shiprocket.webhook_secret');
-        if ($secret && ! hash_equals($secret, (string) $request->header('X-Shiprocket-Secret'))) {
+        $secret = trim((string) config('services.shiprocket.webhook_secret', ''));
+        $providedSecret = (string) $request->header('X-Shiprocket-Secret', '');
+        if ($secret !== '' && ! hash_equals($secret, $providedSecret)) {
             return response()->json(['success' => false, 'message' => 'Invalid webhook signature.'], 401);
         }
 
@@ -68,7 +69,20 @@ class ShippingLabelController extends Controller
         if ($rtoStatus || str_contains($normalizedStatus, 'rto') || str_contains($normalizedStatus, 'return')) {
             $label->update(['rto_status' => $rtoStatus ?: $status]);
         } elseif (str_contains($normalizedStatus, 'delivered')) {
-            $label->order()->update(['status' => 'delivered', 'delivered_at' => now()]);
+            $order = $label->order()->with('payment')->first();
+            $order->update(['status' => 'delivered', 'delivered_at' => now()]);
+
+            if ($order->payment_method === 'cod') {
+                $order->update([
+                    'payment_status' => 'paid',
+                    'cod_amount' => 0,
+                ]);
+
+                $order->payment?->update([
+                    'amount' => $order->total_amount,
+                    'status' => 'paid',
+                ]);
+            }
         } elseif (str_contains($normalizedStatus, 'shipped') || str_contains($normalizedStatus, 'transit')) {
             $label->order()->update(['status' => 'shipped', 'dispatched_at' => now()]);
         }
@@ -150,6 +164,9 @@ class ShippingLabelController extends Controller
         $label = $order->shippingLabel;
         if (! $label?->shipment_id) {
             return response()->json(['success' => false, 'message' => 'Create the Shiprocket shipment first.'], 422);
+        }
+        if (! $label->awb_code) {
+            return response()->json(['success' => false, 'message' => 'Assign an AWB / courier before generating the label.'], 422);
         }
 
         try {

@@ -22,9 +22,23 @@ class EnquiryController extends Controller
         return view('admin.enquiries.index');
     }
 
+    public function campaign()
+    {
+        return view('admin.enquiries.index', ['campaignOnly' => true]);
+    }
+
+    public function campaignData(Request $request): JsonResponse
+    {
+        $request->merge(['campaign' => true]);
+        return $this->data($request);
+    }
+
     public function data(Request $request): JsonResponse
     {
         $query = Enquiry::query()->latest('id');
+        if ($request->boolean('campaign')) {
+            $query->where('subject', 'Campaign Lead');
+        }
         $search = trim((string) $request->input('search', ''));
 
         if ($search !== '') {

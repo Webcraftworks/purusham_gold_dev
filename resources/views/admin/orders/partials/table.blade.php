@@ -148,6 +148,13 @@
                     >
                         View
                     </a>
+                    <a
+                        href="{{ route('admin.orders.invoice', $order) }}"
+                        class="btn btn-sm btn-gold"
+                        title="Download invoice"
+                    >
+                        <i class="bi bi-download"></i>
+                    </a>
 
                 </td>
 

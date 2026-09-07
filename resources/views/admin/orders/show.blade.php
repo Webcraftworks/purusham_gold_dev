@@ -55,6 +55,13 @@
         >
             ← Back to Orders
         </a>
+        <a
+            href="{{ route('admin.orders.invoice', $order) }}"
+            class="btn btn-gold"
+            title="Download invoice"
+        >
+            <i class="bi bi-download"></i> Download Invoice
+        </a>
 
     </div>
 
@@ -515,7 +522,7 @@
                         <button type="button" class="btn btn-outline-light shiprocket-action" data-action="awb" {{ $order->shippingLabel?->shipment_id && !$order->shippingLabel?->awb_code ? '' : 'disabled' }}>
                             Assign AWB / Courier
                         </button>
-                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="label" {{ $order->shippingLabel?->shipment_id ? '' : 'disabled' }}>
+                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="label" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>
                             Generate Shiprocket Label
                         </button>
                         <button type="button" class="btn btn-outline-light shiprocket-action" data-action="pickup" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>

@@ -16,6 +16,7 @@ use RuntimeException;
 use App\Models\Payment;
 use App\Models\State;
 use App\Services\Shipping\ShiprocketService;
+use App\Services\Order\OrderConfirmationNotifier;
 
 
 class CheckoutController extends Controller
@@ -24,7 +25,8 @@ class CheckoutController extends Controller
         protected CheckoutService $checkoutService,
         protected CouponService $couponService,
         protected RazorpayService $razorpayService,
-        protected ShiprocketService $shiprocketService
+        protected ShiprocketService $shiprocketService,
+        protected OrderConfirmationNotifier $orderConfirmationNotifier
     ) {
     }
 
@@ -656,6 +658,8 @@ class CheckoutController extends Controller
                 'razorpay_payment_id' => $validated['razorpay_payment_id'],
             ])->save();
 
+            $this->orderConfirmationNotifier->send($order->fresh(['items', 'payment']));
+
             /*
             |--------------------------------------------------------------------------
             | Clear Razorpay checkout session
@@ -684,6 +688,13 @@ class CheckoutController extends Controller
         } catch (\Throwable $e) {
 
             report($e);
+
+            if (str_contains(strtolower($e->getMessage()), 'curl error 28')) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Razorpay verification service timed out. Your payment was not marked as failed. Please wait a moment and try verification again.',
+                ], 503);
+            }
 
             return response()->json([
                 'success' => false,

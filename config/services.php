@@ -55,4 +55,10 @@ return [
         'pickup_location' => env('SHIPROCKET_PICKUP_LOCATION', 'Primary'),
         'webhook_secret' => env('SHIPROCKET_WEBHOOK_SECRET'),
     ],
+
+    'wati' => [
+        'endpoint' => env('WATI_ENDPOINT'),
+        'token' => env('WATI_TOKEN'),
+        'template' => env('WATI_TEMPLATE', 'order_confirmation'),
+    ],
 ];
