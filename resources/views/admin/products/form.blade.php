@@ -434,7 +434,7 @@
             @if(isset($product) && $product->videos->count())
                 <div class="row g-3 mt-2">
                     @foreach($product->videos as $video)
-                        <div class="col-12 col-md-6 col-xl-4">
+                        <div class="col-12 col-lg-2">
                             <video class="w-100 rounded bg-dark" controls preload="metadata">
                                 <source src="{{ asset('storage/' . $video->video) }}">
                             </video>

@@ -109,68 +109,6 @@
                     </div>
                 @endif
             @endif
-
-            @if($product->videos->count())
-                <div id="productVideoCarousel" class="product-video-carousel carousel slide mt-4" data-bs-ride="carousel" data-bs-interval="5000">
-                    <div class="carousel-inner">
-                        @foreach($product->videos as $index => $video)
-                            <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
-                                <video class="product-detail-video" controls muted playsinline preload="metadata">
-                                    <source src="{{ asset('storage/' . $video->video) }}">
-                                    Your browser does not support video playback.
-                                </video>
-                            </div>
-                        @endforeach
-                    </div>
-
-                    @if($product->videos->count() > 1)
-                        <button class="carousel-control-prev" type="button" data-bs-target="#productVideoCarousel" data-bs-slide="prev" aria-label="Previous video">
-                            <span class="carousel-control-prev-icon"></span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#productVideoCarousel" data-bs-slide="next" aria-label="Next video">
-                            <span class="carousel-control-next-icon"></span>
-                        </button>
-                    @endif
-                </div>
-            @endif
-
-            {{-- PRODUCT ASSURANCE --}}
-            <div class="product-assurance-grid">
-
-                <div class="product-assurance-card">
-                    <i class="bi bi-star-fill"></i>
-                    <div>
-                        <strong>Herbal Blend</strong>
-                        <span>12 powerful herbs</span>
-                    </div>
-                </div>
-
-                <div class="product-assurance-card">
-                    <i class="bi bi-gem"></i>
-                    <div>
-                        <strong>Premium Quality</strong>
-                        <span>Carefully crafted formula</span>
-                    </div>
-                </div>
-
-                <div class="product-assurance-card">
-                    <i class="bi bi-shield-lock"></i>
-                    <div>
-                        <strong>Secure Checkout</strong>
-                        <span>Safe online payments</span>
-                    </div>
-                </div>
-
-                <div class="product-assurance-card">
-                    <i class="bi bi-truck"></i>
-                    <div>
-                        <strong>Reliable Delivery</strong>
-                        <span>Order tracking available</span>
-                    </div>
-                </div>
-
-            </div>
-
         </div>
 
 
@@ -213,6 +151,24 @@
 
                 @endif
 
+                <div class="productBenefits d-flex flex-wrap align-items-center gap-3 my-3">
+                    <div class="product-benefit d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Boosts Stamina &amp; Vitality</span>
+                    </div>
+
+                    <div class="product-benefit d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Clinically Tested Ingredients</span>
+                    </div>
+
+                    <div class="product-benefit d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Zero Side Effects</span>
+                    </div>
+                </div>
+
+
 
                 @if($product->short_description)
 
@@ -224,7 +180,7 @@
 
 
                 {{-- Variant Selection --}}
-                <div class="product-purchase-panel mt-4">
+                <div class="mt-54">
 
                     <label class="form-label fw-bold">
                         Select Weight
@@ -264,9 +220,9 @@
 
 
                 {{-- Price --}}
-                <div class="product-purchase-panel mt-4">
+                <div class="mt-54">
 
-                    <span class="product-detail-price"
+                    <span class="text-decoration-line-through product-detail-price text-muted opacity-50 me-2 fs-3 fw-medium"
                           id="productPrice">
 
                         @php
@@ -284,12 +240,14 @@
                         ₹{{ number_format($firstPrice, 2) }}
 
                     </span>
+                    <span class="product-detail-price" id="productPrice">₹1,799.00</span>
+                    <p>MRP incl. of all taxes</p>
 
                 </div>
 
 
-                {{-- Stock --}}
-                <div
+                <!-- Stock -->
+                <!-- <div
                     id="stockMessage"
                     class="mt-2"
                 >
@@ -308,85 +266,83 @@
 
                     @endif
 
-                </div>
+                </div> -->
 
 
                 {{-- Quantity --}}
-                <div class="mt-4">
+                <div class="d-flex gap-3 mt-4">
+                    <div class="qty">
+                        <label class="form-label fw-bold">
+                            Quantity
+                        </label>
 
-                    <label class="form-label fw-bold">
-                        Quantity
-                    </label>
+                        <div class="quantity-control">
 
-                    <div class="quantity-control">
+                            <button
+                                type="button"
+                                id="qtyMinus"
+                            >
+                                −
+                            </button>
 
-                        <button
-                            type="button"
-                            id="qtyMinus"
-                        >
-                            −
-                        </button>
+                            <input
+                                type="number"
+                                id="productQuantity"
+                                value="1"
+                                min="1"
+                                max="{{ $firstVariant->stock ?? 0 }}"
+                            >
 
-                        <input
-                            type="number"
-                            id="productQuantity"
-                            value="1"
-                            min="1"
-                            max="{{ $firstVariant->stock ?? 0 }}"
-                        >
-
-                        <button
-                            type="button"
-                            id="qtyPlus"
-                        >
-                            +
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                {{-- Add To Cart --}}
-                <div class="mt-4">
-
-                    @if($product->status === 'coming_soon')
-
-                        <button
-                            type="button"
-                            class="btn btn-outline-gold btn-lg w-100"
-                            disabled
-                        >
-                            <i class="bi bi-clock"></i>
-                            Coming Soon
-                        </button>
-
-                        <div class="coming-soon-message mt-3">
-                            This product will be available shortly.
+                            <button
+                                type="button"
+                                id="qtyPlus"
+                            >
+                                +
+                            </button>
                         </div>
+                    </div>
+                    <div class="cartToAdd flex-grow-1">
+                        @if($product->status === 'coming_soon')
 
-                    @else
+                            <button
+                                type="button"
+                                class="btn btn-outline-gold btn-lg w-100"
+                                disabled
+                            >
+                                <i class="bi bi-clock"></i>
+                                Coming Soon
+                            </button>
 
-                        <button
-                            type="button"
-                            id="addToCartBtn"
-                            class="btn btn-gold btn-lg w-100"
-                            data-product-id="{{ $product->id }}"
-                        >
-                            <i class="bi bi-cart-plus"></i>
-                            Add to Cart
-                        </button>
+                            <div class="coming-soon-message mt-3">
+                                This product will be available shortly.
+                            </div>
 
-                    @endif
+                        @else
 
+                            <button
+                                type="button"
+                                id="addToCartBtn"
+                                class="btn btn-gold btn-lg w-100"
+                                data-product-id="{{ $product->id }}"
+                            >
+                                <i class="bi bi-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        @endif
+                    </div>
                 </div>
 
-                <div class="product-delivery-check mt-4">
+                <div class="mt-2">
+                    <button class="btn btn-gold w-100" style="background:#d4af37!important;color:#050505 !important"><i class="bi bi-cart-plus"></i> Buy Now</button>
+                </div>
+
+                <div class="my-4">
                     <div class="product-delivery-check-heading">
                         <i class="bi bi-truck"></i>
                         <strong>Check delivery availability</strong>
                     </div>
-                    <div class="input-group mt-3">
+                    <div class="input-group mt-2">
                         <input
                             type="text"
                             id="productDeliveryPincode"
@@ -407,13 +363,87 @@
                     @endif
                 </div>
 
+                {{-- PRODUCT ASSURANCE --}}
+                <div class="product-assurance-grid">
 
-                {{-- COD Info --}}
-                <div
+                    <div class="product-assurance-card">
+                        <i class="bi bi-star-fill"></i>
+                        <div>
+                            <strong>Herbal Blend</strong>
+                            <span>12 powerful herbs</span>
+                        </div>
+                    </div>
+
+                    <div class="product-assurance-card">
+                        <i class="bi bi-gem"></i>
+                        <div>
+                            <strong>Premium Quality</strong>
+                            <span>Carefully crafted formula</span>
+                        </div>
+                    </div>
+
+                    <div class="product-assurance-card">
+                        <i class="bi bi-shield-lock"></i>
+                        <div>
+                            <strong>Secure Checkout</strong>
+                            <span>Safe online payments</span>
+                        </div>
+                    </div>
+
+                    <div class="product-assurance-card">
+                        <i class="bi bi-truck"></i>
+                        <div>
+                            <strong>Reliable Delivery</strong>
+                            <span>Order tracking available</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- <div class="product-badges d-flex flex-wrap gap-2 mt-3">
+                    <span class="trust-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-leaf" viewBox="0 0 16 16">
+                        <path d="M1.4 1.7c.216.289.65.84 1.725 1.274 1.093.44 2.884.774 5.834.528l.37-.023c1.823-.06 3.117.598 3.956 1.579C14.16 6.082 14.5 7.41 14.5 8.5c0 .58-.032 1.285-.229 1.997q.198.248.382.54c.756 1.2 1.19 2.563 1.348 3.966a1 1 0 0 1-1.98.198c-.13-.97-.397-1.913-.868-2.77C12.173 13.386 10.565 14 8 14c-1.854 0-3.32-.544-4.45-1.435-1.125-.887-1.89-2.095-2.391-3.383C.16 6.62.16 3.646.509 1.902L.73.806zm-.05 1.39c-.146 1.609-.008 3.809.74 5.728.457 1.17 1.13 2.213 2.079 2.961.942.744 2.185 1.22 3.83 1.221 2.588 0 3.91-.66 4.609-1.445-1.789-2.46-4.121-1.213-6.342-2.68-.74-.488-1.735-1.323-1.844-2.308-.023-.214.237-.274.38-.112 1.4 1.6 3.573 1.757 5.59 2.045 1.227.215 2.21.526 3.033 1.158.058-.39.075-.782.075-1.158 0-.91-.288-1.988-.975-2.792-.626-.732-1.622-1.281-3.167-1.229l-.316.02c-3.05.253-5.01-.08-6.291-.598a5.3 5.3 0 0 1-1.4-.811"/>
+                        </svg>
+                        Herbal Ingredients
+                    </span>
+
+                    <span class="trust-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-flask" viewBox="0 0 16 16">
+                        <path d="M4.5 0a.5.5 0 0 0 0 1H5v5.36L.503 13.717A1.5 1.5 0 0 0 1.783 16h12.434a1.5 1.5 0 0 0 1.28-2.282L11 6.359V1h.5a.5.5 0 0 0 0-1zM10 2H9a.5.5 0 0 0 0 1h1v1H9a.5.5 0 0 0 0 1h1v1H9a.5.5 0 0 0 0 1h1.22l.61 1H10a.5.5 0 1 0 0 1h1.442l.611 1H11a.5.5 0 1 0 0 1h1.664l.611 1H12a.5.5 0 1 0 0 1h1.886l.758 1.24a.5.5 0 0 1-.427.76H1.783a.5.5 0 0 1-.427-.76l4.57-7.48A.5.5 0 0 0 6 6.5V1h4z"/>
+                        </svg>
+                        Quality Tested
+                    </span>
+
+                    <span class="trust-badge">
+                        <i class="bi bi-shield-check"></i>
+                        Safe & Trusted
+                    </span>
+
+                    <span class="trust-badge">
+                        <i class="bi bi-heart-pulse"></i>
+                        Daily Wellness
+                    </span>
+
+                    <span class="trust-badge">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        Made in India
+                    </span>
+
+                    <span class="trust-badge">
+                        <i class="bi bi-patch-check-fill"></i>
+                        Quality Assured
+                    </span>
+
+                </div> -->
+
+
+                <!-- COD Info -->
+                <!-- <div
                     id="codInfo"
                     class="cod-info mt-3"
                 >
-                </div>
+                </div> -->
 
                 @if(false)
 
@@ -647,6 +677,23 @@
 
         </div>
 
+        <div class="col-lg-12 p-0">
+            <div class="row">
+                @if($product->videos->count())
+                    @foreach($product->videos as $index => $video)
+                        <div class="col-sm-3">
+                            <video class="product-detail-video" autoplay muted loop playsinline preload="metadata">
+                                <source src="{{ asset('storage/' . $video->video) }}">
+                                Your browser does not support video playback.
+                            </video>
+                        </div>
+                    @endforeach
+                @endif
+            </div>
+        </div>
+
+        
+
     </div>
 
     @include('frontend.products.partials.detail-lower')
@@ -763,10 +810,9 @@
 .product-detail-video {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    max-height: 520px;
-    object-fit: contain;
-    background: #000;
+    height: 100%;
+    /* aspect-ratio: 16 / 9; */
+    object-fit: cover;
 }
 
 .product-video-carousel .carousel-control-prev,
