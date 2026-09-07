@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -123,6 +124,14 @@ class OrderController extends Controller
         ]);
 
         return view('admin.orders.show', compact('order'));
+    }
+
+    public function invoice(Order $order)
+    {
+        $order->load(['items', 'payment']);
+
+        return Pdf::loadView('emails.orders.invoice', compact('order'))
+            ->download('invoice-' . $order->order_number . '.pdf');
     }
 
     public function updateStatus(Request $request, Order $order)

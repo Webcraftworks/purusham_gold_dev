@@ -6,8 +6,8 @@
 <div class="container-fluid">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-            <h2 class="mb-1">Enquiries</h2>
-            <p class="text-muted mb-0">Manage messages received from the website.</p>
+            <h2 class="mb-1">{{ !empty($campaignOnly) ? 'Campaign Enquiries' : 'Enquiries' }}</h2>
+            <p class="text-muted mb-0">{{ !empty($campaignOnly) ? 'Leads captured from the campaign page.' : 'Manage messages received from the website.' }}</p>
         </div>
         <span class="admin-page-count" id="enquiryTotal">Loading enquiries...</span>
     </div>
@@ -82,7 +82,7 @@ function loadEnquiries(page = 1) {
     $('#enquiryTableWrapper').html('<div class="text-center py-5">Loading enquiries...</div>');
 
     $.ajax({
-        url: "{{ route('admin.enquiries.data') }}",
+        url: "{{ !empty($campaignOnly) ? route('admin.campaign-enquiries.data') : route('admin.enquiries.data') }}",
         type: 'GET',
         data: {
             search: $('#enquirySearch').val(),

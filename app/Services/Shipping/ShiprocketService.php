@@ -67,31 +67,34 @@ class ShiprocketService
             'tax' => 0,
             'hsn' => '',
         ])->values()->all();
+        $phone = preg_replace('/\D+/', '', (string) $order->customer_mobile);
+        $phone = substr($phone, -10);
 
         $response = $this->request('post', '/orders/create/adhoc', [
             'order_id' => $order->order_number,
             'order_date' => $order->created_at?->format('Y-m-d H:i'),
             'pickup_location' => config('services.shiprocket.pickup_location'),
             'billing_customer_name' => $order->customer_name,
-            'billing_last_name' => '',
+            'billing_last_name' => '-',
             'billing_address' => $order->shipping_address,
-            'billing_address_2' => $order->shipping_landmark ?: '',
+            'billing_address_2' => $order->shipping_landmark ?: '-',
             'billing_city' => $order->shipping_city,
             'billing_pincode' => $order->shipping_pincode,
             'billing_state' => $order->shipping_state,
             'billing_country' => $order->shipping_country ?: 'India',
             'billing_email' => $order->customer_email,
-            'billing_phone' => preg_replace('/\D+/', '', $order->customer_mobile),
+            'billing_phone' => $phone,
             'shipping_is_billing' => true,
             'shipping_customer_name' => $order->customer_name,
+            'shipping_last_name' => '-',
             'shipping_address' => $order->shipping_address,
-            'shipping_address_2' => $order->shipping_landmark ?: '',
+            'shipping_address_2' => $order->shipping_landmark ?: '-',
             'shipping_city' => $order->shipping_city,
             'shipping_pincode' => $order->shipping_pincode,
             'shipping_state' => $order->shipping_state,
             'shipping_country' => $order->shipping_country ?: 'India',
             'shipping_email' => $order->customer_email,
-            'shipping_phone' => preg_replace('/\D+/', '', $order->customer_mobile),
+            'shipping_phone' => $phone,
             'order_items' => $items,
             'payment_method' => $order->payment_method === 'cod' ? 'COD' : 'Prepaid',
             'sub_total' => (float) $order->subtotal,
@@ -100,10 +103,22 @@ class ShiprocketService
             'height' => 5,
             'weight' => 0.5,
         ]);
+        $shiprocketOrderId = data_get($response, 'order_id')
+            ?: data_get($response, 'orderId')
+            ?: data_get($response, 'data.order_id')
+            ?: data_get($response, 'data.orderId');
+        $shipmentId = data_get($response, 'shipment_id')
+            ?: data_get($response, 'shipmentId')
+            ?: data_get($response, 'data.shipment_id')
+            ?: data_get($response, 'data.shipmentId');
+
+        if (! $shiprocketOrderId || ! $shipmentId) {
+            throw new RuntimeException('Shiprocket created the request without returning order or shipment IDs. Please retry once.');
+        }
 
         return [
-            'shiprocket_order_id' => (string) ($response['order_id'] ?? $response['orderId'] ?? ''),
-            'shipment_id' => (string) ($response['shipment_id'] ?? $response['shipmentId'] ?? ''),
+            'shiprocket_order_id' => (string) $shiprocketOrderId,
+            'shipment_id' => (string) $shipmentId,
         ];
     }
 
@@ -116,9 +131,15 @@ class ShiprocketService
 
         $response = $this->request('post', '/courier/assign/awb', $payload);
         $assigned = $response['response']['data'] ?? $response['data'] ?? $response;
+        $awbCode = $assigned['awb_code'] ?? $assigned['awb'] ?? '';
+        $awbError = $assigned['awb_assign_error'] ?? $response['message'] ?? null;
+
+        if (! $awbCode) {
+            throw new RuntimeException($awbError ?: 'Shiprocket could not assign an AWB.');
+        }
 
         return [
-            'awb_code' => (string) ($assigned['awb_code'] ?? $assigned['awb'] ?? ''),
+            'awb_code' => (string) $awbCode,
             'courier_id' => isset($assigned['courier_company_id']) ? (int) $assigned['courier_company_id'] : $courierId,
             'courier_name' => $assigned['courier_name'] ?? null,
         ];
@@ -127,8 +148,20 @@ class ShiprocketService
     public function generateLabel(string $shipmentId): array
     {
         $response = $this->request('post', '/courier/generate/label', ['shipment_id' => $shipmentId]);
+        $labelUrl = data_get($response, 'label_url')
+            ?: data_get($response, 'labelUrl')
+            ?: data_get($response, 'data.label_url')
+            ?: data_get($response, 'data.labelUrl')
+            ?: data_get($response, 'response.label_url')
+            ?: data_get($response, 'response.data.label_url');
+
+        if (! $labelUrl) {
+            throw new RuntimeException(data_get($response, 'response') ?: 'Shiprocket could not generate the label. Assign an AWB first.');
+        }
+
         return [
-            'label_url' => $response['label_url'] ?? $response['labelUrl'] ?? data_get($response, 'response.label_url'),
+            'label_url' => $labelUrl,
+            'generated_at' => $labelUrl ? now() : null,
         ];
     }
 

@@ -109,7 +109,7 @@
             <div class="pg-footer-brand">
 
                 <div class="pg-footer-logo">
-                    <img src="{{ asset('assets/frontend/images/horizontel.png') }}"
+                    <img src="{{ asset('assets/frontend/images/logo.png') }}"
                          alt="Purusham Gold">
                 </div>
 

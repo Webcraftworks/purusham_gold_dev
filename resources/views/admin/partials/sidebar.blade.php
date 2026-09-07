@@ -3,7 +3,7 @@
     <div class="admin-brand">
 
         <a href="{{ route('admin.dashboard') }}">
-            <img src="{{ asset('assets/frontend/images/horizontel.png') }}"
+            <img src="{{ asset('assets/frontend/images/logo.png') }}"
                  alt="Purusham Gold"
                  class="admin-logo">
               <img src="{{ asset('assets/frontend/images/favicon.png') }}"
@@ -125,6 +125,12 @@
             <span>✉</span>
             Enquiries
 
+        </a>
+
+        <a href="{{ route('admin.campaign-enquiries.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.campaign-enquiries.*') ? 'active' : '' }}">
+            <span><i class="bi bi-megaphone"></i></span>
+            Campaign Enquiries
         </a>
 
 

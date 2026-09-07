@@ -9,6 +9,31 @@ use Illuminate\Http\Request;
 
 class EnquiryController extends Controller
 {
+    public function campaign()
+    {
+        return view('frontend.pages.campaign');
+    }
+
+    public function campaignStore(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'mobile' => ['required', 'digits:10'],
+            'email' => ['nullable', 'email', 'max:255'],
+        ]);
+
+        Enquiry::create([
+            'name' => $validated['name'],
+            'mobile' => $validated['mobile'],
+            'email' => $validated['email'] ?? null,
+            'subject' => 'Campaign Lead',
+            'message' => 'Lead captured from the campaign page.',
+            'status' => 'new',
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Thank you. We will contact you shortly.']);
+    }
+
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
