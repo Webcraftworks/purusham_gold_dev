@@ -6,12 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Services\Order\CheckoutService;
 use App\Services\Order\CouponService;
 use App\Services\Payment\RazorpayService;
+use App\Models\City;
+use App\Models\Country;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use RuntimeException;
 use App\Models\Payment;
+use App\Models\State;
+use App\Services\Shipping\ShiprocketService;
 
 
 class CheckoutController extends Controller
@@ -19,7 +23,8 @@ class CheckoutController extends Controller
     public function __construct(
         protected CheckoutService $checkoutService,
         protected CouponService $couponService,
-        protected RazorpayService $razorpayService
+        protected RazorpayService $razorpayService,
+        protected ShiprocketService $shiprocketService
     ) {
     }
 
@@ -28,7 +33,39 @@ class CheckoutController extends Controller
      */
     public function index(): View
     {
-        return view('frontend.checkout.index');
+        $user = Auth::guard('web')->user();
+
+        $addresses = $user
+            ? $user->addresses()
+                ->orderByDesc('is_default')
+                ->latest()
+                ->get()
+            : collect();
+
+        $defaultAddress = $addresses->first();
+
+        $countries = Country::query()
+            ->where('status', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'iso', 'phonecode']);
+
+        $states = State::query()
+            ->where('status', true)
+            ->orderBy('state_name')
+            ->get(['id', 'state_name']);
+
+        $cities = City::query()
+            ->where('status', true)
+            ->orderBy('city_name')
+            ->get(['id', 'state_id', 'city_name']);
+
+        return view('frontend.checkout.index', compact(
+            'addresses',
+            'defaultAddress',
+            'countries',
+            'states',
+            'cities'
+        ));
     }
 
     /**
@@ -53,6 +90,32 @@ class CheckoutController extends Controller
                 'success' => false,
                 'message' => $e->getMessage(),
             ], 422);
+        }
+    }
+
+    public function checkDelivery(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'pincode' => ['required', 'string', 'regex:/^[1-9][0-9]{5}$/'],
+            'weight' => ['nullable', 'numeric', 'min:0.1', 'max:50'],
+            'cod' => ['nullable', 'in:0,1,true,false'],
+        ]);
+
+        try {
+            return response()->json([
+                'success' => true,
+                ...$this->shiprocketService->checkServiceability(
+                    $validated['pincode'],
+                    (float) ($validated['weight'] ?? 0.5),
+                    filter_var($validated['cod'] ?? false, FILTER_VALIDATE_BOOLEAN)
+                ),
+            ]);
+        } catch (RuntimeException $exception) {
+            return response()->json([
+                'success' => false,
+                'configured' => $this->shiprocketService->isConfigured(),
+                'message' => $exception->getMessage(),
+            ], $this->shiprocketService->isConfigured() ? 422 : 503);
         }
     }
 
@@ -164,10 +227,16 @@ class CheckoutController extends Controller
                 'max:255',
             ],
 
+            'country_code' => [
+                'required',
+                'string',
+                'regex:/^\+\d{1,4}$/',
+            ],
+
             'mobile' => [
                 'required',
                 'string',
-                'max:20',
+                'regex:/^[0-9]{7,15}$/',
             ],
 
             'address' => [
@@ -197,7 +266,7 @@ class CheckoutController extends Controller
             'pincode' => [
                 'required',
                 'string',
-                'max:20',
+                'regex:/^[1-9][0-9]{5}$/',
             ],
 
             'country' => [
@@ -226,6 +295,11 @@ class CheckoutController extends Controller
         ]);
 
         try {
+            $this->assertDeliveryIsServiceable(
+                $validated['pincode'],
+                $validated['payment_method'] === 'cod'
+            );
+
             /*
              * Razorpay is NOT placed through this endpoint.
              * First create Razorpay order, then verify payment.
@@ -323,12 +397,13 @@ class CheckoutController extends Controller
 
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:255'],
-            'mobile' => ['required', 'string', 'max:20'],
+            'country_code' => ['required', 'string', 'regex:/^\+\d{1,4}$/'],
+            'mobile' => ['required', 'string', 'regex:/^[0-9]{7,15}$/'],
             'address' => ['required', 'string', 'max:500'],
             'landmark' => ['nullable', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:100'],
             'state' => ['required', 'string', 'max:100'],
-            'pincode' => ['required', 'string', 'max:20'],
+            'pincode' => ['required', 'string', 'regex:/^[1-9][0-9]{5}$/'],
             'country' => ['required', 'string', 'max:100'],
             'order_notes' => ['nullable', 'string', 'max:2000'],
         ]);
@@ -365,6 +440,11 @@ class CheckoutController extends Controller
                     ),
                 ]);
             }
+
+            $this->assertDeliveryIsServiceable(
+                $validated['pincode'],
+                $validated['payment_method'] === 'cod'
+            );
 
             /*
             |--------------------------------------------------------------------------
@@ -625,5 +705,17 @@ class CheckoutController extends Controller
             'frontend.checkout.thank-you',
             compact('orderNumber')
         );
+    }
+
+    private function assertDeliveryIsServiceable(string $pincode, bool $cod): void
+    {
+        $result = $this->shiprocketService->checkServiceability(
+            deliveryPostcode: $pincode,
+            cod: $cod
+        );
+
+        if (! $result['serviceable']) {
+            throw new RuntimeException('Delivery is not available for this pincode.');
+        }
     }
 }

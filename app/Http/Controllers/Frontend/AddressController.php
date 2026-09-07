@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Address;
+use App\Models\City;
+use App\Models\Country;
+use App\Models\State;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,10 +20,27 @@ class AddressController extends Controller
             ->latest()
             ->get();
 
-        return view(
-            'frontend.account.addresses',
-            compact('addresses')
-        );
+        $countries = Country::query()
+            ->where('status', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'iso', 'phonecode']);
+
+        $states = State::query()
+            ->where('status', true)
+            ->orderBy('state_name')
+            ->get(['id', 'state_name']);
+
+        $cities = City::query()
+            ->where('status', true)
+            ->orderBy('city_name')
+            ->get(['id', 'state_id', 'city_name']);
+
+        return view('frontend.account.addresses', compact(
+            'addresses',
+            'countries',
+            'states',
+            'cities'
+        ));
     }
 
     public function store(Request $request): JsonResponse
@@ -32,10 +52,22 @@ class AddressController extends Controller
                 'max:100',
             ],
 
+            'country_code' => [
+                'required',
+                'string',
+                'regex:/^\+\d{1,4}$/',
+            ],
+
+            'country' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+
             'mobile' => [
                 'required',
                 'string',
-                'max:20',
+                'regex:/^[0-9]{7,15}$/',
             ],
 
             'address' => [
@@ -65,17 +97,26 @@ class AddressController extends Controller
             'pincode' => [
                 'required',
                 'string',
-                'max:10',
+                'regex:/^[1-9][0-9]{5}$/',
             ],
         ]);
 
         $user = Auth::user();
 
+        $cleanMobile = preg_replace('/\D+/', '', $validated['mobile']);
+        $normalizedMobile = trim($validated['country_code']) . $cleanMobile;
+
         $hasAddress = $user->addresses()->exists();
 
         $address = $user->addresses()->create([
-            ...$validated,
-            'country' => 'India',
+            'name' => $validated['name'],
+            'mobile' => $normalizedMobile,
+            'address' => $validated['address'],
+            'landmark' => $validated['landmark'] ?? null,
+            'city' => $validated['city'],
+            'state' => $validated['state'],
+            'pincode' => $validated['pincode'],
+            'country' => $validated['country'],
             'is_default' => !$hasAddress,
         ]);
 

@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [EnsureGoogleMobile::class]);
+        $middleware->validateCsrfTokens(except: ['webhooks/shiprocket']);
 
         $middleware->alias([
             'admin.auth' => AdminAuth::class,
