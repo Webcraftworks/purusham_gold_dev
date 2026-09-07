@@ -503,25 +503,7 @@
 
 
                     {{-- Average Rating --}}
-                    <div class="review-summary mb-5">
-
-                        <div class="rating-number">
-                            {{ number_format($averageRating, 1) }}
-                        </div>
-
-                        <div>
-                            <div class="rating-stars">
-                                @for($i = 1; $i <= 5; $i++)
-                                    {{ $i <= round($averageRating) ? '★' : '☆' }}
-                                @endfor
-                            </div>
-
-                            <small>
-                                {{ $approvedReviewsCount }} reviews
-                            </small>
-                        </div>
-
-                    </div>
+                    
 
 
                     {{-- Review Slider --}}
@@ -692,7 +674,154 @@
             </div>
         </div>
 
-        
+        <div class="row align-items-start g-5">
+            <div class="text-center">
+                <div class="eyebrow">Simple Daily Routine</div>
+                <h3 class="main-heading">How to Use Purusham Gold</h3>
+            </div>
+            <div class="col-lg-12">
+                <div class="row g-4">
+
+                    <!-- Step 1 -->
+                    <div class="col-md-4">
+                    <div class="step-wrapper text-center">
+                        <div class="step-number">1</div>
+
+                        <div class="step-icon">
+                        <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <h3 class="step-title">Measure</h3>
+
+                        <p class="step-text">
+                        Take one tablespoon of Purusham Gold powder as part of your
+                        daily wellness routine.
+                        </p>
+
+                        <i class="bi bi-arrow-right arrow"></i>
+                    </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="col-md-4">
+                    <div class="step-wrapper text-center">
+                        <div class="step-number">2</div>
+
+                        <div class="step-icon">
+                        <i class="bi bi-hand-index-thumb"></i>
+                        </div>
+
+                        <h3 class="step-title">Consume Directly</h3>
+
+                        <p class="step-text">
+                        Place the measured powder directly into your mouth and
+                        consume it comfortably.
+                        </p>
+
+                        <i class="bi bi-arrow-right arrow"></i>
+                    </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="col-md-4">
+                    <div class="step-wrapper text-center">
+                        <div class="step-number">3</div>
+
+                        <div class="step-icon">
+                        <i class="bi bi-cup-hot"></i>
+                        </div>
+
+                        <h3 class="step-title">Drink & Enjoy</h3>
+
+                        <p class="step-text">
+                        Follow with milk or water. For the best experience, enjoy
+                        milk immediately after consumption.
+                        </p>
+                    </div>
+                    </div>
+
+                </div>
+                <div class="text-center mt-5">
+                    <p class="mb-0" style="color: #dbe7f2; font-size: 15px;">
+                    <i class="bi bi-check-circle-fill me-2" style="color: #f4dfac;"></i>
+                    Use once daily after a meal.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Benefits Panel -->
+            <div class="col-lg-12">
+            <div class="benefits-card">
+
+                <h2 class="benefits-heading">
+                Designed for Men’s Wellness
+                </h2>
+
+                <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="bi bi-lightning-charge"></i>
+                </div>
+
+                <div>
+                    <h3 class="benefit-title">Strength & Stamina</h3>
+                    <p class="benefit-text">
+                    Supports your everyday strength, stamina and active lifestyle.
+                    </p>
+                </div>
+                </div>
+
+                <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="bi bi-fire"></i>
+                </div>
+
+                <div>
+                    <h3 class="benefit-title">Daily Energy</h3>
+                    <p class="benefit-text">
+                    A convenient daily routine to help you feel energetic and
+                    ready for the day.
+                    </p>
+                </div>
+                </div>
+
+                <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <div>
+                    <h3 class="benefit-title">Men’s Vitality</h3>
+                    <p class="benefit-text">
+                    Created for men who value confidence, vitality and consistent
+                    wellness.
+                    </p>
+                </div>
+                </div>
+
+                <div class="benefit-item">
+                <div class="benefit-icon">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+
+                <div>
+                    <h3 class="benefit-title">Easy Daily Habit</h3>
+                    <p class="benefit-text">
+                    One simple serving after a meal makes it easy to stay
+                    consistent.
+                    </p>
+                </div>
+                </div>
+
+                <div class="daily-note">
+                <i class="bi bi-info-circle-fill"></i>
+                Best used consistently once a day after a meal, followed by milk
+                or water.
+                </div>
+
+            </div>
+            </div>
+        </div>
+
 
     </div>
 

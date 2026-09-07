@@ -37,7 +37,7 @@
             <h2 class="section-title">Reviews & Ratings</h2>
         </div>
 
-        <div class="review-summary mb-5">
+        <!-- <div class="review-summary mb-5">
             <div class="rating-number">{{ number_format($averageRating, 1) }}</div>
             <div>
                 <div class="rating-stars">
@@ -47,7 +47,7 @@
                 </div>
                 <small>{{ $approvedReviewsCount }} reviews</small>
             </div>
-        </div>
+        </div> -->
 
         <div id="productReviewCarousel" class="review-slider carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
             <div class="carousel-inner">
