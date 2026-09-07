@@ -23,46 +23,60 @@
             </p>
         </div>
 
-
         <form id="checkoutForm">
             @csrf
 
             <div class="row g-4">
-
-                {{-- ========================================================= --}}
-                {{-- LEFT SIDE --}}
-                {{-- ========================================================= --}}
-
                 <div class="col-lg-7">
+                    @if($addresses->isNotEmpty())
+                        <div class="checkout-card mb-4">
+                            <div class="checkout-card-header">
+                                <h2>Use saved address</h2>
+                            </div>
+                            <div class="checkout-card-body">
+                                <div class="saved-address-list">
+                                    @foreach($addresses as $address)
+                                        <button type="button" class="saved-address-item {{ $address->is_default ? 'selected' : '' }}"
+                                            data-name="{{ $address->name }}"
+                                            data-mobile="{{ $address->mobile }}"
+                                            data-address="{{ $address->address }}"
+                                            data-city="{{ $address->city }}"
+                                            data-state="{{ $address->state }}"
+                                            data-pincode="{{ $address->pincode }}"
+                                            data-country="{{ $address->country ?? 'India' }}">
+                                            <div class="saved-address-top">
+                                                <strong>{{ $address->name }}</strong>
+                                                @if($address->is_default)
+                                                    <span class="saved-address-badge">Default</span>
+                                                @endif
+                                            </div>
+                                            <div>{{ $address->mobile }}</div>
+                                            <div>{{ $address->address }}</div>
+                                            <div>{{ $address->city }}, {{ $address->state }} - {{ $address->pincode }}</div>
+                                            <div>{{ $address->country ?? 'India' }}</div>
+                                        </button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <div class="checkout-card mb-4">
+                            <div class="checkout-card-header"><h2>Use saved address</h2></div>
+                            <div class="checkout-card-body">
+                                <p class="mb-3 text-secondary">No saved address found yet.</p>
+                                <a href="{{ route('account.addresses') }}" class="btn btn-gold btn-sm">Add Address</a>
+                            </div>
+                        </div>
+                    @endif
 
                     {{-- Customer Information --}}
                     <div class="checkout-card mb-4">
-
-                        <div class="checkout-card-header">
-                            <h2>Customer Details</h2>
-                        </div>
-
+                        <div class="checkout-card-header"><h2>Customer Details</h2></div>
                         <div class="checkout-card-body">
-
                             <div class="row g-3">
-
                                 <div class="col-md-6">
-
-                                    <label class="form-label">
-                                        Full Name
-                                        <span class="text-danger">*</span>
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        name="name"
-                                        id="checkoutName"
-                                        class="form-control"
-                                        value="{{ Auth::guard('web')->user()->name ?? '' }}"
-                                        maxlength="150"
-                                        required
-                                    >
-
+                                    <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                                    <input type="text" name="name" id="checkoutName" class="form-control" value="{{ Auth::guard('web')->user()->name ?? '' }}" maxlength="150" required>
                                 </div>
 
 
@@ -93,15 +107,33 @@
                                         <span class="text-danger">*</span>
                                     </label>
 
-                                    <input
-                                        type="text"
-                                        name="mobile"
-                                        id="checkoutMobile"
-                                        class="form-control"
-                                        value="{{ Auth::guard('web')->user()->mobile ?? '' }}"
-                                        maxlength="20"
-                                        required
-                                    >
+                                    <div class="input-group">
+                                        <select
+                                            name="country_code"
+                                            id="checkoutCountryCode"
+                                            class="form-select"
+                                            style="max-width: 120px;"
+                                            required
+                                        >
+                                            @foreach($countries as $country)
+                                                <option value="+{{ $country->phonecode }}" data-country-name="{{ $country->name }}" {{ $country->name === 'INDIA' ? 'selected' : '' }}>
+                                                    {{ $country->iso }} +{{ $country->phonecode }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+
+                                        <input
+                                            type="tel"
+                                            name="mobile"
+                                            id="checkoutMobile"
+                                            class="form-control"
+                                            value="{{ preg_replace('/\D+/', '', Auth::guard('web')->user()->mobile ?? '') }}"
+                                            inputmode="numeric"
+                                            maxlength="15"
+                                            pattern="[0-9]*"
+                                            required
+                                        >
+                                    </div>
 
                                 </div>
 
@@ -146,79 +178,61 @@
                             <div class="row g-3">
 
                                 <div class="col-md-6">
-
                                     <label class="form-label">
-                                        City
+                                        Country
                                         <span class="text-danger">*</span>
                                     </label>
-
-                                    <input
-                                        type="text"
-                                        name="city"
-                                        id="checkoutCity"
-                                        class="form-control"
-                                        maxlength="100"
-                                        required
-                                    >
-
+                                    <select name="country" id="checkoutCountry" class="form-select" required>
+                                        @foreach($countries as $country)
+                                            <option value="{{ $country->name }}" data-phonecode="+{{ $country->phonecode }}" {{ $country->name === 'INDIA' ? 'selected' : '' }}>
+                                                {{ $country->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <div class="invalid-feedback d-block" data-error-for="country"></div>
                                 </div>
 
-
                                 <div class="col-md-6">
-
                                     <label class="form-label">
                                         State
                                         <span class="text-danger">*</span>
                                     </label>
-
-                                    <input
-                                        type="text"
-                                        name="state"
-                                        id="checkoutState"
-                                        class="form-control"
-                                        maxlength="100"
-                                        required
-                                    >
-
+                                    <select name="state" id="checkoutState" class="form-select" required>
+                                        <option value="">Select state</option>
+                                        @foreach($states as $state)
+                                            <option value="{{ $state->state_name }}" data-state-id="{{ $state->id }}">{{ $state->state_name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <div class="invalid-feedback d-block" data-error-for="state"></div>
                                 </div>
 
+                                <div class="col-md-6">
+                                    <label class="form-label">
+                                        City
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <select name="city" id="checkoutCity" class="form-select" required disabled>
+                                        <option value="">Select state first</option>
+                                    </select>
+                                    <div class="invalid-feedback d-block" data-error-for="city"></div>
+                                </div>
 
                                 <div class="col-md-6">
-
                                     <label class="form-label">
                                         Pincode
                                         <span class="text-danger">*</span>
                                     </label>
-
                                     <input
                                         type="text"
                                         name="pincode"
                                         id="checkoutPincode"
                                         class="form-control"
-                                        maxlength="20"
+                                        inputmode="numeric"
+                                        maxlength="6"
+                                        pattern="[1-9][0-9]{5}"
                                         required
                                     >
-
-                                </div>
-
-
-                                <div class="col-md-6">
-
-                                    <label class="form-label">
-                                        Country
-                                        <span class="text-danger">*</span>
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        name="country"
-                                        id="checkoutCountry"
-                                        class="form-control"
-                                        value="India"
-                                        maxlength="100"
-                                        required
-                                    >
-
+                                    <div class="invalid-feedback d-block" data-error-for="pincode"></div>
                                 </div>
 
                             </div>
@@ -655,6 +669,57 @@
 }
 
 
+.saved-address-list {
+    display: grid;
+    gap: 12px;
+}
+
+.saved-address-item {
+    width: 100%;
+    background: var(--pg-black-3);
+    border: 1px solid rgba(212, 164, 60, .25);
+    border-radius: 10px;
+    color: var(--pg-white);
+    text-align: left;
+    padding: 16px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.saved-address-item:hover,
+.saved-address-item:focus-visible,
+.saved-address-item.selected {
+    border-color: rgba(212, 164, 60, .8);
+    box-shadow: 0 0 0 1px rgba(212, 164, 60, .34);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.saved-address-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.saved-address-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(212, 164, 60, .15);
+    border: 1px solid rgba(212, 164, 60, .35);
+    color: var(--pg-light-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
 /* =========================================================
    MOBILE
 ========================================================= */
@@ -685,6 +750,65 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 let appliedCoupon = null;
+
+function fillCheckoutAddress(addressData) {
+    if (!addressData) {
+        return;
+    }
+
+    $('#checkoutAddress').val(addressData.address || '');
+    $('#checkoutCountry').val(addressData.country || 'India');
+    $('#checkoutCountryCode').val($('#checkoutCountry option:selected').data('phonecode') || '+91');
+    $('#checkoutState').val(addressData.state || '').trigger('change');
+    $('#checkoutCity').val(addressData.city || '');
+    $('#checkoutPincode').val(addressData.pincode || '');
+    $('#checkoutName').val(addressData.name || $('#checkoutName').val());
+    $('#checkoutMobile').val(addressData.mobile || $('#checkoutMobile').val());
+}
+
+const checkoutCities = @json($cities);
+
+function populateCheckoutCities(selectedCity = '') {
+    const stateId = $('#checkoutState option:selected').data('state-id');
+    const city = $('#checkoutCity');
+    city.empty();
+
+    if (!stateId) {
+        city.append('<option value="">Select state first</option>').prop('disabled', true);
+        return;
+    }
+
+    city.append('<option value="">Select city</option>');
+    checkoutCities
+        .filter(item => String(item.state_id) === String(stateId))
+        .forEach(item => city.append(new Option(item.city_name, item.city_name)));
+    city.val(selectedCity).prop('disabled', false);
+}
+
+function showCheckoutValidationErrors(errors) {
+    $('[data-error-for]').empty();
+    $('#checkoutForm .is-invalid').removeClass('is-invalid');
+
+    Object.entries(errors || {}).forEach(([field, messages]) => {
+        const input = $(`#checkoutForm [name="${field}"]`);
+        input.addClass('is-invalid');
+        let error = $(`[data-error-for="${field}"]`);
+        if (!error.length) {
+            error = $('<div class="invalid-feedback d-block" data-error-for="' + field + '"></div>');
+            input.last().after(error);
+        }
+        error.text(messages[0]);
+    });
+}
+
+function validateCheckoutForm() {
+    showCheckoutValidationErrors({});
+    if (!document.getElementById('checkoutForm').checkValidity()) {
+        document.getElementById('checkoutForm').reportValidity();
+        return false;
+    }
+    return true;
+}
 
 function resetPlaceOrderButton() {
     $('#placeOrderBtn').prop('disabled', false);
@@ -809,6 +933,7 @@ function verifyRazorpayPayment(paymentResponse) {
 
             name: $('#checkoutName').val(),
             email: $('#checkoutEmail').val(),
+            country_code: $('#checkoutCountryCode').val(),
             mobile: $('#checkoutMobile').val(),
 
             address: $('#checkoutAddress').val(),
@@ -857,6 +982,7 @@ function verifyRazorpayPayment(paymentResponse) {
                 xhr.responseJSON
             );
 
+            showCheckoutValidationErrors(xhr.responseJSON?.errors || {});
             showToast(
                 'error',
                 xhr.responseJSON?.message ||
@@ -875,6 +1001,62 @@ function verifyRazorpayPayment(paymentResponse) {
     });
 }
 $(document).ready(function () {
+
+    const defaultAddress = {!! $defaultAddress
+        ? json_encode([
+            'name' => $defaultAddress->name,
+            'mobile' => preg_replace('/\D+/', '', $defaultAddress->mobile ?? ''),
+            'address' => $defaultAddress->address,
+            'city' => $defaultAddress->city,
+            'state' => $defaultAddress->state,
+            'pincode' => $defaultAddress->pincode,
+            'country' => $defaultAddress->country ?? 'India',
+        ])
+        : 'null' !!};
+
+    $('#checkoutMobile').on('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 15);
+    });
+
+    $('#checkoutMobile, #checkoutPincode').on('beforeinput', function (event) {
+        if (event.originalEvent?.data && /\D/.test(event.originalEvent.data)) {
+            event.preventDefault();
+        }
+    });
+
+    $('#checkoutCountry').on('change', function () {
+        $('#checkoutCountryCode').val($(this).find(':selected').data('phonecode') || '+91');
+        $('#checkoutState').val('').trigger('change');
+    });
+
+    $('#checkoutState').on('change', function () {
+        populateCheckoutCities();
+    });
+
+    $('#checkoutPincode').on('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+
+    });
+
+    if (defaultAddress) {
+        fillCheckoutAddress(defaultAddress);
+    }
+
+    $('.saved-address-item').on('click', function () {
+        const addressData = {
+            name: $(this).data('name'),
+            mobile: $(this).data('mobile'),
+            address: $(this).data('address'),
+            city: $(this).data('city'),
+            state: $(this).data('state'),
+            pincode: $(this).data('pincode'),
+            country: $(this).data('country') || 'India'
+        };
+
+        $('.saved-address-item').removeClass('selected');
+        $(this).addClass('selected');
+        fillCheckoutAddress(addressData);
+    });
 
     $('input[name="payment_method"]').on('change', function () {
 
@@ -1596,6 +1778,10 @@ $(document).ready(function () {
 
         e.preventDefault();
 
+        if (!validateCheckoutForm()) {
+            return;
+        }
+
 
         let paymentMethod =
             $('input[name="payment_method"]:checked').val();
@@ -1706,6 +1892,8 @@ $(document).ready(function () {
 
                     let errors =
                         xhr.responseJSON.errors;
+
+                    showCheckoutValidationErrors(errors);
 
                     Object.keys(errors).forEach(function (field) {
 

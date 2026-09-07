@@ -22,12 +22,12 @@
         </div>
 
         <button
-            class="btn btn-gold"
-            data-bs-toggle="modal"
-            data-bs-target="#addressModal"
-        >
-            Add Address
-        </button>
+    type="button"
+    class="btn btn-gold"
+    id="openAddressModal"
+>
+    Add Address
+</button>
 
     </div>
 
@@ -128,174 +128,97 @@
 
 
 {{-- Address Modal --}}
+<div id="addressModal" class="address-modal" aria-hidden="true">
+    <div class="address-modal-backdrop" data-close-address-modal="true"></div>
 
-<div
-    class="modal fade"
-    id="addressModal"
-    tabindex="-1"
->
-
-    <div class="modal-dialog modal-lg">
-
-        <div class="modal-content bg-dark text-light">
-
+    <div class="address-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="addressModalTitle">
+        <div class="address-modal-content">
             <form id="addressForm">
-
                 @csrf
 
-                <div class="modal-header">
-
-                    <h5 class="modal-title">
-                        Add Address
-                    </h5>
-
-                    <button
-                        type="button"
-                        class="btn-close btn-close-white"
-                        data-bs-dismiss="modal"
-                    ></button>
-
+                <div class="address-modal-header">
+                    <h5 id="addressModalTitle">Add Address</h5>
+                    <button type="button" class="address-modal-close" data-close-address-modal="true" aria-label="Close">×</button>
                 </div>
 
-
-                <div class="modal-body">
-
+                <div class="address-modal-body">
                     <div class="row g-3">
-
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                Name
-                            </label>
-
-                            <input
-                                name="name"
-                                class="form-control"
-                                required
-                            >
-
+                            <label class="form-label">Name</label>
+                            <input type="text" name="name" class="form-control" required>
                         </div>
 
-
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                Mobile
-                            </label>
-
-                            <input
-                                name="mobile"
-                                class="form-control"
-                                required
-                            >
-
+                            <label class="form-label">Country</label>
+                            <select name="country" id="addressCountry" class="form-select" required>
+                                @foreach($countries as $country)
+                                    <option value="{{ $country->name }}" data-phonecode="+{{ $country->phonecode }}" {{ $country->name === 'INDIA' ? 'selected' : '' }}>
+                                        {{ $country->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <div class="invalid-feedback d-block" data-error-for="country"></div>
                         </div>
 
+                        <div class="col-md-6">
+                            <label class="form-label">State</label>
+                            <select name="state" id="addressState" class="form-select" required>
+                                <option value="">Select state</option>
+                                @foreach($states as $state)
+                                    <option value="{{ $state->state_name }}" data-state-id="{{ $state->id }}">{{ $state->state_name }}</option>
+                                @endforeach
+                            </select>
+                            <div class="invalid-feedback d-block" data-error-for="state"></div>
+                        </div>
 
                         <div class="col-12">
-
-                            <label class="form-label">
-                                Address
-                            </label>
-
-                            <textarea
-                                name="address"
-                                class="form-control"
-                                rows="3"
-                                required
-                            ></textarea>
-
+                            <label class="form-label">Address</label>
+                            <textarea name="address" class="form-control" rows="3" required></textarea>
                         </div>
-
 
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                Landmark
-                            </label>
-
-                            <input
-                                name="landmark"
-                                class="form-control"
-                            >
-
+                            <label class="form-label">Landmark</label>
+                            <input type="text" name="landmark" class="form-control">
                         </div>
-
 
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                City
-                            </label>
-
-                            <input
-                                name="city"
-                                class="form-control"
-                                required
-                            >
-
+                            <label class="form-label">City</label>
+                            <select name="city" id="addressCity" class="form-select" required disabled>
+                                <option value="">Select state first</option>
+                            </select>
+                            <div class="invalid-feedback d-block" data-error-for="city"></div>
                         </div>
-
 
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                State
-                            </label>
-
-                            <input
-                                name="state"
-                                class="form-control"
-                                required
-                            >
-
+                            <label class="form-label">Mobile</label>
+                            <div class="input-group">
+                                <select name="country_code" id="addressCountryCode" class="form-select" style="max-width: 130px;" required>
+                                    @foreach($countries as $country)
+                                        <option value="+{{ $country->phonecode }}" data-country-name="{{ $country->name }}" {{ $country->name === 'INDIA' ? 'selected' : '' }}>
+                                            {{ $country->iso }} +{{ $country->phonecode }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <input type="tel" name="mobile" class="form-control" inputmode="numeric" pattern="[0-9]{7,15}" maxlength="15" required>
+                            </div>
+                            <div class="invalid-feedback d-block" data-error-for="mobile"></div>
                         </div>
-
 
                         <div class="col-md-6">
-
-                            <label class="form-label">
-                                Pincode
-                            </label>
-
-                            <input
-                                name="pincode"
-                                class="form-control"
-                                required
-                            >
-
+                            <label class="form-label">Pincode</label>
+                            <input type="text" name="pincode" class="form-control" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required>
+                            <div class="invalid-feedback d-block" data-error-for="pincode"></div>
                         </div>
-
                     </div>
-
                 </div>
 
-
-                <div class="modal-footer">
-
-                    <button
-                        type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal"
-                    >
-                        Cancel
-                    </button>
-
-                    <button
-                        type="submit"
-                        class="btn btn-gold"
-                    >
-                        Save Address
-                    </button>
-
+                <div class="address-modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close-address-modal="true">Cancel</button>
+                    <button type="submit" class="btn btn-gold">Save Address</button>
                 </div>
-
             </form>
-
         </div>
-
     </div>
-
 </div>
 
 @endsection
@@ -305,11 +228,109 @@
 
 <script>
 
+function openAddressModal() {
+    const modal = document.getElementById('addressModal');
+    if (!modal) return;
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+
+    const firstInput = modal.querySelector('input[name="name"]');
+    if (firstInput) {
+        setTimeout(() => firstInput.focus(), 50);
+    }
+}
+
+function closeAddressModal() {
+    const modal = document.getElementById('addressModal');
+    if (!modal) return;
+
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+}
+
+const addressTrigger = document.getElementById('openAddressModal');
+
+if (addressTrigger) {
+    addressTrigger.addEventListener('click', function () {
+        openAddressModal();
+    });
+}
+document.addEventListener('click', function (event) {
+    const closeTarget = event.target.closest('[data-close-address-modal="true"]');
+    if (closeTarget) {
+        closeAddressModal();
+    }
+});
+
+window.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        closeAddressModal();
+    }
+});
+
+const addressCities = @json($cities);
+
+function populateAddressCities() {
+    const stateId = $('#addressState option:selected').data('state-id');
+    const city = $('#addressCity');
+    city.empty();
+
+    if (!stateId) {
+        city.append('<option value="">Select state first</option>').prop('disabled', true);
+        return;
+    }
+
+    city.append('<option value="">Select city</option>');
+    addressCities
+        .filter(item => String(item.state_id) === String(stateId))
+        .forEach(item => city.append(new Option(item.city_name, item.city_name)));
+    city.prop('disabled', false);
+}
+
+$('#addressCountry').on('change', function () {
+    const selected = $(this).find(':selected');
+    $('#addressCountryCode').val(selected.data('phonecode'));
+});
+
+$('#addressState').on('change', populateAddressCities);
+
+$('#addressForm input[name="mobile"]').on('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 15);
+});
+
+$('#addressForm input[name="mobile"], #addressForm input[name="pincode"]').on('beforeinput', function (event) {
+    if (event.originalEvent?.data && /\D/.test(event.originalEvent.data)) {
+        event.preventDefault();
+    }
+});
+
+$('#addressForm input[name="pincode"]').on('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 6);
+});
+
+function showAddressValidationErrors(errors) {
+    $('[data-error-for]').empty();
+    $('#addressForm .is-invalid').removeClass('is-invalid');
+
+    Object.entries(errors || {}).forEach(([field, messages]) => {
+        const input = $(`#addressForm [name="${field}"]`);
+        input.addClass('is-invalid');
+        $(`[data-error-for="${field}"]`).text(messages[0]);
+    });
+}
+
 $('#addressForm').on('submit', function (e) {
 
     e.preventDefault();
 
     const form = $(this);
+    showAddressValidationErrors({});
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
 
     $.ajax({
 
@@ -331,6 +352,8 @@ $('#addressForm').on('submit', function (e) {
         },
 
         error: function (xhr) {
+
+            showAddressValidationErrors(xhr.responseJSON?.errors || {});
 
             showToast(
                 'error',

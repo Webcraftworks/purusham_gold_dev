@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Services\Order\CheckoutService;
 use App\Services\Order\CouponService;
 use App\Services\Payment\RazorpayService;
+use App\Models\City;
+use App\Models\Country;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use RuntimeException;
 use App\Models\Payment;
+use App\Models\State;
 
 
 class CheckoutController extends Controller
@@ -28,7 +31,39 @@ class CheckoutController extends Controller
      */
     public function index(): View
     {
-        return view('frontend.checkout.index');
+        $user = Auth::guard('web')->user();
+
+        $addresses = $user
+            ? $user->addresses()
+                ->orderByDesc('is_default')
+                ->latest()
+                ->get()
+            : collect();
+
+        $defaultAddress = $addresses->first();
+
+        $countries = Country::query()
+            ->where('status', true)
+            ->orderBy('name')
+            ->get(['id', 'name', 'iso', 'phonecode']);
+
+        $states = State::query()
+            ->where('status', true)
+            ->orderBy('state_name')
+            ->get(['id', 'state_name']);
+
+        $cities = City::query()
+            ->where('status', true)
+            ->orderBy('city_name')
+            ->get(['id', 'state_id', 'city_name']);
+
+        return view('frontend.checkout.index', compact(
+            'addresses',
+            'defaultAddress',
+            'countries',
+            'states',
+            'cities'
+        ));
     }
 
     /**
@@ -164,10 +199,16 @@ class CheckoutController extends Controller
                 'max:255',
             ],
 
+            'country_code' => [
+                'required',
+                'string',
+                'regex:/^\+\d{1,4}$/',
+            ],
+
             'mobile' => [
                 'required',
                 'string',
-                'max:20',
+                'regex:/^[0-9]{7,15}$/',
             ],
 
             'address' => [
@@ -197,7 +238,7 @@ class CheckoutController extends Controller
             'pincode' => [
                 'required',
                 'string',
-                'max:20',
+                'regex:/^[1-9][0-9]{5}$/',
             ],
 
             'country' => [
@@ -323,12 +364,13 @@ class CheckoutController extends Controller
 
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:255'],
-            'mobile' => ['required', 'string', 'max:20'],
+            'country_code' => ['required', 'string', 'regex:/^\+\d{1,4}$/'],
+            'mobile' => ['required', 'string', 'regex:/^[0-9]{7,15}$/'],
             'address' => ['required', 'string', 'max:500'],
             'landmark' => ['nullable', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:100'],
             'state' => ['required', 'string', 'max:100'],
-            'pincode' => ['required', 'string', 'max:20'],
+            'pincode' => ['required', 'string', 'regex:/^[1-9][0-9]{5}$/'],
             'country' => ['required', 'string', 'max:100'],
             'order_notes' => ['nullable', 'string', 'max:2000'],
         ]);
