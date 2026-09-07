@@ -127,7 +127,7 @@
                                     @endfor
 
                                 </span>
-
+                                <span class="totalRating">4.8</span>
                                 <span class="review-count">
                                     ({{ $reviewCount }})
                                 </span>
@@ -173,6 +173,7 @@
                             <a
                                 href="{{ route('products.show', $product->slug) }}"
                                 class="btn btn-gold product-view-btn"
+                                style="background:#d4af3c !important;color:#000 !important"
                             >
                                 View Product
                                 <i class="bi bi-arrow-up-right"></i>

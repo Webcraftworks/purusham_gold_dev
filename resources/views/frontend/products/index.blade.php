@@ -53,7 +53,6 @@
 
     .products-filter-heading {
         margin-right: auto;
-        min-width: 180px;
     }
 
     .products-filter-heading span {
@@ -233,13 +232,15 @@
         }
     }
 </style>
-
-<section class="products-page py-5">
+<!-- <div class="cover-image">
+    <img src="{{ asset('assets/frontend/images/cover.jpg') }}" alt="Cover Image" class="img-fluid w-100">
+</div> -->
+<section class="products-page">
 
     <div class="container">
 
         {{-- Page Header --}}
-        <div class="products-intro mb-5">
+        <div class="products-intro my-3">
 
             <span class="section-subtitle">
                 PURUSHAM GOLD / THE COLLECTION
@@ -257,7 +258,7 @@
 
 
         {{-- Horizontal Filters --}}
-        <div class="products-filter-wrap">
+        <!-- <div class="products-filter-wrap">
 
             <div class="products-filter-panel">
 
@@ -322,7 +323,7 @@
 
             </div>
 
-        </div>
+        </div> -->
 
 
         {{-- Products --}}
