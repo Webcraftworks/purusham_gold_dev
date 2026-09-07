@@ -360,6 +360,32 @@
 
                 </div>
 
+                <div class="product-delivery-check mt-4">
+                    <div class="product-delivery-check-heading">
+                        <i class="bi bi-truck"></i>
+                        <strong>Check delivery availability</strong>
+                    </div>
+                    <div class="input-group mt-3">
+                        <input
+                            type="text"
+                            id="productDeliveryPincode"
+                            class="form-control"
+                            inputmode="numeric"
+                            maxlength="6"
+                            pattern="[1-9][0-9]{5}"
+                            placeholder="Enter 6-digit pincode"
+                            value="{{ $defaultAddress?->pincode }}"
+                        >
+                        <button type="button" id="checkProductDeliveryBtn" class="btn btn-outline-light">
+                            Check
+                        </button>
+                    </div>
+                    <div id="productDeliveryMessage" class="small mt-2" aria-live="polite"></div>
+                    @if($defaultAddress)
+                        <div class="small text-muted mt-1">Using your saved address pincode.</div>
+                    @endif
+                </div>
+
 
                 {{-- COD Info --}}
                 <div
@@ -787,6 +813,23 @@
     margin-top: 26px;
 }
 
+.product-delivery-check {
+    padding: 16px;
+    border: 1px solid rgba(212, 164, 60, .28);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, .18);
+}
+
+.product-delivery-check-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.product-delivery-check-heading i {
+    color: var(--pg-gold);
+}
+
 @media (max-width: 991.98px) {
     .product-image-carousel .product-detail-image {
         height: 320px;
@@ -994,6 +1037,66 @@
 $(document).ready(function () {
 
     let selectedVariant = null;
+    let productDeliveryRequest = null;
+
+    function checkProductDelivery() {
+        const pincode = $('#productDeliveryPincode').val();
+        const message = $('#productDeliveryMessage');
+        const button = $('#checkProductDeliveryBtn');
+
+        message.removeClass('text-success text-danger text-warning').empty();
+
+        if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+            message.addClass('text-danger').text('Enter a valid 6-digit pincode.');
+            return;
+        }
+
+        if (productDeliveryRequest) {
+            productDeliveryRequest.abort();
+        }
+
+        button.prop('disabled', true).text('Checking...');
+        message.addClass('text-warning').text('Checking delivery availability...');
+
+        productDeliveryRequest = $.ajax({
+            url: "{{ route('delivery.check') }}",
+            type: 'POST',
+            data: {
+                _token: "{{ csrf_token() }}",
+                pincode: pincode,
+                cod: 0
+            }
+        }).done(function (response) {
+            const courier = response.couriers?.[0];
+            const courierText = courier?.name ? ` Courier: ${courier.name}.` : '';
+
+            if (response.success && response.serviceable) {
+                message.removeClass('text-warning text-danger').addClass('text-success')
+                    .text('Delivery available for this pincode.' + courierText);
+                return;
+            }
+
+            message.removeClass('text-warning text-success').addClass('text-danger')
+                .text('Delivery is not available for this pincode.');
+        }).fail(function (xhr) {
+            if (xhr.statusText === 'abort') return;
+            message.removeClass('text-warning text-success').addClass('text-danger')
+                .text(xhr.responseJSON?.message || 'Delivery check is unavailable right now.');
+        }).always(function () {
+            button.prop('disabled', false).text('Check');
+        });
+    }
+
+    $('#productDeliveryPincode').on('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+        $('#productDeliveryMessage').removeClass('text-success text-danger text-warning').empty();
+    });
+
+    $('#checkProductDeliveryBtn').on('click', checkProductDelivery);
+
+    @if($defaultAddress?->pincode)
+        checkProductDelivery();
+    @endif
 
 
     /*

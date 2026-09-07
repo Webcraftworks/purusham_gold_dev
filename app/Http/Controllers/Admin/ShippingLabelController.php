@@ -5,13 +5,39 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\ShippingLabel;
+use App\Services\Shipping\ShiprocketService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use RuntimeException;
 
 class ShippingLabelController extends Controller
 {
+    public function checkDelivery(Request $request, Order $order, ShiprocketService $shiprocket): JsonResponse
+    {
+        $validated = $request->validate([
+            'pincode' => ['nullable', 'string', 'regex:/^[1-9][0-9]{5}$/'],
+        ]);
+
+        try {
+            $result = $shiprocket->checkServiceability(
+                $validated['pincode'] ?? $order->shipping_pincode
+            );
+
+            return response()->json([
+                'success' => true,
+                ...$result,
+            ]);
+        } catch (RuntimeException $exception) {
+            return response()->json([
+                'success' => false,
+                'configured' => $shiprocket->isConfigured(),
+                'message' => $exception->getMessage(),
+            ], $shiprocket->isConfigured() ? 422 : 503);
+        }
+    }
+
     public function generate(Request $request, Order $order)
     {
         $validated = $request->validate([

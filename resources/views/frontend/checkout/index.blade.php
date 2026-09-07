@@ -222,17 +222,24 @@
                                         Pincode
                                         <span class="text-danger">*</span>
                                     </label>
-                                    <input
-                                        type="text"
-                                        name="pincode"
-                                        id="checkoutPincode"
-                                        class="form-control"
-                                        inputmode="numeric"
-                                        maxlength="6"
-                                        pattern="[1-9][0-9]{5}"
-                                        required
-                                    >
+                                    <div class="input-group">
+                                        <input
+                                            type="text"
+                                            name="pincode"
+                                            id="checkoutPincode"
+                                            class="form-control"
+                                            inputmode="numeric"
+                                            maxlength="6"
+                                            pattern="[1-9][0-9]{5}"
+                                            placeholder="Enter 6-digit pincode"
+                                            required
+                                        >
+                                        <button type="button" id="checkDeliveryBtn" class="btn btn-outline-light">
+                                            Check Delivery
+                                        </button>
+                                    </div>
                                     <div class="invalid-feedback d-block" data-error-for="pincode"></div>
+                                    <div id="deliveryCheckMessage" class="small mt-2" aria-live="polite"></div>
                                 </div>
 
                             </div>
@@ -750,6 +757,9 @@
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 let appliedCoupon = null;
+let deliveryCheckPincode = null;
+let deliveryCheckPassed = false;
+let deliveryCheckRequest = null;
 
 function fillCheckoutAddress(addressData) {
     if (!addressData) {
@@ -808,6 +818,49 @@ function validateCheckoutForm() {
         return false;
     }
     return true;
+}
+
+function checkDeliveryAvailability() {
+    const pincode = $('#checkoutPincode').val();
+    const message = $('#deliveryCheckMessage');
+
+    deliveryCheckPincode = null;
+    deliveryCheckPassed = false;
+    message.removeClass('text-success text-danger text-warning').empty();
+
+    if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+        return $.Deferred().resolve(false).promise();
+    }
+
+    message.addClass('text-warning').text('Checking delivery availability...');
+
+    if (deliveryCheckRequest) {
+        deliveryCheckRequest.abort();
+    }
+
+    deliveryCheckRequest = $.ajax({
+        url: "{{ route('checkout.check-delivery') }}",
+        type: 'POST',
+        data: {
+            _token: "{{ csrf_token() }}",
+            pincode: pincode,
+            cod: $('input[name="payment_method"]:checked').val() === 'cod' ? 1 : 0
+        }
+    }).done(function (response) {
+        deliveryCheckPincode = pincode;
+        deliveryCheckPassed = response.success === true && response.serviceable === true;
+        message.removeClass('text-warning text-danger text-success')
+            .addClass(deliveryCheckPassed ? 'text-success' : 'text-danger')
+            .text(deliveryCheckPassed
+                ? 'Delivery available for this pincode.'
+                : 'Delivery is not available for this pincode.');
+    }).fail(function (xhr) {
+        if (xhr.statusText === 'abort') return;
+        message.removeClass('text-warning text-success').addClass('text-danger')
+            .text(xhr.responseJSON?.message || 'Delivery check is unavailable.');
+    });
+
+    return deliveryCheckRequest;
 }
 
 function resetPlaceOrderButton() {
@@ -1035,11 +1088,34 @@ $(document).ready(function () {
 
     $('#checkoutPincode').on('input', function () {
         this.value = this.value.replace(/\D/g, '').slice(0, 6);
+        deliveryCheckPincode = null;
+        deliveryCheckPassed = false;
+        $('#deliveryCheckMessage').removeClass('text-success text-danger text-warning').empty();
+    });
 
+    $('#checkDeliveryBtn').on('click', function () {
+        const pincode = $('#checkoutPincode').val();
+
+        if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+            $('#checkoutPincode').addClass('is-invalid');
+            $('[data-error-for="pincode"]').text('Enter a valid 6-digit pincode first.');
+            return;
+        }
+
+        $('#checkoutPincode').removeClass('is-invalid');
+        $('[data-error-for="pincode"]').empty();
+        const button = $(this);
+        button.prop('disabled', true).text('Checking...');
+
+        const request = checkDeliveryAvailability();
+        request.always(function () {
+            button.prop('disabled', false).text('Check Delivery');
+        });
     });
 
     if (defaultAddress) {
         fillCheckoutAddress(defaultAddress);
+        checkDeliveryAvailability();
     }
 
     $('.saved-address-item').on('click', function () {
@@ -1779,6 +1855,14 @@ $(document).ready(function () {
         e.preventDefault();
 
         if (!validateCheckoutForm()) {
+            return;
+        }
+
+        const currentPincode = $('#checkoutPincode').val();
+        if (deliveryCheckPincode !== currentPincode || !deliveryCheckPassed) {
+            checkDeliveryAvailability();
+            $('#deliveryCheckMessage').removeClass('text-warning text-success').addClass('text-danger')
+                .text('Please wait for a successful delivery check before continuing.');
             return;
         }
 

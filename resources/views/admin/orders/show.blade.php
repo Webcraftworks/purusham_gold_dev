@@ -510,6 +510,13 @@
                 <div class="mb-3">
                     <button
                         type="button"
+                        id="checkDeliveryBtn"
+                        class="btn btn-outline-light w-100 mb-2"
+                    >
+                        Check Delivery Serviceability
+                    </button>
+                    <button
+                        type="button"
                         id="generateShippingLabelBtn"
                         class="btn btn-gold w-100"
                     >
@@ -639,6 +646,46 @@
 <script>
 
 $(document).ready(function () {
+
+    $('#checkDeliveryBtn').on('click', function () {
+        const button = $(this);
+
+        button.prop('disabled', true).text('Checking...');
+
+        $.ajax({
+            url: "{{ route('admin.orders.check-delivery', $order) }}",
+            type: 'POST',
+            data: { _token: "{{ csrf_token() }}" },
+            success: function (response) {
+                const courier = response.couriers?.[0];
+                const detail = courier?.name
+                    ? ` Courier: ${courier.name}.`
+                    : '';
+
+                Swal.fire({
+                    icon: response.serviceable ? 'success' : 'error',
+                    title: response.serviceable ? 'Delivery Available' : 'Not Serviceable',
+                    text: response.serviceable
+                        ? `This pincode is serviceable.${detail}`
+                        : 'No courier is available for this pincode.',
+                    customClass: { popup: 'admin-swal-popup' },
+                    confirmButtonColor: '#d4a43c'
+                });
+            },
+            error: function (xhr) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Delivery Check Unavailable',
+                    text: xhr.responseJSON?.message || 'Shiprocket is not configured yet.',
+                    customClass: { popup: 'admin-swal-popup' },
+                    confirmButtonColor: '#d4a43c'
+                });
+            },
+            complete: function () {
+                button.prop('disabled', false).text('Check Delivery Serviceability');
+            }
+        });
+    });
 
     $('#updateOrderStatusBtn').on('click', function () {
 

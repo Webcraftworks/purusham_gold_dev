@@ -71,6 +71,7 @@ Route::get('/products/data', [FrontendProductController::class, 'data'])->name('
 Route::get('/products/{product:slug}', [FrontendProductController::class, 'show'])->name('products.show');
 
 Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->middleware('auth:web')->name('products.reviews.store');
+Route::post('/delivery/check', [CheckoutController::class, 'checkDelivery'])->name('delivery.check');
 
 Route::get('/blogs', [FrontendBlogController::class, 'index'])->name('blogs.index');
 Route::get('/blogs/{blog:slug}', [FrontendBlogController::class, 'show'])->name('blogs.show');
@@ -78,6 +79,7 @@ Route::get('/blogs/{blog:slug}', [FrontendBlogController::class, 'show'])->name(
 Route::middleware('auth:web')->prefix('checkout')->name('checkout.')->group(function () {
     Route::get('/', [CheckoutController::class, 'index'])->name('index');
     Route::get('/summary', [CheckoutController::class, 'summary'])->name('summary');
+    Route::post('/check-delivery', [CheckoutController::class, 'checkDelivery'])->name('check-delivery');
     Route::post('/apply-coupon', [CheckoutController::class, 'applyCoupon'])->name('apply-coupon');
     Route::post('/remove-coupon', [CheckoutController::class, 'removeCoupon'])->name('remove-coupon');
     Route::post('/place-order', [CheckoutController::class, 'placeOrder'])->name('place-order');
@@ -141,6 +143,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/data', [OrderController::class, 'data'])->name('data');
             Route::get('/{order}', [OrderController::class, 'show'])->name('show');
             Route::post('/{order}/status', [OrderController::class, 'updateStatus'])->name('status.update');
+            Route::post('/{order}/check-delivery', [ShippingLabelController::class, 'checkDelivery'])->name('check-delivery');
             Route::post('/{order}/shipping-label', [ShippingLabelController::class, 'generate'])->name('shipping-label.generate');
             Route::get('/{order}/shipping-label/print', [ShippingLabelController::class, 'print'])->name('shipping-label.print');
         });

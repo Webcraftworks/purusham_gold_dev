@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Review;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -65,11 +66,17 @@ class ProductController extends Controller
             ->take(8)
             ->get();
 
+        $defaultAddress = Auth::guard('web')->user()?->addresses()
+            ->orderByDesc('is_default')
+            ->latest()
+            ->first();
+
         return view('frontend.products.show', compact(
             'product',
             'averageRating',
             'approvedReviewsCount',
-            'similarProducts'
+            'similarProducts',
+            'defaultAddress'
         ));
     }
 
