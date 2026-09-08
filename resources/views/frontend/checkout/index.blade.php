@@ -305,7 +305,7 @@
                                 <span class="payment-content">
 
                                     <span class="payment-title">
-                                        Pay Securely with Razorpay (10% OFF)
+                                        Pay Securely with Razorpay (5% OFF)
                                     </span>
 
                                     <small>
