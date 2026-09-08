@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(LocationSeeder::class);
         $this->call(ProductSeeder::class);
+        $this->call(ReviewSeeder::class);
 
         // User::factory(10)->create();
 

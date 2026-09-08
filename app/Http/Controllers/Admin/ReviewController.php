@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Review;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Pagination\UrlWindow;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -111,7 +112,10 @@ class ReviewController extends Controller
             )->render(),
             'pagination' => view(
                 'admin.reviews.partials.pagination',
-                ['paginator' => $reviews]
+                [
+                    'paginator' => $reviews,
+                    'elements' => UrlWindow::make($reviews),
+                ]
             )->render(),
             'total' => $reviews->total(),
         ]);
