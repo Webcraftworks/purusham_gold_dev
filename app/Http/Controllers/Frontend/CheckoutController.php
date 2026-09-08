@@ -15,6 +15,7 @@ use Illuminate\View\View;
 use RuntimeException;
 use App\Models\Payment;
 use App\Models\State;
+use App\Models\User;
 use App\Services\Shipping\ShiprocketService;
 use App\Services\Order\OrderConfirmationNotifier;
 
@@ -35,7 +36,7 @@ class CheckoutController extends Controller
      */
     public function index(): View
     {
-        $user = Auth::guard('web')->user();
+        $user = $this->checkoutUser();
 
         $addresses = $user
             ? $user->addresses()
@@ -62,6 +63,7 @@ class CheckoutController extends Controller
             ->get(['id', 'state_id', 'city_name']);
 
         return view('frontend.checkout.index', compact(
+            'user',
             'addresses',
             'defaultAddress',
             'countries',
@@ -79,7 +81,7 @@ class CheckoutController extends Controller
     {
         try {
             $summary = $this->checkoutService->summary(
-                userId: (int) Auth::guard('web')->id(),
+                userId: $this->checkoutUserId(),
                 couponCode: $request->input('coupon_code')
             );
 
@@ -141,13 +143,13 @@ class CheckoutController extends Controller
              * Get fresh cart subtotal from DB.
              */
             $summary = $this->checkoutService->summary(
-                userId: (int) Auth::guard('web')->id()
+                userId: $this->checkoutUserId()
             );
 
             $result = $couponService->validate(
                 code: $validated['code'],
                 orderAmount: (float) $summary['subtotal'],
-                user: Auth::guard('web')->user()
+                user: $this->checkoutUser()
             );
 
             if (! $result['success']) {
@@ -189,7 +191,7 @@ class CheckoutController extends Controller
     {
         try {
             $summary = $this->checkoutService->summary(
-                userId: (int) Auth::guard('web')->id()
+                userId: $this->checkoutUserId()
             );
 
             return response()->json([
@@ -318,7 +320,7 @@ class CheckoutController extends Controller
             }
 
             $order = $this->checkoutService->createOrder(
-                userId: (int) Auth::guard('web')->id(),
+                userId: $this->checkoutUserId(),
                 data: $validated
             );
 
@@ -359,13 +361,13 @@ class CheckoutController extends Controller
         ]);
         try {
             $result = $this->checkoutService->createRazorpayOrder(
-                userId: (int) Auth::guard('web')->id(),
+                userId: $this->checkoutUserId(),
                 couponCode: trim($validated['coupon_code'] ?? ''),
                 paymentMethod: $validated['payment_method']
             );
 
             $request->session()->put('razorpay_checkout', [
-                'user_id' => (int) Auth::guard('web')->id(),
+                'user_id' => $this->checkoutUserId(),
                 'razorpay_order_id' => $result['razorpay_order_id'],
                 'amount' => (float) $result['amount'],
                 'coupon_code' => $result['coupon_code'] ?? null,
@@ -411,7 +413,7 @@ class CheckoutController extends Controller
         ]);
 
         try {
-            $user = Auth::guard('web')->user();
+            $user = $this->checkoutUser();
 
             if (! $user) {
                 return response()->json([
@@ -716,6 +718,28 @@ class CheckoutController extends Controller
             'frontend.checkout.thank-you',
             compact('orderNumber')
         );
+    }
+
+    private function checkoutUser(): ?User
+    {
+        $authenticatedUser = Auth::guard('web')->user();
+
+        if ($authenticatedUser) {
+            return $authenticatedUser;
+        }
+
+        $guestUserId = session('guest_checkout_user_id');
+
+        return $guestUserId ? User::find($guestUserId) : null;
+    }
+
+    private function checkoutUserId(): int
+    {
+        $user = $this->checkoutUser();
+
+        abort_unless($user, 422, 'Please start checkout from Buy Now.');
+
+        return (int) $user->id;
     }
 
     private function assertDeliveryIsServiceable(string $pincode, bool $cod): void

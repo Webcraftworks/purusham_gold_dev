@@ -1,5 +1,13 @@
 <header class="admin-topbar">
 
+    @php
+        $currentAdmin = auth('admin')->user();
+        $adminName = $currentAdmin?->name ?? 'Administrator';
+        $adminRole = $currentAdmin?->role
+            ? ucwords(str_replace('_', ' ', $currentAdmin->role))
+            : 'Administrator';
+    @endphp
+
     <div class="topbar-left">
 
         <button type="button"
@@ -44,17 +52,17 @@
         <div class="admin-profile">
 
             <div class="admin-avatar">
-                A
+                {{ strtoupper(substr($adminName, 0, 1)) }}
             </div>
 
             <div class="admin-profile-info">
 
                 <strong>
-                    Administrator
+                    {{ $adminName }}
                 </strong>
 
                 <small>
-                    Super Admin
+                    {{ $adminRole }}
                 </small>
 
             </div>
@@ -70,7 +78,7 @@
             <button type="submit"
                     class="admin-logout-btn"
                     title="Logout">
-                Logout
+                Logout  <i class="bi bi-box-arrow-right me-1"></i>
             </button>
 
         </form>

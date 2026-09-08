@@ -128,13 +128,16 @@
 
             <td class="text-end">
 
+                @if(auth('admin')->user()?->hasPermission('products.edit'))
                 <a
                     href="{{ route('admin.products.edit', $product) }}"
                     class="btn btn-sm btn-outline-light"
                 >
                     Edit
                 </a>
+                @endif
 
+                @if(auth('admin')->user()?->hasPermission('products.delete'))
                 <button
                     type="button"
                     class="btn btn-sm btn-outline-danger"
@@ -142,6 +145,7 @@
                 >
                     Delete
                 </button>
+                @endif
 
             </td>
 

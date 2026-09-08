@@ -148,6 +148,8 @@
                     >
                         View
                     </a>
+                    @if(auth('admin')->user()?->hasPermission('orders.view'))
+                    @if(auth('admin')->user()?->hasPermission('orders.invoice'))
                     <a
                         href="{{ route('admin.orders.invoice', $order) }}"
                         class="btn btn-sm btn-gold"
@@ -155,6 +157,8 @@
                     >
                         <i class="bi bi-download"></i>
                     </a>
+                    @endif
+                    @endif
 
                 </td>
 

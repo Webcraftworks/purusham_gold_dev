@@ -48,6 +48,7 @@
             <td>{{ $review->created_at?->format('d M Y') }}</td>
 
             <td class="text-end">
+                @if(auth('admin')->user()?->hasPermission('reviews.edit'))
                 <button
                     type="button"
                     class="btn btn-sm {{ $review->is_approved ? 'btn-outline-danger' : 'btn-gold' }} toggle-review-approval"
@@ -55,6 +56,7 @@
                 >
                     {{ $review->is_approved ? 'Unapprove' : 'Approve' }}
                 </button>
+                @endif
             </td>
         </tr>
 

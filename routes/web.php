@@ -8,6 +8,8 @@ use App\Http\Controllers\Frontend\ResetPasswordController;
 use App\Http\Controllers\Frontend\AccountController;
 use App\Http\Controllers\Frontend\AddressController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\OrderController;
@@ -81,7 +83,7 @@ Route::post('/webhooks/shiprocket', [ShippingLabelController::class, 'webhook'])
 Route::get('/blogs', [FrontendBlogController::class, 'index'])->name('blogs.index');
 Route::get('/blogs/{blog:slug}', [FrontendBlogController::class, 'show'])->name('blogs.show');
 
-Route::middleware('auth:web')->prefix('checkout')->name('checkout.')->group(function () {
+Route::prefix('checkout')->name('checkout.')->group(function () {
     Route::get('/', [CheckoutController::class, 'index'])->name('index');
     Route::get('/summary', [CheckoutController::class, 'summary'])->name('summary');
     Route::post('/check-delivery', [CheckoutController::class, 'checkDelivery'])->name('check-delivery');
@@ -122,13 +124,27 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/login', [AdminAuthController::class, 'login'])->name('login.store');
     });
 
-    Route::middleware('auth:admin')->group(function () {
+    Route::middleware('admin.auth')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->name('dashboard.stats');
         Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
         Route::get('/analytics/data', [AnalyticsController::class, 'data'])->name('analytics.data');
         Route::get('/qr-code', [QrCodeController::class, 'index'])->name('qr-code');
+
+        Route::prefix('admins')->name('admins.')->group(function () {
+            Route::get('/', [AdminController::class, 'index'])->name('index');
+            Route::post('/', [AdminController::class, 'store'])->name('store');
+            Route::put('/{admin}', [AdminController::class, 'update'])->name('update');
+            Route::delete('/{admin}', [AdminController::class, 'destroy'])->name('destroy');
+        });
+
+        Route::prefix('roles')->name('roles.')->group(function () {
+            Route::get('/', [RoleController::class, 'index'])->name('index');
+            Route::post('/', [RoleController::class, 'store'])->name('store');
+            Route::put('/{role}', [RoleController::class, 'update'])->name('update');
+            Route::delete('/{role}', [RoleController::class, 'destroy'])->name('destroy');
+        });
 
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 

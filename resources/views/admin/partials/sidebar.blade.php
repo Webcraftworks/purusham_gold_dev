@@ -17,11 +17,10 @@
 
     <div class="sidebar-menu">
 
-        <div class="menu-label">
-            MAIN
-        </div>
+        @if(auth('admin')->user()?->hasPermission('dashboard.view'))
+        <div class="menu-label">MAIN</div>
 
-
+        @if(auth('admin')->user()?->hasPermission('dashboard.view'))
         <a href="{{ route('admin.dashboard') }}"
               class="sidebar-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
 
@@ -29,13 +28,21 @@
             Dashboard
 
         </a>
+        @endif
+        @endif
 
 
-        <div class="menu-label">
-            STORE
-        </div>
+        @if(
+            auth('admin')->user()?->hasPermission('products.view') ||
+            auth('admin')->user()?->hasPermission('coupons.view') ||
+            auth('admin')->user()?->hasPermission('orders.view') ||
+            auth('admin')->user()?->hasPermission('analytics.view') ||
+            auth('admin')->user()?->hasPermission('customers.view') ||
+            auth('admin')->user()?->hasPermission('qr-code.view')
+        )
+        <div class="menu-label">STORE</div>
 
-
+        @if(auth('admin')->user()?->hasPermission('products.view'))
         <a href="{{ route('admin.products.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
 
@@ -43,6 +50,8 @@
             Products
 
         </a>
+        @endif
+        @if(auth('admin')->user()?->hasPermission('coupons.view'))
         <a href="{{ route('admin.coupons.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}">
 
@@ -50,8 +59,10 @@
             Coupons
 
         </a>
+        @endif
 
 
+        @if(auth('admin')->user()?->hasPermission('orders.view'))
         <a href="{{ route('admin.orders.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
 
@@ -59,14 +70,18 @@
             Orders
 
         </a>
+        @endif
 
-                <a href="{{ route('admin.analytics.index') }}"
+        @if(auth('admin')->user()?->hasPermission('analytics.view'))
+            <a href="{{ route('admin.analytics.index') }}"
                             class="sidebar-link {{ request()->routeIs('admin.analytics.*') ? 'active' : '' }}">
                         <i class="bi bi-graph-up-arrow"></i>
                         Analytics
                 </a>
+            @endif
 
 
+          @if(auth('admin')->user()?->hasPermission('customers.view'))
           <a href="{{ route('admin.customers.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.customers.index') ? 'active' : '' }}">
 
@@ -74,37 +89,36 @@
             Customers
 
         </a>
+        @endif
 
-                <a href="{{ route('admin.qr-code') }}"
+        @if(auth('admin')->user()?->hasPermission('qr-code.view'))
+            <a href="{{ route('admin.qr-code') }}"
                             class="sidebar-link {{ request()->routeIs('admin.qr-code') ? 'active' : '' }}">
                         <i class="bi bi-qr-code"></i>
                         QR Code
                 </a>
+            @endif
+        @endif
 
 
-        <div class="menu-label">
-            CONTENT
-        </div>
+        @if(
+            auth('admin')->user()?->hasPermission('reviews.view') ||
+            auth('admin')->user()?->hasPermission('blogs.view')
+        )
+        <div class="menu-label">CONTENT</div>
 
-
-          <a href="{{ route('admin.reviews.index') }}"
+        @if(auth('admin')->user()?->hasPermission('reviews.view'))
+        <a href="{{ route('admin.reviews.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
 
             <span>✦</span>
             Reviews
 
         </a>
+        @endif
 
 
-          <a href="#"
-           class="sidebar-link">
-
-            <span>♡</span>
-            Testimonials
-
-        </a>
-
-
+        @if(auth('admin')->user()?->hasPermission('blogs.view'))
         <a href="{{ route('admin.blogs.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}">
 
@@ -112,13 +126,18 @@
             Blogs
 
         </a>
+        @endif
+        @endif
 
 
-        <div class="menu-label">
-            COMMUNICATION
-        </div>
+        @if(
+            auth('admin')->user()?->hasPermission('enquiries.view') ||
+            auth('admin')->user()?->hasPermission('campaign-enquiries.view') ||
+            auth('admin')->user()?->hasPermission('subscribers.view')
+        )
+        <div class="menu-label">COMMUNICATION</div>
 
-
+        @if(auth('admin')->user()?->hasPermission('enquiries.view'))
            <a href="{{ route('admin.enquiries.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.enquiries.*') ? 'active' : '' }}">
 
@@ -126,14 +145,17 @@
             Enquiries
 
         </a>
+        @endif
 
+        @if(auth('admin')->user()?->hasPermission('campaign-enquiries.view'))
         <a href="{{ route('admin.campaign-enquiries.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.campaign-enquiries.*') ? 'active' : '' }}">
             <span><i class="bi bi-megaphone"></i></span>
             Campaign Enquiries
         </a>
+        @endif
 
-
+        @if(auth('admin')->user()?->hasPermission('subscribers.view'))
         <a href="{{ route('admin.subscribers.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}">
 
@@ -141,13 +163,18 @@
             Subscribers
 
         </a>
+        @endif
+        @endif
 
 
-        <div class="menu-label">
-            SETTINGS
-        </div>
+        @if(
+            auth('admin')->user()?->hasPermission('seo.view') ||
+            auth('admin')->user()?->hasPermission('settings.view') ||
+            auth('admin')->user()?->role === 'super_admin'
+        )
+        <div class="menu-label">SETTINGS</div>
 
-
+          @if(auth('admin')->user()?->hasPermission('seo.view'))
           <a href="{{ route('admin.seo.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.seo.*') ? 'active' : '' }}">
 
@@ -155,8 +182,10 @@
             SEO
 
         </a>
+        @endif
 
 
+        @if(auth('admin')->user()?->hasPermission('settings.view'))
         <a href="{{ route('admin.settings.index') }}"
               class="sidebar-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
 
@@ -164,6 +193,21 @@
             Settings
 
         </a>
+        @endif
+
+        @if(auth('admin')->user()?->role === 'super_admin')
+            <a href="{{ route('admin.admins.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.admins.*') ? 'active' : '' }}">
+                <i class="bi bi-person-gear"></i>
+                Admins
+            </a>
+            <a href="{{ route('admin.roles.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
+                <i class="bi bi-person-badge"></i>
+                Role Master
+            </a>
+        @endif
+        @endif
 
     </div>
 
@@ -171,7 +215,7 @@
     <div class="sidebar-footer">
 
         <a href="{{ route('home') }}"
-           target="_blank">
+           target="_blank" class="btn btn-gold">
 
             View Website ↗
 

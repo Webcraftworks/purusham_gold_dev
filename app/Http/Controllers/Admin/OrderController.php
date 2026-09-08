@@ -87,7 +87,7 @@ class OrderController extends Controller
             ];
 
         $orders = $query
-            ->paginate(5)
+            ->paginate(50)
             ->withQueryString();
 
         return response()->json([

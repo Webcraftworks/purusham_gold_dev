@@ -9,11 +9,11 @@ use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use RuntimeException;
 use App\Services\Order\CouponService;
-use Illuminate\Support\Facades\Auth;
 use App\Services\Payment\RazorpayService;
 
 class CheckoutService
@@ -93,7 +93,7 @@ class CheckoutService
             $couponResult = $this->couponService->validate(
                 code: $couponCode,
                 orderAmount: $subtotal,
-                user: Auth::guard('web')->user()
+                user: User::find($userId)
             );
 
             if (! $couponResult['success']) {
@@ -257,7 +257,7 @@ class CheckoutService
                 $couponResult = $this->couponService->validate(
                     code: $data['coupon_code'],
                     orderAmount: $subtotal,
-                    user: Auth::guard('web')->user()
+                    user: User::find($userId)
                 );
 
                 if (! $couponResult['success']) {
@@ -410,7 +410,7 @@ class CheckoutService
             if ($coupon) {
                 $this->couponService->consume(
                     coupon: $coupon,
-                    user: Auth::guard('web')->user(),
+                    user: User::find($userId),
                     orderId: $order->id,
                     discountAmount: $discount
                 );

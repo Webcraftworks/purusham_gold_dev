@@ -60,7 +60,7 @@ class ProductController extends Controller
 
         $products = $query
             ->latest('id')
-            ->paginate(10);
+            ->paginate(50);
 
         return response()->json([
             'success' => true,

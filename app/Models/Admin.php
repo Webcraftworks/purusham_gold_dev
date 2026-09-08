@@ -16,6 +16,7 @@ class Admin extends Authenticatable
         'email',
         'phone',
         'password',
+        'role',
         'status',
     ];
 
@@ -31,5 +32,16 @@ class Admin extends Authenticatable
             'password' => 'hashed',
             'status' => 'boolean',
         ];
+    }
+
+    public function hasPermission(string $permission): bool
+    {
+        return $this->role === 'super_admin'
+            || $this->roleRelation?->permissions()->where('slug', $permission)->exists();
+    }
+
+    public function roleRelation()
+    {
+        return $this->belongsTo(Role::class, 'role', 'slug');
     }
 }

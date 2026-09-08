@@ -76,7 +76,7 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label">Full Name <span class="text-danger">*</span></label>
-                                    <input type="text" name="name" id="checkoutName" class="form-control" value="{{ Auth::guard('web')->user()->name ?? '' }}" maxlength="150" required>
+                                    <input type="text" name="name" id="checkoutName" class="form-control" value="{{ $user?->name === 'Guest Checkout' ? '' : ($user?->name ?? '') }}" maxlength="150" required>
                                 </div>
 
 
@@ -92,7 +92,7 @@
                                         name="email"
                                         id="checkoutEmail"
                                         class="form-control"
-                                        value="{{ Auth::guard('web')->user()->email ?? '' }}"
+                                        value="{{ $user?->email && !str_ends_with($user->email, '@checkout.local') ? $user->email : '' }}"
                                         maxlength="255"
                                         required
                                     >
@@ -127,7 +127,7 @@
                                             name="mobile"
                                             id="checkoutMobile"
                                             class="form-control"
-                                            value="{{ preg_replace('/\D+/', '', Auth::guard('web')->user()->mobile ?? '') }}"
+                                            value="{{ preg_replace('/\D+/', '', $user?->mobile ?? '') }}"
                                             inputmode="numeric"
                                             maxlength="15"
                                             pattern="[0-9]*"

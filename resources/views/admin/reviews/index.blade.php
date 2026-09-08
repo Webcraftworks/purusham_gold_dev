@@ -17,10 +17,12 @@
                 Loading reviews...
             </div>
 
+            @if(auth('admin')->user()?->hasPermission('reviews.add'))
             <button type="button" class="btn btn-gold" id="showReviewForm">
                 <i class="bi bi-plus-lg"></i>
                 Add Review
             </button>
+            @endif
         </div>
     </div>
 

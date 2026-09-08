@@ -101,7 +101,7 @@ class ReviewController extends Controller
         }
 
         $reviews = $query
-            ->paginate(10)
+            ->paginate(50)
             ->withQueryString();
 
         return response()->json([

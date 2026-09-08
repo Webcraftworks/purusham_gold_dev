@@ -7,8 +7,10 @@ use App\Models\Cart;
 use App\Models\CartItem;
 use App\Models\Product;
 use App\Models\ProductVariant;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class CartController extends Controller
 {
@@ -222,13 +224,6 @@ class CartController extends Controller
      */
     public function buyNow(Request $request)
     {
-        if (!Auth::guard('web')->check()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Please login to buy this product.',
-            ], 401);
-        }
-
         $validated = $request->validate([
             'product_id' => ['required', 'integer', 'exists:products,id'],
             'variant_id' => ['required', 'integer', 'exists:product_variants,id'],
@@ -259,7 +254,20 @@ class CartController extends Controller
             ], 422);
         }
 
-        $cart = $this->getCart();
+        $user = Auth::guard('web')->user();
+
+        if (!$user) {
+            $user = User::create([
+                'name' => 'Guest Checkout',
+                'email' => 'guest-' . Str::uuid() . '@checkout.local',
+                'password' => null,
+                'status' => true,
+            ]);
+
+            session()->put('guest_checkout_user_id', $user->id);
+        }
+
+        $cart = Cart::firstOrCreate(['user_id' => $user->id]);
         $cart->load('items');
 
         if (!session()->has('buy_now_previous_items')) {

@@ -11,11 +11,23 @@ class AdminSeeder extends Seeder
     {
         Admin::updateOrCreate(
             [
-                'email' => 'muzammil@purushamgold.com',
+                'email' => 'admin@purushamgold.com',
             ],
             [
                 'name' => 'Super Admin',
-                'password' => 'Muzammil@123',
+                'password' => 'admin@9045',
+                'role' => 'super_admin',
+                'status' => true,
+            ]
+        );
+        Admin::updateOrCreate(
+            [
+                'email' => 'Shohrab@purushamgold.com',
+            ],
+            [
+                'name' => 'Shohrab',
+                'password' => 'shorab@9045',
+                'role' => 'admin',
                 'status' => true,
             ]
         );
@@ -26,6 +38,7 @@ class AdminSeeder extends Seeder
             [
                 'name' => 'Mohseen',
                 'password' => 'Mohseen@9045',
+                'role' => 'admin',
                 'status' => true,
             ]
         );
@@ -35,7 +48,8 @@ class AdminSeeder extends Seeder
             ],
             [
                 'name' => 'Javed',
-                'password' => 'Javed@8899',
+                'password' => 'Javed@9045',
+                'role' => 'sales_manager',
                 'status' => true,
             ]
         );

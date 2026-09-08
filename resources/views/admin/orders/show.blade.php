@@ -55,6 +55,7 @@
         >
             ← Back to Orders
         </a>
+        @if(auth('admin')->user()?->hasPermission('orders.invoice'))
         <a
             href="{{ route('admin.orders.invoice', $order) }}"
             class="btn btn-gold"
@@ -62,6 +63,7 @@
         >
             <i class="bi bi-download"></i> Download Invoice
         </a>
+        @endif
 
     </div>
 
@@ -289,6 +291,7 @@
 
 
             {{-- Status --}}
+            @if(auth('admin')->user()?->hasPermission('orders.edit'))
             <div class="admin-card mb-4">
 
                 <div class="admin-section-title">
@@ -353,6 +356,7 @@
                 </button>
 
             </div>
+            @endif
 
 
             {{-- Payment --}}
@@ -516,6 +520,7 @@
                 </div>
                 <div class="mb-3">
                     <div class="d-grid gap-2 mb-3">
+                        @if(auth('admin')->user()?->hasPermission('orders.shiprocket'))
                         <button type="button" class="btn btn-gold shiprocket-action" data-action="create" {{ $order->shippingLabel?->shipment_id ? 'disabled' : '' }}>
                             Create Shiprocket Shipment
                         </button>
@@ -531,6 +536,7 @@
                         <button type="button" class="btn btn-outline-light shiprocket-action" data-action="tracking" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>
                             Refresh Tracking / RTO
                         </button>
+                        @endif
                     </div>
 
                     @if($order->shippingLabel?->shipment_id || $order->shippingLabel?->awb_code)

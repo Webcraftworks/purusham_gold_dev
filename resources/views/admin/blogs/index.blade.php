@@ -11,9 +11,11 @@
         </div>
         <div class="d-flex align-items-center gap-3">
             <span class="admin-page-count" id="blogTotal">Loading blogs...</span>
+            @if(auth('admin')->user()?->hasPermission('blogs.add'))
             <button type="button" class="btn btn-gold" id="showBlogForm">
                 <i class="bi bi-plus-lg"></i> Add Blog
             </button>
+            @endif
         </div>
     </div>
 

@@ -190,15 +190,17 @@
 
                     <div class="d-flex justify-content-end gap-2">
 
+                        @if(auth('admin')->user()?->hasPermission('coupons.edit'))
                         <a
                             href="{{ route('admin.coupons.edit', $coupon) }}"
                             class="btn btn-sm btn-outline-light"
                         >
                             Edit
                         </a>
+                        @endif
 
 
-                        @if(!$isExpired)
+                        @if(!$isExpired && auth('admin')->user()?->hasPermission('coupons.toggle_status'))
 
                             <button
                                 type="button"

@@ -19,12 +19,14 @@
             </p>
         </div>
 
+        @if(auth('admin')->user()?->hasPermission('coupons.add'))
         <a
             href="{{ route('admin.coupons.create') }}"
             class="btn btn-gold"
         >
             + Add Coupon
         </a>
+        @endif
 
     </div>
 

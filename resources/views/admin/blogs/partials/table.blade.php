@@ -24,10 +24,14 @@
             </td>
             <td>{{ $blog->published_at?->format('d M Y') ?? 'Not published' }}</td>
             <td class="text-end">
+                @if(auth('admin')->user()?->hasPermission('blogs.edit'))
                 <button type="button" class="btn btn-sm btn-outline-light edit-blog"
                         data-blog='@json($blog)'>Edit</button>
+                @endif
+                @if(auth('admin')->user()?->hasPermission('blogs.delete'))
                 <button type="button" class="btn btn-sm btn-outline-danger delete-blog"
                         data-url="{{ route('admin.blogs.destroy', $blog) }}">Delete</button>
+                @endif
             </td>
         </tr>
     @endforeach
