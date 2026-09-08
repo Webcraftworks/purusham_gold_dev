@@ -31,6 +31,10 @@ class CartController extends Controller
      */
     public function index()
     {
+        if (session()->get('buy_now_checkout')) {
+            $this->cancelBuyNowCheckout();
+        }
+
         $cart = $this->getCart();
 
         if (!$cart) {
@@ -45,6 +49,24 @@ class CartController extends Controller
         ]);
 
         return view('frontend.cart.index', compact('cart'));
+    }
+
+    private function cancelBuyNowCheckout(): void
+    {
+        session()->forget('buy_now_checkout');
+
+        $previousItems = session()->pull('buy_now_previous_items', []);
+        $cart = $this->getCart();
+
+        if (!$cart) {
+            return;
+        }
+
+        $cart->items()->delete();
+
+        foreach ($previousItems as $item) {
+            $cart->items()->create($item);
+        }
     }
 
     /**
@@ -127,6 +149,8 @@ class CartController extends Controller
         |--------------------------------------------------------------------------
         */
         $unitPrice = $variant->sale_price !== null
+            && (float) $variant->sale_price > 0
+            && (float) $variant->sale_price < (float) $variant->price
             ? $variant->sale_price
             : $variant->price;
 
@@ -190,6 +214,83 @@ class CartController extends Controller
             'success' => true,
             'message' => 'Product added to cart successfully.',
             'cart_count' => $cart->items()->sum('quantity'),
+        ]);
+    }
+
+    /**
+     * Replace the active checkout cart temporarily for Buy Now.
+     */
+    public function buyNow(Request $request)
+    {
+        if (!Auth::guard('web')->check()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Please login to buy this product.',
+            ], 401);
+        }
+
+        $validated = $request->validate([
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+            'variant_id' => ['required', 'integer', 'exists:product_variants,id'],
+            'quantity' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $product = Product::query()
+            ->whereKey($validated['product_id'])
+            ->where('status', 'active')
+            ->first();
+
+        $variant = ProductVariant::query()
+            ->whereKey($validated['variant_id'])
+            ->where('product_id', $validated['product_id'])
+            ->first();
+
+        if (!$product || !$variant) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid product variant selected.',
+            ], 422);
+        }
+
+        if ((int) $variant->stock < (int) $validated['quantity']) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Requested quantity is not available in stock.',
+            ], 422);
+        }
+
+        $cart = $this->getCart();
+        $cart->load('items');
+
+        if (!session()->has('buy_now_previous_items')) {
+            session()->put('buy_now_previous_items', $cart->items->map(fn (CartItem $item) => [
+                'product_id' => $item->product_id,
+                'product_variant_id' => $item->product_variant_id,
+                'quantity' => $item->quantity,
+                'price' => $item->price,
+                'unit_price' => $item->unit_price,
+            ])->values()->all());
+        }
+
+        $cart->items()->delete();
+
+        $unitPrice = $variant->sale_price !== null
+            ? $variant->sale_price
+            : $variant->price;
+
+        $cart->items()->create([
+            'product_id' => $product->id,
+            'product_variant_id' => $variant->id,
+            'quantity' => $validated['quantity'],
+            'price' => $unitPrice,
+            'unit_price' => $unitPrice,
+        ]);
+
+        session()->put('buy_now_checkout', true);
+
+        return response()->json([
+            'success' => true,
+            'redirect' => route('checkout.index'),
         ]);
     }
 

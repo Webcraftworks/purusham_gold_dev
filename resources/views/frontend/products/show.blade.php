@@ -257,25 +257,23 @@
                 {{-- Price --}}
                 <div class="mt-54">
 
-                    <span class="text-decoration-line-through product-detail-price text-muted opacity-50 me-2 fs-3 fw-medium"
-                          id="productPrice">
+                    @php
+                        $firstVariant = $product->variants->first();
+                        $firstPrice = $firstVariant?->price ?? 0;
+                        $firstSalePrice = $firstVariant?->sale_price;
+                        $firstSellingPrice = $firstSalePrice !== null
+                            && (float) $firstSalePrice > 0
+                            && (float) $firstSalePrice < (float) $firstPrice
+                            ? $firstSalePrice
+                            : $firstPrice;
+                    @endphp
 
-                        @php
-                            $firstVariant = $product->variants->first();
-
-                            $firstPrice = $firstVariant
-                                ? (
-                                    $firstVariant->sale_price !== null
-                                        ? $firstVariant->sale_price
-                                        : $firstVariant->price
-                                )
-                                : 0;
-                        @endphp
-
-                        ₹{{ number_format($firstPrice, 2) }}
-
-                    </span>
-                    <span class="product-detail-price" id="productPrice">₹1,799.00</span>
+                    <span
+                        class="text-decoration-line-through product-detail-price text-muted opacity-50 me-2 fs-3 fw-medium"
+                        id="productOriginalPrice"
+                        @if((float) $firstSellingPrice >= (float) $firstPrice) style="display:none" @endif
+                    >₹{{ number_format($firstPrice, 2) }}</span>
+                    <span class="product-detail-price" id="productPrice">₹{{ number_format($firstSellingPrice, 2) }}</span>
                     <p>MRP incl. of all taxes</p>
 
                 </div>
@@ -369,7 +367,9 @@
                 </div>
 
                 <div class="mt-2">
-                    <button class="btn btn-gold w-100" style="background:#d4af37!important;color:#050505 !important"><i class="bi bi-cart-plus"></i> Buy Now</button>
+                    <button type="button" id="buyNowBtn" class="btn btn-gold w-100" style="background:#d4af37!important;color:#050505 !important" data-product-id="{{ $product->id }}">
+                        <i class="bi bi-lightning-charge"></i> Buy Now
+                    </button>
                 </div>
 
                 <div class="my-4">
@@ -501,7 +501,7 @@
 
 
                     {{-- Average Rating --}}
-                    
+
 
 
                     {{-- Review Slider --}}
@@ -1379,6 +1379,16 @@ $(document).ready(function () {
             })
         );
 
+        const originalPrice =
+            parseFloat(selectedVariant.data('original-price')) || price;
+
+        $('#productOriginalPrice')
+            .text('₹' + originalPrice.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }))
+            .toggle(originalPrice > price);
+
 
         /*
         |--------------------------------------------------------------------------
@@ -1927,6 +1937,57 @@ $(document).ready(function () {
 
         startSimilarProductsSlider();
     }
+
+    $('#buyNowBtn').on('click', function () {
+
+        const button = $(this);
+
+        if (!selectedVariant || !selectedVariant.length) {
+            showToast('error', 'Please select a product variant.');
+            return;
+        }
+
+        const variantId = selectedVariant.data('variant-id');
+        const quantity = parseInt($('#productQuantity').val()) || 1;
+        const stock = parseInt(selectedVariant.data('stock')) || 0;
+
+        if (!variantId || stock <= 0 || quantity > stock) {
+            showToast('error', 'Requested quantity is not available.');
+            return;
+        }
+
+        $.ajax({
+            url: "{{ route('cart.buy-now') }}",
+            type: 'POST',
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content'),
+                product_id: button.data('product-id'),
+                variant_id: variantId,
+                quantity: quantity
+            },
+            beforeSend: function () {
+                button.prop('disabled', true).html(
+                    '<span class="spinner-border spinner-border-sm me-1"></span> Processing...'
+                );
+            },
+            success: function (response) {
+                if (response.success && response.redirect) {
+                    window.location.href = response.redirect;
+                    return;
+                }
+
+                showToast('error', response.message || 'Unable to continue to checkout.');
+            },
+            error: function (xhr) {
+                showToast('error', xhr.responseJSON?.message || 'Unable to continue to checkout.');
+            },
+            complete: function () {
+                button.prop('disabled', false).html(
+                    '<i class="bi bi-lightning-charge"></i> Buy Now'
+                );
+            }
+        });
+    });
 
 });
 

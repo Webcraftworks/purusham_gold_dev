@@ -51,6 +51,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:web'
 Route::prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
     Route::post('/add', [CartController::class, 'add'])->name('add');
+        Route::post('/buy-now', [CartController::class, 'buyNow'])->name('buy-now');
     Route::post('/item/{item}/update', [CartController::class, 'update'])->name('update');
     Route::delete('/item/{item}', [CartController::class, 'remove'])->name('remove');
     Route::delete('/clear', [CartController::class, 'clear'])->name('clear');

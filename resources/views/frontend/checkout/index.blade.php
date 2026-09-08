@@ -1304,6 +1304,10 @@ $(document).ready(function () {
 
                                 | Qty: ${item.quantity}
 
+                                <br>
+
+                                Price: ${money(item.unit_price)} × ${item.quantity}
+
                             </small>
 
                         </div>

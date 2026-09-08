@@ -421,6 +421,8 @@ class CheckoutService
              */
             $cart->items()->delete();
 
+            $this->restorePreviousCartAfterBuyNow($cart);
+
             return $order->fresh([
                 'items',
                 'payment',
@@ -634,5 +636,17 @@ class CheckoutService
 
             'coupon_code' => $summary['coupon_code'],
         ];
+    }
+    protected function restorePreviousCartAfterBuyNow(Cart $cart): void
+    {
+        if (!session()->pull('buy_now_checkout')) {
+            return;
+        }
+
+        $previousItems = session()->pull('buy_now_previous_items', []);
+
+        foreach ($previousItems as $item) {
+            $cart->items()->create($item);
+        }
     }
 }
