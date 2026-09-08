@@ -1720,7 +1720,7 @@ $(document).ready(function () {
 
         $.ajax({
 
-            url: "{{ url('/admin/products') }}/{{ $product->id }}/videos/" + videoId,
+            url: "{{ isset($product) ? url('/admin/products') . '/' . $product->id . '/videos/' : '' }}" + videoId,
 
             type: "POST",
 

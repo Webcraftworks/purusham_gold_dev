@@ -17,19 +17,21 @@ class ProductSeeder extends Seeder
             'jpeg',
             'png',
             'webp',
-        ]);
+        ], true);
+
         $galleryImages = $this->mediaFiles('products/gallery', [
             'jpg',
             'jpeg',
             'png',
             'webp',
-        ]);
+        ], false);
+
         $videos = $this->mediaFiles('products/videos', [
             'mp4',
             'mov',
             'webm',
             'avi',
-        ]);
+        ], false);
 
         DB::transaction(function () use ($featuredImages, $galleryImages, $videos): void {
             for ($index = 1; $index <= 10; $index++) {
@@ -91,10 +93,10 @@ class ProductSeeder extends Seeder
             }
         });
 
-        $this->command?->info('10 seeded products with existing images and videos.');
+        $this->command?->info('10 seeded products with existing media.');
     }
 
-    private function mediaFiles(string $directory, array $extensions): array
+    private function mediaFiles(string $directory, array $extensions, bool $required = false): array
     {
         $files = collect(Storage::disk('public')->files($directory))
             ->filter(function (string $path) use ($extensions): bool {
@@ -108,7 +110,7 @@ class ProductSeeder extends Seeder
             ->values()
             ->all();
 
-        if ($files === []) {
+        if ($files === [] && $required) {
             throw new RuntimeException("No reusable media found in storage/app/public/{$directory}.");
         }
 

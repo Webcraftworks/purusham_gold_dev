@@ -88,7 +88,8 @@ class ProductController extends Controller
     public function create()
     {
         return view(
-            'admin.products.form'
+            'admin.products.form',
+            ['product' => null]
         );
     }
 

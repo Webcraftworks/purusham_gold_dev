@@ -661,7 +661,7 @@
             <div class="row">
                 @if($product->videos->count())
                     @foreach($product->videos as $index => $video)
-                        <div class="col-sm-3">
+                        <div class="col-sm-3 mb-4">
                             <video class="product-detail-video" autoplay muted loop playsinline preload="metadata">
                                 <source src="{{ asset('storage/' . $video->video) }}">
                                 Your browser does not support video playback.
@@ -847,35 +847,34 @@
                     <a href="{{ route('products.index') }}" class="similar-products-link">View all <i class="bi bi-arrow-up-right"></i></a>
                 </div>
             </div>
-
-            <div id="similarProductsTrack" class="similar-products-track" tabindex="0">
+            
+            <div class="row related-products">
                 @foreach($similarProducts as $similarProduct)
-                    @php
-                        $similarImage = $similarProduct->featured_image;
-                        if (!$similarImage && $similarProduct->images->count()) {
-                            $similarImage = $similarProduct->images->first()->image;
-                        }
-                        $similarVariant = $similarProduct->variants->sortBy(function ($variant) {
-                            return $variant->sale_price ?? $variant->price;
-                        })->first();
-                        $similarPrice = $similarVariant?->sale_price ?? $similarVariant?->price;
-                    @endphp
-
-                    <article class="similar-product-card">
-                        <a href="{{ route('products.show', $similarProduct->slug) }}" class="similar-product-image">
-                            @if($similarImage)
-                                <img src="{{ asset('storage/' . ltrim($similarImage, '/')) }}" alt="{{ $similarProduct->name }}" loading="lazy">
-                            @else
-                                <i class="bi bi-image"></i>
-                            @endif
-                        </a>
-                        <div class="similar-product-body">
-                            <h3><a href="{{ route('products.show', $similarProduct->slug) }}">{{ $similarProduct->name }}</a></h3>
-                            @if($similarPrice !== null)
-                                <strong>₹{{ number_format($similarPrice, 2) }}</strong>
-                            @endif
-                        </div>
-                    </article>
+                @php
+                    $similarImage = $similarProduct->featured_image;
+                    if (!$similarImage && $similarProduct->images->count()) {
+                        $similarImage = $similarProduct->images->first()->image;
+                    }
+                    $similarVariant = $similarProduct->variants->sortBy(function ($variant) {
+                        return $variant->sale_price ?? $variant->price;
+                    })->first();
+                    $similarPrice = $similarVariant?->sale_price ?? $similarVariant?->price;
+                @endphp
+                <div class="col-sm-3">
+                    <div class="product-image" onClick="window.location='{{ route('products.show', $similarProduct->slug) }}'">
+                        @if($similarImage)
+                            <img class="img-fluid" src="{{ asset('storage/' . ltrim($similarImage, '/')) }}" alt="{{ $similarProduct->name }}" loading="lazy">
+                        @else
+                            <i class="bi bi-image"></i>
+                        @endif
+                    </div>
+                    <div class="similar-product-body">
+                        <h3>{{ $similarProduct->name }}</h3>
+                        @if($similarPrice !== null)
+                            <p class="fw-bold">₹{{ number_format($similarPrice, 2) }}</p>
+                        @endif
+                    </div>
+                </div>
                 @endforeach
             </div>
         </section>
@@ -887,6 +886,10 @@
 
 @push('styles')
 <style>
+.product-image{
+    object-fit: cover;
+    width: 100%;
+}
 .product-video-carousel {
     overflow: hidden;
     border: 1px solid rgba(212, 175, 55, .28);
@@ -1156,10 +1159,8 @@
 }
 
 .similar-product-body h3 {
-    min-height: 38px;
-    margin: 0 0 8px;
+    margin-bottom: 5px;
     font-size: 14px;
-    line-height: 1.35;
 }
 
 .similar-product-body h3 a {
@@ -1168,7 +1169,7 @@
 }
 
 .similar-product-body strong {
-    color: var(--pg-light-gold);
+    color: #bcbcbc;
     font-size: 14px;
 }
 
