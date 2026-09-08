@@ -12,6 +12,7 @@ class Product extends Model
         'slug',
         'short_description',
         'description',
+        'how_to_use',
         'featured_image',
         'status',
         'authenticity_code',

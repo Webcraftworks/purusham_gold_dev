@@ -202,6 +202,22 @@
 
                 </div>
 
+                <div class="col-12">
+
+                    <label class="form-label" for="howToUse">
+                        How to use
+                    </label>
+
+                    <textarea
+                        name="how_to_use"
+                        id="howToUse"
+                        class="form-control"
+                        rows="7"
+                        placeholder="Add product usage instructions"
+                    >{{ old('how_to_use', $product->how_to_use ?? '') }}</textarea>
+
+                </div>
+
             </div>
 
         </div>
@@ -780,6 +796,42 @@
     margin: 0;
 }
 
+.admin-card .ck.ck-toolbar {
+    background: #101010;
+    border-color: rgba(212, 164, 60, 0.32);
+}
+
+.admin-card .ck.ck-toolbar .ck-button {
+    color: #e8c46a;
+}
+
+.admin-card .ck.ck-toolbar .ck-button:hover,
+.admin-card .ck.ck-toolbar .ck-button.ck-on {
+    background: rgba(212, 164, 60, 0.16);
+    color: #ffffff;
+}
+
+.admin-card .ck.ck-editor__main > .ck-editor__editable,
+.admin-card .ck.ck-editor__editable_inline {
+    min-height: 240px;
+    background: #0a0a0a;
+    border-color: rgba(212, 164, 60, 0.32);
+    color: #ffffff;
+}
+
+.admin-card .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.14);
+}
+
+.admin-card .ck-content p,
+.admin-card .ck-content h1,
+.admin-card .ck-content h2,
+.admin-card .ck-content h3,
+.admin-card .ck-content li {
+    color: #ffffff;
+}
+
 .product-preview-image {
     width: 180px;
     height: 180px;
@@ -890,6 +942,8 @@
 
 @push('scripts')
 
+<script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+
 @if(isset($product) && $product->authenticity_code)
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
@@ -911,6 +965,15 @@
 <script>
 
 $(document).ready(function () {
+
+    let howToUseEditor;
+
+    ClassicEditor
+        .create(document.querySelector('#howToUse'))
+        .then(editor => {
+            howToUseEditor = editor;
+        })
+        .catch(error => console.error(error));
 
     let productFaqIndex = $('#productFaqs .product-faq-row').length;
 
@@ -1219,6 +1282,10 @@ $(document).ready(function () {
         }
 
         syncVariantSkus();
+
+        if (howToUseEditor) {
+            howToUseEditor.updateSourceElement();
+        }
 
         const form = this;
 

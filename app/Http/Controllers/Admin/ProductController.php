@@ -485,6 +485,11 @@ class ProductController extends Controller
                 'string',
             ],
 
+            'how_to_use' => [
+                'nullable',
+                'string',
+            ],
+
             /*
             |--------------------------------------------------------------------------
             | Featured Image
@@ -691,6 +696,10 @@ class ProductController extends Controller
 
             'description' =>
                 $validated['description']
+                ?? '',
+
+            'how_to_use' =>
+                $validated['how_to_use']
                 ?? '',
 
             'status' =>
