@@ -13,6 +13,7 @@ class Product extends Model
         'short_description',
         'description',
         'how_to_use',
+        'badge',
         'featured_image',
         'status',
         'authenticity_code',

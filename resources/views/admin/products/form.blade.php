@@ -218,6 +218,33 @@
 
                 </div>
 
+                <div class="col-12 col-md-6">
+
+                    <label class="form-label" for="productBadge">
+                        Product Badge
+                    </label>
+
+                    <select
+                        name="badge"
+                        id="productBadge"
+                        class="form-select"
+                    >
+                        <option value="" @selected(!old('badge', $product->badge ?? ''))>
+                            No Badge
+                        </option>
+                        <option value="best_seller" @selected(old('badge', $product->badge ?? '') === 'best_seller')>
+                            Best Seller
+                        </option>
+                        <option value="premium" @selected(old('badge', $product->badge ?? '') === 'premium')>
+                            Premium
+                        </option>
+                        <option value="offer" @selected(old('badge', $product->badge ?? '') === 'offer')>
+                            Offer
+                        </option>
+                    </select>
+
+                </div>
+
             </div>
 
         </div>
@@ -450,10 +477,17 @@
             @if(isset($product) && $product->videos->count())
                 <div class="row g-3 mt-2">
                     @foreach($product->videos as $video)
-                        <div class="col-12 col-lg-2">
+                        <div class="col-12 col-lg-2" id="product-video-{{ $video->id }}">
                             <video class="w-100 rounded bg-dark" controls preload="metadata">
                                 <source src="{{ asset('storage/' . $video->video) }}">
                             </video>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger w-100 mt-2 delete-product-video"
+                                data-video-id="{{ $video->id }}"
+                            >
+                                <i class="bi bi-trash"></i> Delete Video
+                            </button>
                         </div>
                     @endforeach
                 </div>
@@ -1654,6 +1688,75 @@ $(document).ready(function () {
                     .html('<i class="bi bi-trash"></i>');
 
                 let message = 'Unable to delete image.';
+
+                if (xhr.responseJSON?.message) {
+                    message = xhr.responseJSON.message;
+                }
+
+                showToast('error', message);
+            }
+        });
+    });
+
+
+    // -----------------------------------------
+    // Delete Product Video
+    // -----------------------------------------
+
+    $(document).on('click', '.delete-product-video', function () {
+
+        const button = $(this);
+        const videoId = button.data('video-id');
+        const box = $('#product-video-' + videoId);
+
+        if (!box.length) {
+            showToast('error', 'Video container not found.');
+            return;
+        }
+
+        if (!confirm('Are you sure you want to delete this video?')) {
+            return;
+        }
+
+        $.ajax({
+
+            url: "{{ url('/admin/products') }}/{{ $product->id }}/videos/" + videoId,
+
+            type: "POST",
+
+            data: {
+                _token: "{{ csrf_token() }}",
+                _method: "DELETE"
+            },
+
+            beforeSend: function () {
+
+                button
+                    .prop('disabled', true)
+                    .html(
+                        '<span class="spinner-border spinner-border-sm"></span>'
+                    );
+            },
+
+            success: function (response) {
+
+                box.fadeOut(300, function () {
+                    $(this).remove();
+                });
+
+                showToast(
+                    'success',
+                    response.message || 'Product video deleted successfully.'
+                );
+            },
+
+            error: function (xhr) {
+
+                button
+                    .prop('disabled', false)
+                    .html('<i class="bi bi-trash"></i> Delete Video');
+
+                let message = 'Unable to delete video.';
 
                 if (xhr.responseJSON?.message) {
                     message = xhr.responseJSON.message;

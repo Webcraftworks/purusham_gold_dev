@@ -80,6 +80,12 @@
 
                         @endif
 
+                        @if($product->badge)
+                            <span class="product-badge custom-product-badge">
+                                {{ str_replace('_', ' ', strtoupper($product->badge)) }}
+                            </span>
+                        @endif
+
 
                         {{-- Stock Badge --}}
                         @if($isComingSoon)

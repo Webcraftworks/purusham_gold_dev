@@ -139,6 +139,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/{product}/images', [ProductController::class, 'storeImage'])->name('images.store');
             Route::post('/images/{image}', [ProductController::class, 'updateImage'])->name('images.update');
             Route::delete('/images/{image}', [ProductController::class, 'destroyImage'])->name('images.destroy');
+            Route::delete('/{product}/videos/{video}', [ProductController::class, 'destroyVideo'])->name('videos.destroy');
             Route::get('/{product}/edit', [ProductController::class, 'edit'])->name('edit');
             Route::post('/{product}', [ProductController::class, 'update'])->name('update');
             Route::delete('/{product}', [ProductController::class, 'destroy'])->name('destroy');

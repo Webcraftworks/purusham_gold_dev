@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use App\Models\ProductImage;
+use App\Models\ProductVideo;
 use App\Models\ProductVariant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -490,6 +491,15 @@ class ProductController extends Controller
                 'string',
             ],
 
+            'badge' => [
+                'nullable',
+                Rule::in([
+                    'best_seller',
+                    'premium',
+                    'offer',
+                ]),
+            ],
+
             /*
             |--------------------------------------------------------------------------
             | Featured Image
@@ -701,6 +711,10 @@ class ProductController extends Controller
             'how_to_use' =>
                 $validated['how_to_use']
                 ?? '',
+
+            'badge' =>
+                $validated['badge']
+                ?? null,
 
             'status' =>
                 $validated['status'] ?? 'active',
@@ -1018,6 +1032,22 @@ class ProductController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Product image deleted successfully.',
+        ]);
+    }
+
+    public function destroyVideo(Product $product, ProductVideo $video): JsonResponse
+    {
+        abort_unless($video->product_id === $product->id, 404);
+
+        if ($video->video) {
+            Storage::disk('public')->delete($video->video);
+        }
+
+        $video->delete();
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Product video deleted successfully.',
         ]);
     }
 }

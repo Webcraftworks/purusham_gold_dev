@@ -1582,6 +1582,13 @@ a {
     color: #000;
 }
 
+.custom-product-badge {
+    top: 42px;
+    background: #111;
+    color: #e8c46a;
+    border: 1px solid #d4af37;
+}
+
 .stock-badge {
     left: auto;
     right: 12px;
