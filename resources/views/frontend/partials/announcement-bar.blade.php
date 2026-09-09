@@ -7,9 +7,9 @@
 
     if ($announcements->isEmpty()) {
         $announcements = collect([
-            'Exclusive offers available on selected products',
-            'Free shipping on eligible orders',
-            'Secure checkout and reliable delivery',
+            "Premium men's wellness",
+            'Secure checkout',
+            'Reliable delivery',
         ]);
     }
 @endphp
