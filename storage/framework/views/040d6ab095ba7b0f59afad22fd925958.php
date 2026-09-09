@@ -13,100 +13,71 @@
 <?php $__env->startSection('content'); ?>
 
 
-<section class="pg-hero">
-    <div class="pg-hero-glow"></div>
+<section id="homeHeroCarousel" class="pg-hero carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6500">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Purusham Gold banner"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="1" aria-label="Honey Garlic banner"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="2" aria-label="Desi Honey banner"></button>
+    </div>
 
-    <div class="container">
-        <div class="row align-items-center pg-hero-row">
-
-            
-            <div class="col-lg-7">
-                <div class="pg-hero-content">
-
-                    <div class="pg-hero-kicker">
-                        <span></span>
-                        PURUSHAM GOLD
-                        <span></span>
-                    </div>
-                    <h1>
-                        Strength.<br>
-                        Stamina.<br>
-                        <strong>Vitality.</strong>
-                    </h1>
-
-                    <h2>Premium Herbal Wellness For Modern Men</h2>
-
-                    <p>
-                        A premium herbal wellness formula crafted with traditionally
-                        used herbs to support everyday energy, stamina and vitality.
-                    </p>
-
-                    <div class="pg-hero-actions">
-
-                        <a href="<?php echo e(route('products.index')); ?>"
-                           class="btn btn-gold">
-                            Shop Now
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-
-                                <a href="#ingredients"
-                                    class="btn btn-outline-gold">
-                                     Explore Ingredients
-                            <i class="bi bi-arrow-up-right"></i>
-                        </a>
-
-                    </div>
-
-                    <div class="pg-hero-trust">
-
-                        <div>
-                            <i class="bi bi-star-fill"></i>
-                            <span>12 Powerful Herbs</span>
+    <div class="carousel-inner">
+        <div class="carousel-item active pg-hero-slide pg-hero-slide-main">
+            <div class="pg-hero-overlay"></div>
+            <div class="container position-relative">
+                <div class="pg-hero-row">
+                    <div class="pg-hero-content">
+                        <div class="pg-hero-kicker"><span></span>PURUSHAM GOLD<span></span></div>
+                        <h1>Strength.<br>Stamina.<br><strong>Vitality.</strong></h1>
+                        <h2>Premium Herbal Wellness For Modern Men</h2>
+                        <p>A premium herbal wellness formula crafted with traditionally used herbs to support everyday energy, stamina and vitality.</p>
+                        <div class="pg-hero-actions">
+                            <a href="<?php echo e(route('products.index')); ?>" class="btn btn-gold">Shop Now <i class="bi bi-arrow-right"></i></a>
+                            <a href="#ingredients" class="btn btn-outline-gold">Explore Ingredients <i class="bi bi-arrow-up-right"></i></a>
                         </div>
-
-                        <div>
-                            <i class="bi bi-gem"></i>
-                            <span>Premium Blend</span>
-                        </div>
-
-                        <div>
-                            <i class="bi bi-shield-check"></i>
-                            <span>Secure Checkout</span>
-                        </div>
-
                     </div>
-
                 </div>
             </div>
+        </div>
 
-
-            
-            <div class="col-lg-5">
-
-                <div class="pg-hero-visual">
-
-                    <div class="pg-orbit pg-orbit-outer"></div>
-                    <div class="pg-orbit pg-orbit-middle"></div>
-
-                    
-                    <div class="pg-hero-logo pg-hero-product">
-                        <img
-                            src="<?php echo e($featuredImage ? asset('storage/' . ltrim($featuredImage, '/')) : asset('assets/frontend/images/purusham-gold-home-hero.png')); ?>"
-                            alt="<?php echo e($featuredProduct?->name ?? 'Purusham Gold herbal wellness product'); ?>"
-                        >
+        <div class="carousel-item pg-hero-slide pg-hero-slide-honey-garlic">
+            <div class="pg-hero-overlay"></div>
+            <div class="container position-relative">
+                <div class="pg-hero-row">
+                    <div class="pg-hero-content">
+                        <div class="pg-hero-kicker"><span></span>PURUSHAM GOLD<span></span></div>
+                        <h1>Nature's<br><strong>Power.</strong><br>Everyday Wellness.</h1>
+                        <h2>Honey Garlic Wellness Blend</h2>
+                        <p>A thoughtfully crafted honey and garlic blend for men who value simple, traditional ingredients in their daily wellness routine.</p>
+                        <div class="pg-hero-actions">
+                            <a href="<?php echo e(route('products.index')); ?>" class="btn btn-gold">Explore The Blend <i class="bi bi-arrow-right"></i></a>
+                            <a href="#ingredients" class="btn btn-outline-gold">Learn More <i class="bi bi-arrow-up-right"></i></a>
+                        </div>
                     </div>
-
-                    <div class="pg-circle-tag">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                        12 POWERFUL HERBS
-                    </div>
-
                 </div>
-
             </div>
+        </div>
 
+        <div class="carousel-item pg-hero-slide pg-hero-slide-desi-honey">
+            <div class="pg-hero-overlay"></div>
+            <div class="container position-relative">
+                <div class="pg-hero-row">
+                    <div class="pg-hero-content">
+                        <div class="pg-hero-kicker"><span></span>PURUSHAM GOLD<span></span></div>
+                        <h1>Pure Taste.<br><strong>Natural Goodness.</strong></h1>
+                        <h2>Desi Honey For Your Daily Routine</h2>
+                        <p>Bring the familiar goodness of desi honey into your everyday routine with a naturally inspired Purusham Gold selection.</p>
+                        <div class="pg-hero-actions">
+                            <a href="<?php echo e(route('products.index')); ?>" class="btn btn-gold">Shop Desi Honey <i class="bi bi-arrow-right"></i></a>
+                            <a href="#ingredients" class="btn btn-outline-gold">Discover More <i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeHeroCarousel" data-bs-slide="prev" aria-label="Previous banner"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#homeHeroCarousel" data-bs-slide="next" aria-label="Next banner"><span class="carousel-control-next-icon"></span></button>
 </section>
 <section class="pg-benefits">
     <div class="container-fluid px-0">
@@ -167,6 +138,21 @@
         </div>
     </div>
 </section>
+<?php if($codAvailable): ?>
+<section class="home-cod-section" aria-labelledby="homeCodTitle">
+    <div class="container">
+        <div class="home-cod-card">
+            <div class="home-cod-icon"><i class="bi bi-cash-coin"></i></div>
+            <div>
+                <span class="pg-section-kicker">FLEXIBLE PAYMENT</span>
+                <h2 id="homeCodTitle">Cash On Delivery Available</h2>
+                <p>Order Purusham Gold with confidence. Choose Cash on Delivery on eligible products and pay when your order arrives. Availability may vary by product, location and order details.</p>
+            </div>
+            <a href="<?php echo e(route('products.index')); ?>" class="btn btn-gold">Shop Now <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 
 <section class="home-funnel-section home-about-section">
@@ -747,6 +733,12 @@
 <?php $__env->startPush('styles'); ?>
 <style>
 .home-funnel-section{padding:96px 0;background:#0d0c0a;color:#f5eee2}
+.home-cod-section{padding:22px 0;background:#0b0a08}
+.home-cod-card{display:flex;align-items:center;gap:20px;padding:22px 26px;border:1px solid rgba(212,175,55,.45);background:linear-gradient(105deg,rgba(212,175,55,.16),rgba(20,17,10,.96));box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.home-cod-icon{display:grid;width:54px;height:54px;flex:0 0 54px;place-items:center;border:1px solid var(--pg-gold);border-radius:50%;color:var(--pg-gold);font-size:25px}
+.home-cod-card h2{margin:4px 0 5px;color:#f5eee2;font-size:clamp(1.3rem,2.5vw,2rem)}
+.home-cod-card p{max-width:760px;margin:0;color:var(--pg-muted);font-size:13px;line-height:1.65}
+.home-cod-card .btn{margin-left:auto;white-space:nowrap}
 .home-funnel-section:nth-of-type(even){background:#12100d}
 .home-funnel-section h2{margin:12px 0 14px;color:#f5eee2;font-size:clamp(2rem,4vw,3.6rem);font-weight:500;line-height:1.08}
 .home-funnel-section h2 span{color:var(--pg-gold)}
@@ -770,7 +762,16 @@
 .home-faq-accordion{max-width:860px;margin:0 auto}.home-faq-accordion .accordion-item{border-color:rgba(212,175,55,.2);background:#0b0a08}.home-faq-accordion .accordion-button{color:#f5eee2;background:#0b0a08;box-shadow:none}.home-faq-accordion .accordion-button:not(.collapsed){color:#080808;background:var(--pg-gold)}.home-faq-accordion .accordion-body{color:var(--pg-muted)}
 .pg-hero-product img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 28px rgba(0,0,0,.55))}.pg-hero-product{display:grid;place-items:center;min-height:320px}
 .home-section-link{color:var(--pg-gold);font-weight:700}
-@media (max-width:767.98px){.home-funnel-section{padding:68px 0}.home-funnel-image,.home-funnel-image img{min-height:300px;height:300px}.home-funnel-heading{margin-bottom:28px}.home-ingredient-disclosure{font-size:13px}.pg-hero-product{min-height:265px}}
+.pg-hero{position:relative;height:clamp(398px,27.64vw,590px);padding:0;background:#080807;overflow:hidden}
+.pg-hero .carousel-inner,.pg-hero .carousel-item{height:100%}
+.pg-hero-slide{background-position:center;background-size:100% 100%;background-repeat:no-repeat}
+.pg-hero-slide-main{background-image:url('<?php echo e(asset('assets/frontend/images/main.jpg')); ?>')}
+.pg-hero-slide-honey-garlic{background-image:url('<?php echo e(asset('assets/frontend/images/honey-garlic.jpg')); ?>')}
+.pg-hero-slide-desi-honey{background-image:url('<?php echo e(asset('assets/frontend/images/desi-honey.jpg')); ?>')}
+.pg-hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.46) 37%,rgba(0,0,0,.08) 76%),linear-gradient(0deg,rgba(0,0,0,.18),transparent 45%)}
+.pg-hero::before,.pg-hero::after,.pg-hero-glow{display:none}.pg-hero-row{display:flex;height:100%;align-items:center}.pg-hero-content{position:relative;z-index:1;max-width:650px;padding:42px 0}.pg-hero-kicker{color:#f2c94c}.pg-hero-content h1{max-width:640px;margin:16px 0 12px;font-size:clamp(2.5rem,5vw,5.5rem);line-height:.96;text-transform:uppercase;text-shadow:0 3px 15px rgba(0,0,0,.45)}
+.pg-hero-content h1 strong{color:#f2c94c}.pg-hero-content h2{color:#f2c94c;font-size:clamp(1rem,2vw,1.45rem)}.pg-hero-content>p{max-width:560px;color:#f4ead3}.pg-hero-actions{gap:12px}.pg-hero-actions .btn{border:2px solid #d6a936;box-shadow:0 4px 12px rgba(0,0,0,.3)}.pg-hero-trust,.pg-hero-visual{display:none}.pg-hero .carousel-indicators{z-index:3;bottom:18px}.pg-hero .carousel-indicators button{width:28px;height:3px;margin:0 4px;border:0;background:#f2c94c;opacity:.45}.pg-hero .carousel-indicators button.active{width:52px;opacity:1}.pg-hero .carousel-control-prev,.pg-hero .carousel-control-next{z-index:3;width:8%;opacity:.75}.pg-hero.carousel-fade .carousel-item{transition:opacity .75s ease-in-out;backface-visibility:hidden}
+@media (max-width:767.98px){.home-funnel-section{padding:68px 0}.home-funnel-image,.home-funnel-image img{min-height:300px;height:300px}.home-funnel-heading{margin-bottom:28px}.home-ingredient-disclosure{font-size:13px}.pg-hero-product{min-height:265px}.home-cod-card{align-items:flex-start;flex-wrap:wrap;padding:20px}.home-cod-card .btn{margin-left:74px}.pg-hero,.pg-hero .carousel-inner,.pg-hero .carousel-item{height:590px}.pg-hero-slide{background-position:68% center;background-size:auto 100%}.pg-hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.32)),linear-gradient(0deg,rgba(0,0,0,.25),transparent 60%)}.pg-hero-row{height:590px}.pg-hero-content{padding:48px 0 42px}.pg-hero-content h1{font-size:clamp(2.35rem,11vw,4rem)}.pg-hero-content h2{max-width:300px}.pg-hero-content>p{max-width:320px}.pg-hero-actions{display:flex;flex-direction:column;align-items:flex-start}.pg-hero-actions .btn{width:auto}.pg-hero .carousel-control-prev,.pg-hero .carousel-control-next{width:12%}}
 </style>
 <?php $__env->stopPush(); ?>
 
