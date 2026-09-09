@@ -140,7 +140,7 @@
         </div>
     </div>
 </section>
-@if($codAvailable)
+
 <section class="home-cod-section" aria-labelledby="homeCodTitle">
     <div class="container">
         <div class="home-cod-card">
@@ -154,7 +154,7 @@
         </div>
     </div>
 </section>
-@endif
+
 
 {{-- HOME EDUCATION FUNNEL --}}
 <section class="home-funnel-section home-about-section">
