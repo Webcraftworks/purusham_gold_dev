@@ -1,4 +1,5 @@
 :root {
+    --pg-announcement-height: 34px;
     --pg-black: #070707;
     --pg-black-2: #0c0b0c;
     --pg-black-3: #121012;
@@ -3580,10 +3581,10 @@ select:focus-visible {
         transition: opacity .28s ease, visibility .28s ease;
     }
 
-    body.mobile-menu-open .mobile-menu-backdrop {
+    /* body.mobile-menu-open .mobile-menu-backdrop {
         visibility: visible;
         opacity: 1;
-    }
+    } */
 
     body.mobile-menu-open main,
     body.mobile-menu-open .pg-footer,
@@ -3633,6 +3634,8 @@ select:focus-visible {
    ========================================================= */
 
 .site-header {
+    top: var(--pg-announcement-height);
+    margin-top: var(--pg-announcement-height);
     position: sticky;
     top: 0;
     z-index: 1050;
@@ -6513,11 +6516,14 @@ body {
 }
 
 .pg-announcement-bar {
-    position: sticky;
+    position: fixed;
     top: 0;
+    right: 0;
+    left: 0;
     z-index: 1060;
+    width: 100%;
     overflow: hidden;
-    min-height: 34px;
+    height: var(--pg-announcement-height);
     display: flex;
     align-items: center;
     background: var(--pg-gold);
@@ -6561,6 +6567,21 @@ body {
     }
     to {
         transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 991.98px) {
+    .site-header .navbar-collapse {
+        top: calc(var(--pg-announcement-height) + 64px);
+        height: calc(100vh - var(--pg-announcement-height) - 64px);
+    }
+
+    .site-header .navbar-collapse.collapsing {
+        height: calc(100vh - var(--pg-announcement-height) - 64px) !important;
+    }
+
+    .mobile-menu-backdrop {
+        inset: calc(var(--pg-announcement-height) + 64px) 0 0;
     }
 }
 
