@@ -41,7 +41,7 @@ class ClearInvalidRememberCookie
             $response = $next($request);
 
             foreach ($invalidCookies as $name) {
-                $response->headers->setCookie(Cookie::createExpired($name));
+                $response->headers->setCookie(Cookie::create($name, null, time() - 3600));
             }
 
             return $response;
@@ -54,7 +54,7 @@ class ClearInvalidRememberCookie
             $response = redirect()->to($request->fullUrl());
 
             foreach ($invalidCookies as $name) {
-                $response->headers->setCookie(Cookie::createExpired($name));
+                $response->headers->setCookie(Cookie::create($name, null, time() - 3600));
             }
 
             return $response;
