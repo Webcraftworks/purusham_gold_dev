@@ -38,6 +38,10 @@ class HomeController extends Controller
 
         $featuredProduct = $homeProducts->first();
 
+        $codAvailable = $homeProducts
+            ->flatMap(fn ($product) => $product->variants)
+            ->contains(fn ($variant) => (bool) $variant->cod_available);
+
         $homeReviews = \App\Models\Review::with('product')
             ->where('is_approved', 1)
             ->latest()
@@ -55,7 +59,8 @@ class HomeController extends Controller
             'homeProducts',
             'homeBlogs',
             'featuredProduct',
-            'homeReviews'
+            'homeReviews',
+            'codAvailable'
         ));
     }
 }
