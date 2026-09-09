@@ -423,6 +423,8 @@ class CheckoutController extends Controller
                 ], 401);
             }
 
+            $accountPassword = null;
+
             /*
             |--------------------------------------------------------------------------
             | Duplicate verification protection
@@ -444,6 +446,16 @@ class CheckoutController extends Controller
                         $existingPayment->order->order_number
                     ),
                 ]);
+            }
+
+            if (
+                ! Auth::guard('web')->check() &&
+                str_ends_with((string) $user->email, '@checkout.local')
+            ) {
+                $account = $this->checkoutService->prepareGuestAccount($user, $validated);
+                $user = $account['user'];
+                $accountPassword = $account['password'];
+                session()->put('guest_checkout_user_id', $user->id);
             }
 
             $this->assertDeliveryIsServiceable(
@@ -662,7 +674,10 @@ class CheckoutController extends Controller
                 'razorpay_payment_id' => $validated['razorpay_payment_id'],
             ])->save();
 
-            $this->orderConfirmationNotifier->send($order->fresh(['items', 'payment']));
+            $this->orderConfirmationNotifier->send(
+                $order->fresh(['items', 'payment']),
+                $accountPassword
+            );
 
             /*
             |--------------------------------------------------------------------------

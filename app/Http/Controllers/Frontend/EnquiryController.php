@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Mail\EnquiryNotificationMail;
-use App\Models\Admin;
 use App\Models\Enquiry;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -35,7 +34,12 @@ class EnquiryController extends Controller
             'message' => 'Lead captured from the campaign page.',
             'status' => 'new',
         ]);
-        $this->notifyAdmins($enquiry);
+        if (! $this->notifyAdmins($enquiry)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Your enquiry was saved, but the notification email could not be sent. Please try again later.',
+            ], 503);
+        }
 
         return response()->json(['success' => true, 'message' => 'Thank you. We will contact you shortly.']);
     }
@@ -51,7 +55,12 @@ class EnquiryController extends Controller
         ]);
 
         $enquiry = Enquiry::create($validated);
-        $this->notifyAdmins($enquiry);
+        if (! $this->notifyAdmins($enquiry)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Your enquiry was saved, but the notification email could not be sent. Please try again later.',
+            ], 503);
+        }
 
         return response()->json([
             'success' => true,
@@ -59,28 +68,19 @@ class EnquiryController extends Controller
         ]);
     }
 
-    private function notifyAdmins(Enquiry $enquiry): void
+    private function notifyAdmins(Enquiry $enquiry): bool
     {
-        $recipients = Admin::query()
-            ->where('status', true)
-            ->whereNotNull('email')
-            ->pluck('email')
-            ->filter()
-            ->unique()
-            ->values()
-            ->all();
-
-        if ($recipients === []) {
-            $recipients = [config('mail.from.address')];
-        }
-
         try {
-            Mail::to($recipients)->send(new EnquiryNotificationMail($enquiry));
+            Mail::to(config('mail.from.address'))
+                ->send(new EnquiryNotificationMail($enquiry));
+            return true;
         } catch (Throwable $exception) {
             Log::error('Enquiry notification email failed.', [
                 'enquiry_id' => $enquiry->id,
                 'error' => $exception->getMessage(),
             ]);
+
+            return false;
         }
     }
 }

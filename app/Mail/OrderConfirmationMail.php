@@ -13,6 +13,7 @@ class OrderConfirmationMail extends Mailable
 
     public function __construct(
         public Order $order,
+        public ?string $accountPassword = null,
     ) {
         $this->order->loadMissing(['items', 'payment']);
     }
@@ -20,8 +21,12 @@ class OrderConfirmationMail extends Mailable
     public function build(): self
     {
         return $this
+            ->bcc('purushamgold@gmail.com')
             ->subject('Order confirmed - ' . $this->order->order_number)
             ->view('emails.orders.confirmation')
-            ->with(['order' => $this->order]);
+            ->with([
+                'order' => $this->order,
+                'accountPassword' => $this->accountPassword,
+            ]);
     }
 }

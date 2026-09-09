@@ -13,22 +13,13 @@ use Throwable;
 
 class OrderConfirmationNotifier
 {
-    public function send(Order $order): void
+    public function send(Order $order, ?string $accountPassword = null): void
     {
         $order->loadMissing(['items', 'payment']);
 
         try {
-            $adminEmails = Admin::query()
-                ->where('status', true)
-                ->whereNotNull('email')
-                ->pluck('email')
-                ->filter()
-                ->values()
-                ->all();
-
             Mail::to($order->customer_email)
-                ->bcc($adminEmails)
-                ->send(new OrderConfirmationMail($order));
+                ->send(new OrderConfirmationMail($order, $accountPassword));
         } catch (Throwable $exception) {
             Log::error('Order confirmation email failed.', [
                 'order_id' => $order->id,

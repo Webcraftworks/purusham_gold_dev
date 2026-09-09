@@ -19,6 +19,7 @@ class EnquiryNotificationMail extends Mailable
     public function build(): self
     {
         return $this
+            ->cc('purushamgold@gmail.com')
             ->replyTo($this->enquiry->email ?: config('mail.from.address'))
             ->subject('New enquiry - ' . ($this->enquiry->subject ?: 'General enquiry'))
             ->view('emails.enquiries.notification');

@@ -24,6 +24,60 @@ class CheckoutService
     ) {
     }
 
+    public function prepareGuestAccount(User $guestUser, array $data): array
+    {
+        return DB::transaction(function () use ($guestUser, $data): array {
+            $email = strtolower(trim($data['email']));
+            $existingUser = User::query()
+                ->where('email', $email)
+                ->where('id', '!=', $guestUser->id)
+                ->first();
+
+            if ($existingUser) {
+                $guestCart = Cart::query()
+                    ->with('items')
+                    ->where('user_id', $guestUser->id)
+                    ->first();
+                $existingCart = Cart::query()->firstOrCreate(['user_id' => $existingUser->id]);
+
+                foreach ($guestCart?->items ?? [] as $guestItem) {
+                    $existingItem = $existingCart->items()
+                        ->where('product_variant_id', $guestItem->product_variant_id)
+                        ->first();
+
+                    if ($existingItem) {
+                        $existingItem->increment('quantity', $guestItem->quantity);
+                        $guestItem->delete();
+                    } else {
+                        $guestItem->update(['cart_id' => $existingCart->id]);
+                    }
+                }
+
+                $guestCart?->delete();
+
+                return [
+                    'user' => $existingUser,
+                    'password' => null,
+                    'created' => false,
+                ];
+            }
+
+            $guestUser->forceFill([
+                'name' => $data['name'],
+                'email' => $email,
+                'mobile' => $data['mobile'],
+                'password' => $data['name'],
+                'status' => true,
+            ])->save();
+
+            return [
+                'user' => $guestUser->fresh(),
+                'password' => $data['name'],
+                'created' => true,
+            ];
+        });
+    }
+
     /**
      * Build the current checkout summary.
      *
