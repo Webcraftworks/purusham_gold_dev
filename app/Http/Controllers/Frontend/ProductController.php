@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
-use App\Models\Review;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
@@ -37,20 +36,18 @@ class ProductController extends Controller
                         ->orWhere('is_approved', true);
                 })
                     ->latest()
-                    ->take(15)
-                    ->get();
+                    ->limit(15);
             },
         ]);
 
-        $approvedReviews = Review::where('product_id', $product->id)
+        $reviewStats = $product->reviews()
             ->where(function ($query) {
                 $query
                     ->where('rating', '>=', 4)
                     ->orWhere('is_approved', true);
             });
-
-        $approvedReviewsCount = (clone $approvedReviews)->count();
-        $averageRating = (clone $approvedReviews)->avg('rating') ?? 0;
+        $approvedReviewsCount = (clone $reviewStats)->count();
+        $averageRating = (clone $reviewStats)->avg('rating') ?? 0;
 
         $similarProducts = Product::query()
             ->whereIn('status', ['active', 'coming_soon'])
@@ -58,9 +55,6 @@ class ProductController extends Controller
             ->with([
                 'variants',
                 'images',
-                'reviews' => function ($query) {
-                    $query->where('is_approved', true);
-                },
             ])
             ->latest('id')
             ->take(8)
@@ -94,10 +88,13 @@ class ProductController extends Controller
             ->with([
                 'variants',
                 'images',
-                'reviews' => function ($query) {
-                    $query->where('is_approved', true);
-                },
-            ]);
+            ])
+            ->withCount(['reviews as approved_reviews_count' => function ($query) {
+                $query->where('is_approved', true);
+            }])
+            ->withAvg(['reviews as approved_reviews_average' => function ($query) {
+                $query->where('is_approved', true);
+            }], 'rating');
 
 
         // Search

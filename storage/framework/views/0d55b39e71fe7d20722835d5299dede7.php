@@ -1221,7 +1221,7 @@ $(document).ready(function () {
 
     if (defaultAddress) {
         fillCheckoutAddress(defaultAddress);
-        checkDeliveryAvailability();
+        window.setTimeout(checkDeliveryAvailability, 250);
     }
 
     $('.saved-address-item').on('click', function () {
@@ -1303,7 +1303,11 @@ $(document).ready(function () {
 
     function loadCheckout() {
 
-        $.ajax({
+        if (window.checkoutSummaryRequest) {
+            window.checkoutSummaryRequest.abort();
+        }
+
+        window.checkoutSummaryRequest = $.ajax({
 
             url: "<?php echo e(route('checkout.summary')); ?>",
 

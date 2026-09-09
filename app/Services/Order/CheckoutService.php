@@ -39,7 +39,7 @@ class CheckoutService
     {
         $cart = $this->getCart($userId);
 
-        if (! $cart || $cart->items()->count() === 0) {
+        if (! $cart || $cart->items->isEmpty()) {
             throw new RuntimeException('Your cart is empty.');
         }
 
@@ -194,6 +194,7 @@ class CheckoutService
 
             $subtotal = 0;
             $orderItems = [];
+            $lockedVariants = collect();
 
             foreach ($cart->items as $cartItem) {
 
@@ -214,6 +215,8 @@ class CheckoutService
                     ->whereKey($variantId)
                     ->lockForUpdate()
                     ->first();
+
+                $lockedVariants->put($variantId, $variant);
 
                 if (! $variant) {
                     throw new RuntimeException(
@@ -312,7 +315,8 @@ class CheckoutService
             if ($paymentMethod === 'cod') {
 
                 $advanceAmount = $this->calculateCodAdvance(
-                    $cart
+                    $cart,
+                    $lockedVariants
                 );
 
                 $advanceAmount = min(
@@ -527,7 +531,8 @@ class CheckoutService
      * Final COD advance = ₹300
      */
     protected function calculateCodAdvance(
-        Cart $cart
+        Cart $cart,
+        ?\Illuminate\Support\Collection $variants = null
     ): float {
         $advance = 0;
 
@@ -540,9 +545,8 @@ class CheckoutService
                 continue;
             }
 
-            $variant = ProductVariant::query()
-                ->whereKey($variantId)
-                ->first();
+            $variant = $variants?->get($variantId)
+                ?: ProductVariant::query()->whereKey($variantId)->first();
 
             if (! $variant) {
                 continue;
