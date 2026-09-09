@@ -82,7 +82,8 @@ class CheckoutController extends Controller
         try {
             $summary = $this->checkoutService->summary(
                 userId: $this->checkoutUserId(),
-                couponCode: $request->input('coupon_code')
+                couponCode: $request->input('coupon_code'),
+                paymentMethod: $request->input('payment_method', 'razorpay')
             );
 
             return response()->json([
@@ -569,7 +570,8 @@ class CheckoutController extends Controller
                 userId: (int) $user->id,
                 couponCode: $couponCode !== ''
                     ? $couponCode
-                    : null
+                    : null,
+                paymentMethod: $validated['payment_method']
             );
 
             if ($validated['payment_method'] === 'cod') {

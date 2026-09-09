@@ -30,14 +30,9 @@
                     $image = $product->images->sortBy('sort_order')->first()->image;
                 }
 
-                $approvedReviews = $product->reviews
-                    ? $product->reviews->where('is_approved', true)
-                    : collect();
-
-                $reviewCount = $approvedReviews->count();
-
+                $reviewCount = (int) ($product->approved_reviews_count ?? 0);
                 $averageRating = $reviewCount
-                    ? round($approvedReviews->avg('rating'), 1)
+                    ? round((float) $product->approved_reviews_average, 1)
                     : 0;
             @endphp
 
@@ -133,7 +128,7 @@
                                     @endfor
 
                                 </span>
-                                <span class="totalRating">4.8</span>
+                                <span class="totalRating">{{ number_format($averageRating, 1) }}</span>
                                 <span class="review-count">
                                     ({{ $reviewCount }})
                                 </span>

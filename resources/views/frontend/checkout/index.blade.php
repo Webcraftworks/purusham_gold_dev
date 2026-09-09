@@ -513,6 +513,22 @@
 
                             </div>
 
+                            <div
+                                class="summary-row discount-row"
+                                id="onlinePaymentDiscountRow"
+                                style="display:none;"
+                            >
+
+                                <span>
+                                    Online Payment Discount (5%)
+                                </span>
+
+                                <strong id="onlinePaymentDiscount">
+                                    -₹0.00
+                                </strong>
+
+                            </div>
+
 
                             {{-- Shipping --}}
                             <div class="summary-row">
@@ -1205,7 +1221,7 @@ $(document).ready(function () {
 
     if (defaultAddress) {
         fillCheckoutAddress(defaultAddress);
-        checkDeliveryAvailability();
+        window.setTimeout(checkDeliveryAvailability, 250);
     }
 
     $('.saved-address-item').on('click', function () {
@@ -1233,6 +1249,8 @@ $(document).ready(function () {
         } else {
             $('#codPaymentInfo').slideUp(150);
         }
+
+        loadCheckout();
 
     });
     /* =========================================================
@@ -1285,14 +1303,19 @@ $(document).ready(function () {
 
     function loadCheckout() {
 
-        $.ajax({
+        if (window.checkoutSummaryRequest) {
+            window.checkoutSummaryRequest.abort();
+        }
+
+        window.checkoutSummaryRequest = $.ajax({
 
             url: "{{ route('checkout.summary') }}",
 
             type: "GET",
 
             data: {
-                coupon_code: appliedCoupon
+                coupon_code: appliedCoupon,
+                payment_method: $('input[name="payment_method"]:checked').val() || 'razorpay'
             },
 
             beforeSend: function () {
@@ -1434,17 +1457,16 @@ $(document).ready(function () {
            DISCOUNT
         ===================================================== */
 
-        const discountAmount = Number(
-            response.discount || 0
-        );
+        const couponDiscount = Number(response.coupon_discount || 0);
+        const onlinePaymentDiscount = Number(response.online_payment_discount || 0);
 
 
-        if (discountAmount > 0) {
+        if (couponDiscount > 0) {
 
             $('#discountRow').show();
 
             $('#checkoutDiscount').text(
-                '-' + money(discountAmount)
+                '-' + money(couponDiscount)
             );
 
         } else {
@@ -1455,6 +1477,14 @@ $(document).ready(function () {
                 '-₹0.00'
             );
 
+        }
+
+        if (onlinePaymentDiscount > 0) {
+            $('#onlinePaymentDiscountRow').show();
+            $('#onlinePaymentDiscount').text('-' + money(onlinePaymentDiscount));
+        } else {
+            $('#onlinePaymentDiscountRow').hide();
+            $('#onlinePaymentDiscount').text('-₹0.00');
         }
 
 
@@ -1485,8 +1515,7 @@ $(document).ready(function () {
             appliedCoupon ||
             '';
 
-        const currentDiscount =
-            Number(response.discount || 0);
+        const currentDiscount = couponDiscount;
 
 
         $('#couponCode').val(
@@ -1749,6 +1778,8 @@ $(document).ready(function () {
                     money(response.total_amount)
                 );
 
+                loadCheckout();
+
 
                 /* =============================================
                    SUCCESS TOAST
@@ -1907,6 +1938,8 @@ $(document).ready(function () {
                 $('#checkoutTotal').text(
                     money(response.total_amount)
                 );
+
+                loadCheckout();
 
 
                 showCheckoutSuccess(

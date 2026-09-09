@@ -3,6 +3,7 @@
 namespace App\Services\Shipping;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
 use RuntimeException;
 
 class ShiprocketService
@@ -25,7 +26,14 @@ class ShiprocketService
             throw new RuntimeException('Shiprocket delivery check is not configured yet.');
         }
 
-        $response = Http::timeout(15)
+        $cacheKey = 'shiprocket:serviceability:' . md5(implode('|', [
+            $deliveryPostcode,
+            number_format(max($weight, 0.1), 2, '.', ''),
+            $cod ? '1' : '0',
+        ]));
+
+        return Cache::remember($cacheKey, now()->addMinutes(10), function () use ($deliveryPostcode, $weight, $cod): array {
+        $response = Http::connectTimeout(3)->timeout(6)
             ->acceptJson()
             ->withToken($this->token())
             ->get($this->url('/courier/serviceability'), [
@@ -50,6 +58,7 @@ class ShiprocketService
                 'cod_available' => (bool) ($courier['cod'] ?? false),
             ])->values()->all(),
         ];
+        });
     }
 
     public function createShipment(\App\Models\Order $order): array
@@ -189,7 +198,7 @@ class ShiprocketService
 
     private function request(string $method, string $path, array $payload = []): array
     {
-        $request = Http::timeout(20)->acceptJson()->withToken($this->token());
+        $request = Http::connectTimeout(3)->timeout(10)->acceptJson()->withToken($this->token());
         $response = $method === 'get'
             ? $request->get($this->url($path), $payload)
             : $request->{$method}($this->url($path), $payload);
@@ -207,16 +216,20 @@ class ShiprocketService
             return $this->token;
         }
 
-        $response = Http::timeout(15)->acceptJson()->post($this->url('/auth/login'), [
-            'email' => config('services.shiprocket.email'),
-            'password' => config('services.shiprocket.password'),
-        ]);
+        $token = Cache::remember('shiprocket:token', now()->addMinutes(45), function () {
+            $response = Http::connectTimeout(3)->timeout(6)->acceptJson()->post($this->url('/auth/login'), [
+                'email' => config('services.shiprocket.email'),
+                'password' => config('services.shiprocket.password'),
+            ]);
 
-        if ($response->failed() || ! $response->json('token')) {
-            throw new RuntimeException($response->json('message') ?: 'Unable to authenticate with Shiprocket.');
-        }
+            if ($response->failed() || ! $response->json('token')) {
+                throw new RuntimeException($response->json('message') ?: 'Unable to authenticate with Shiprocket.');
+            }
 
-        return $this->token = $response->json('token');
+            return $response->json('token');
+        });
+
+        return $this->token = $token;
     }
 
     private function url(string $path): string
