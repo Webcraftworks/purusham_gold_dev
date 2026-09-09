@@ -67,9 +67,9 @@ Route::post('/contact/enquiry', [FrontendEnquiryController::class, 'store'])->na
 Route::get('/campaign', [FrontendEnquiryController::class, 'campaign'])->name('campaign');
 Route::post('/campaign/enquiry', [FrontendEnquiryController::class, 'campaignStore'])->name('campaign.enquiry.store');
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->name('newsletter.subscribe');
-Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy-policy');
+Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy');
 Route::get('/terms-and-conditions', [PageController::class, 'terms'])->name('terms');
-Route::get('/refund-policy', [PageController::class, 'refundPolicy'])->name('refund-policy');
+Route::get('/refund-policy', [PageController::class, 'refundPolicy'])->name('refund');
 
 Route::get('/products', [FrontendProductController::class, 'index'])->name('products.index');
 Route::get('/verify/{code}', [FrontendProductController::class, 'verify'])->name('products.verify');
