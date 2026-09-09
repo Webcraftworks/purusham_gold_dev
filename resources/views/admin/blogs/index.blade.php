@@ -52,6 +52,10 @@
                 <div class="col-12 col-md-4">
                     <label class="form-label" for="blogImage">Featured Image</label>
                     <input type="file" name="featured_image" id="blogImage" class="form-control" accept="image/*">
+                    <div id="blogFeaturedImagePreviewWrap" class="mt-2 d-none">
+                        <small class="d-block text-muted mb-1">Current featured image</small>
+                        <img id="blogFeaturedImagePreview" src="" alt="Current featured image" class="img-fluid rounded border" style="max-height:120px; object-fit:cover;">
+                    </div>
                 </div>
                 <div class="col-12">
                     <label class="form-label" for="blogExcerpt">Excerpt</label>
@@ -179,6 +183,16 @@ $(document).ready(function () {
         $('#blogCanonicalUrl').val(blog.canonical_url || '');
         $('#blogRobots').val(blog.robots || 'index,follow');
         $('#blogContent').val(blog.content);
+
+        if (blog.featured_image) {
+            const imageUrl = '/storage/' + blog.featured_image.replace(/^\/+/, '');
+            $('#blogFeaturedImagePreview').attr('src', imageUrl);
+            $('#blogFeaturedImagePreviewWrap').removeClass('d-none');
+        } else {
+            $('#blogFeaturedImagePreview').attr('src', '');
+            $('#blogFeaturedImagePreviewWrap').addClass('d-none');
+        }
+
         $('#blogFormTitle').text('Edit Blog');
         $('#saveBlogBtn').text('Update Blog');
         $('#blogFormCard').slideDown(150);
@@ -242,6 +256,8 @@ $(document).ready(function () {
 function resetBlogForm() {
     $('#blogForm')[0].reset();
     $('#blogId').val('');
+    $('#blogFeaturedImagePreview').attr('src', '');
+    $('#blogFeaturedImagePreviewWrap').addClass('d-none');
     $('#blogRobots').val('index,follow');
     $('#blogFormTitle').text('Add Blog');
     $('#saveBlogBtn').text('Save Blog');
