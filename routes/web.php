@@ -110,13 +110,6 @@ Route::middleware('auth:web')->prefix('account')->name('account.')->group(functi
     Route::get('/orders/{orderNumber}', [AccountController::class, 'orderDetail'])->name('orders.detail');
 });
 
-Route::view('/about-us', 'frontend.pages.about')->name('about');
-Route::view('/contact-us', 'frontend.pages.contact')->name('contact');
-Route::view('/privacy-policy', 'frontend.pages.privacy')->name('privacy');
-Route::view('/refund-policy', 'frontend.pages.refund')->name('refund');
-Route::view('/terms-and-conditions', 'frontend.pages.terms')->name('terms');
-Route::view('/how-to-order', 'frontend.pages.how-to-order')->name('how-to-order');
-
 Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware('guest:admin')->group(function () {
