@@ -3,9 +3,14 @@
 namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\Mail\EnquiryNotificationMail;
+use App\Models\Admin;
 use App\Models\Enquiry;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class EnquiryController extends Controller
 {
@@ -22,7 +27,7 @@ class EnquiryController extends Controller
             'email' => ['nullable', 'email', 'max:255'],
         ]);
 
-        Enquiry::create([
+        $enquiry = Enquiry::create([
             'name' => $validated['name'],
             'mobile' => $validated['mobile'],
             'email' => $validated['email'] ?? null,
@@ -30,6 +35,7 @@ class EnquiryController extends Controller
             'message' => 'Lead captured from the campaign page.',
             'status' => 'new',
         ]);
+        $this->notifyAdmins($enquiry);
 
         return response()->json(['success' => true, 'message' => 'Thank you. We will contact you shortly.']);
     }
@@ -44,11 +50,37 @@ class EnquiryController extends Controller
             'message' => ['required', 'string', 'max:3000'],
         ]);
 
-        Enquiry::create($validated);
+        $enquiry = Enquiry::create($validated);
+        $this->notifyAdmins($enquiry);
 
         return response()->json([
             'success' => true,
             'message' => 'Thank you. Your enquiry has been sent successfully.',
         ]);
+    }
+
+    private function notifyAdmins(Enquiry $enquiry): void
+    {
+        $recipients = Admin::query()
+            ->where('status', true)
+            ->whereNotNull('email')
+            ->pluck('email')
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
+
+        if ($recipients === []) {
+            $recipients = [config('mail.from.address')];
+        }
+
+        try {
+            Mail::to($recipients)->send(new EnquiryNotificationMail($enquiry));
+        } catch (Throwable $exception) {
+            Log::error('Enquiry notification email failed.', [
+                'enquiry_id' => $enquiry->id,
+                'error' => $exception->getMessage(),
+            ]);
+        }
     }
 }
