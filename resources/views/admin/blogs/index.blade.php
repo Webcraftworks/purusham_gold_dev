@@ -57,6 +57,44 @@
                     <label class="form-label" for="blogExcerpt">Excerpt</label>
                     <textarea name="excerpt" id="blogExcerpt" class="form-control" rows="2"></textarea>
                 </div>
+
+                <div class="col-12">
+                    <label class="form-label" for="blogMetaTitle">Meta Title</label>
+                    <input type="text" name="meta_title" id="blogMetaTitle" class="form-control" maxlength="255">
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="blogMetaDescription">Meta Description</label>
+                    <textarea name="meta_description" id="blogMetaDescription" class="form-control" rows="2" maxlength="500"></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="blogMetaKeywords">Meta Keywords</label>
+                    <input type="text" name="meta_keywords" id="blogMetaKeywords" class="form-control" maxlength="1000">
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="blogOgTitle">Open Graph Title</label>
+                    <input type="text" name="og_title" id="blogOgTitle" class="form-control" maxlength="255">
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="blogRobots">Robots</label>
+                    <select name="robots" id="blogRobots" class="form-select">
+                        <option value="index,follow">index,follow</option>
+                        <option value="index,nofollow">index,nofollow</option>
+                        <option value="noindex,follow">noindex,follow</option>
+                        <option value="noindex,nofollow">noindex,nofollow</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="blogOgDescription">Open Graph Description</label>
+                    <textarea name="og_description" id="blogOgDescription" class="form-control" rows="2" maxlength="500"></textarea>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="blogCanonicalUrl">Canonical URL</label>
+                    <input type="url" name="canonical_url" id="blogCanonicalUrl" class="form-control" maxlength="500" placeholder="https://example.com/blog-slug">
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="blogOgImage">Open Graph Image</label>
+                    <input type="file" name="og_image" id="blogOgImage" class="form-control" accept="image/*">
+                </div>
                 <div class="col-12">
                     <label class="form-label" for="blogContent">Content</label>
                     <textarea name="content" id="blogContent" class="form-control" rows="8" required></textarea>
@@ -133,6 +171,13 @@ $(document).ready(function () {
         $('#blogCategory').val(blog.blog_category_id || '');
         $('#blogStatus').val(blog.status ? '1' : '0');
         $('#blogExcerpt').val(blog.excerpt || '');
+        $('#blogMetaTitle').val(blog.meta_title || '');
+        $('#blogMetaDescription').val(blog.meta_description || '');
+        $('#blogMetaKeywords').val(blog.meta_keywords || '');
+        $('#blogOgTitle').val(blog.og_title || '');
+        $('#blogOgDescription').val(blog.og_description || '');
+        $('#blogCanonicalUrl').val(blog.canonical_url || '');
+        $('#blogRobots').val(blog.robots || 'index,follow');
         $('#blogContent').val(blog.content);
         $('#blogFormTitle').text('Edit Blog');
         $('#saveBlogBtn').text('Update Blog');
@@ -197,6 +242,7 @@ $(document).ready(function () {
 function resetBlogForm() {
     $('#blogForm')[0].reset();
     $('#blogId').val('');
+    $('#blogRobots').val('index,follow');
     $('#blogFormTitle').text('Add Blog');
     $('#saveBlogBtn').text('Save Blog');
     $('#blogFormCard').slideUp(150);

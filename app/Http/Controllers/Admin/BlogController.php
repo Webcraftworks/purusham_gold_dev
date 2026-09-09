@@ -66,6 +66,11 @@ class BlogController extends Controller
                 ->store('blogs/featured', 'public');
         }
 
+        if ($request->hasFile('og_image')) {
+            $data['og_image'] = $request->file('og_image')
+                ->store('blogs/og', 'public');
+        }
+
         Blog::create($data);
 
         return response()->json([
@@ -86,6 +91,15 @@ class BlogController extends Controller
 
             $data['featured_image'] = $request->file('featured_image')
                 ->store('blogs/featured', 'public');
+        }
+
+        if ($request->hasFile('og_image')) {
+            if ($blog->og_image) {
+                Storage::disk('public')->delete($blog->og_image);
+            }
+
+            $data['og_image'] = $request->file('og_image')
+                ->store('blogs/og', 'public');
         }
 
         $blog->update($data);
@@ -125,6 +139,14 @@ class BlogController extends Controller
             'content' => ['required', 'string'],
             'status' => ['required', 'boolean'],
             'featured_image' => ['nullable', 'image', 'max:4096'],
+            'meta_title' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'string', 'max:500'],
+            'meta_keywords' => ['nullable', 'string', 'max:1000'],
+            'og_title' => ['nullable', 'string', 'max:255'],
+            'og_description' => ['nullable', 'string', 'max:500'],
+            'og_image' => ['nullable', 'image', 'max:4096'],
+            'canonical_url' => ['nullable', 'url', 'max:500'],
+            'robots' => ['nullable', 'string', 'max:50'],
         ]);
     }
 
@@ -136,6 +158,13 @@ class BlogController extends Controller
             'slug' => Str::slug($validated['slug']),
             'excerpt' => $validated['excerpt'] ?? null,
             'content' => $validated['content'],
+            'meta_title' => $validated['meta_title'] ?? null,
+            'meta_description' => $validated['meta_description'] ?? null,
+            'meta_keywords' => $validated['meta_keywords'] ?? null,
+            'og_title' => $validated['og_title'] ?? null,
+            'og_description' => $validated['og_description'] ?? null,
+            'canonical_url' => $validated['canonical_url'] ?? null,
+            'robots' => $validated['robots'] ?? null,
             'status' => (bool) $validated['status'],
             'published_at' => (bool) $validated['status'] ? now() : null,
         ];
