@@ -124,6 +124,25 @@ class BlogController extends Controller
         ]);
     }
 
+    public function toggleStatus(Blog $blog): JsonResponse
+    {
+        $blog->status = ! $blog->status;
+
+        if ($blog->status) {
+            $blog->published_at = $blog->published_at ?? now();
+        } else {
+            $blog->published_at = null;
+        }
+
+        $blog->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => $blog->status ? 'Blog published successfully.' : 'Blog unpublished successfully.',
+            'status' => $blog->status,
+        ]);
+    }
+
     private function validateBlog(Request $request, ?Blog $blog = null): array
     {
         return $request->validate([
@@ -138,6 +157,7 @@ class BlogController extends Controller
             'excerpt' => ['nullable', 'string', 'max:1000'],
             'content' => ['required', 'string'],
             'status' => ['required', 'boolean'],
+            'published_at' => ['nullable', 'date'],
             'featured_image' => ['nullable', 'image', 'max:4096'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
@@ -152,6 +172,9 @@ class BlogController extends Controller
 
     private function blogData(array $validated): array
     {
+        $status = (bool) $validated['status'];
+        $publishedAt = $validated['published_at'] ?? null;
+
         return [
             'blog_category_id' => $validated['blog_category_id'] ?? null,
             'title' => $validated['title'],
@@ -165,8 +188,8 @@ class BlogController extends Controller
             'og_description' => $validated['og_description'] ?? null,
             'canonical_url' => $validated['canonical_url'] ?? null,
             'robots' => $validated['robots'] ?? null,
-            'status' => (bool) $validated['status'],
-            'published_at' => (bool) $validated['status'] ? now() : null,
+            'status' => $status,
+            'published_at' => $status ? ($publishedAt ? $publishedAt : now()) : null,
         ];
     }
 }

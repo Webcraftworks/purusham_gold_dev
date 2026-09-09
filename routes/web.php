@@ -183,6 +183,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/', [AdminBlogController::class, 'index'])->name('index');
             Route::get('/data', [AdminBlogController::class, 'data'])->name('data');
             Route::post('/', [AdminBlogController::class, 'store'])->name('store');
+            Route::post('/{blog}/toggle-status', [AdminBlogController::class, 'toggleStatus'])->name('toggle-status');
             Route::put('/{blog}', [AdminBlogController::class, 'update'])->name('update');
             Route::delete('/{blog}', [AdminBlogController::class, 'destroy'])->name('destroy');
         });

@@ -42,12 +42,16 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-12 col-md-4">
+                <div class="col-12 col-md-3">
                     <label class="form-label" for="blogStatus">Status</label>
                     <select name="status" id="blogStatus" class="form-select" required>
                         <option value="1">Published</option>
                         <option value="0">Draft</option>
                     </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <label class="form-label" for="blogPublishedAt">Publish Date</label>
+                    <input type="date" name="published_at" id="blogPublishedAt" class="form-control">
                 </div>
                 <div class="col-12 col-md-4">
                     <label class="form-label" for="blogImage">Featured Image</label>
@@ -174,6 +178,7 @@ $(document).ready(function () {
         $('#blogSlug').val(blog.slug);
         $('#blogCategory').val(blog.blog_category_id || '');
         $('#blogStatus').val(blog.status ? '1' : '0');
+        $('#blogPublishedAt').val(blog.published_at ? blog.published_at.slice(0, 10) : '');
         $('#blogExcerpt').val(blog.excerpt || '');
         $('#blogMetaTitle').val(blog.meta_title || '');
         $('#blogMetaDescription').val(blog.meta_description || '');
@@ -251,6 +256,34 @@ $(document).ready(function () {
             }
         });
     });
+
+    $(document).on('click', '.toggle-blog-status', function () {
+        const button = $(this);
+        const blogId = button.data('blog-id');
+        const url = button.data('url');
+
+        button.prop('disabled', true);
+
+        $.ajax({
+            url: url,
+            type: 'POST',
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function (response) {
+                if (response.success) {
+                    showToast('success', response.message);
+                    loadBlogs($('#blogPageCurrent').val() || 1);
+                }
+            },
+            error: function (xhr) {
+                showToast('error', xhr.responseJSON?.message || 'Unable to update blog status.');
+            },
+            complete: function () {
+                button.prop('disabled', false);
+            }
+        });
+    });
 });
 
 function resetBlogForm() {
@@ -259,6 +292,7 @@ function resetBlogForm() {
     $('#blogFeaturedImagePreview').attr('src', '');
     $('#blogFeaturedImagePreviewWrap').addClass('d-none');
     $('#blogRobots').val('index,follow');
+    $('#blogPublishedAt').val('');
     $('#blogFormTitle').text('Add Blog');
     $('#saveBlogBtn').text('Save Blog');
     $('#blogFormCard').slideUp(150);

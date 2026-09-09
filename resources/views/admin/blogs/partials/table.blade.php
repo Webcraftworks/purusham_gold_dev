@@ -2,6 +2,7 @@
 <table class="table admin-table align-middle mb-0">
     <thead>
         <tr>
+            <th>Image</th>
             <th>Blog</th>
             <th>Category</th>
             <th>Status</th>
@@ -12,15 +13,37 @@
     <tbody>
     @foreach($blogs as $blog)
         <tr>
+            <td style="width: 72px;">
+                @if($blog->featured_image)
+                    <img src="{{ asset('storage/' . ltrim($blog->featured_image, '/')) }}"
+                         alt="{{ $blog->title }}"
+                         class="img-fluid rounded"
+                         style="width: 56px; height: 56px; object-fit: cover; border: 1px solid rgba(212,164,60,.4);">
+                @else
+                    <div class="d-flex align-items-center justify-content-center rounded border text-muted"
+                         style="width:56px;height:56px;background:rgba(255,255,255,0.03);">
+                        <i class="bi bi-image"></i>
+                    </div>
+                @endif
+            </td>
             <td>
                 <strong>{{ $blog->title }}</strong>
                 <small class="d-block text-muted">{{ $blog->slug }}</small>
             </td>
             <td>{{ $blog->category?->name ?? 'Uncategorized' }}</td>
             <td>
-                <span class="badge {{ $blog->status ? 'bg-success' : 'bg-secondary' }}">
-                    {{ $blog->status ? 'Published' : 'Draft' }}
-                </span>
+                <div class="d-flex flex-column gap-2 align-items-start">
+                    <span class="badge {{ $blog->status ? 'bg-success' : 'bg-secondary' }}">
+                        {{ $blog->status ? 'Published' : 'Draft' }}
+                    </span>
+                    @if(auth('admin')->user()?->hasPermission('blogs.edit'))
+                        <button type="button"
+                                class="btn btn-xs toggle-blog-status {{ $blog->status ? 'btn-outline-danger' : 'btn-outline-success' }}"
+                                data-url="{{ route('admin.blogs.toggle-status', $blog) }}">
+                            {{ $blog->status ? 'Unpublish' : 'Publish' }}
+                        </button>
+                    @endif
+                </div>
             </td>
             <td>{{ $blog->published_at?->format('d M Y') ?? 'Not published' }}</td>
             <td class="text-end">
