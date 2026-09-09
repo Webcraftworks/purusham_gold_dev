@@ -230,6 +230,21 @@
         }
     }
 </style>
+<style>
+@media (max-width: 767.98px) {
+    .products-page{padding-bottom:35px!important}
+    .products-intro{margin-bottom:20px!important}.products-intro .section-title{font-size:22px;margin-top:8px!important}.products-intro p{font-size:11px;line-height:1.5}
+    .products-filter-wrap{margin-bottom:18px}.products-filter-panel{gap:8px;padding:10px}.products-filter-heading h2{font-size:13px}.product-search .form-control,.products-filter-sort .form-select{height:36px;font-size:10px}
+    #productsContainer{min-height:220px}
+    #productsContainer .row{--bs-gutter-x:.65rem;--bs-gutter-y:.8rem}
+    #productsContainer .product-card-image{height:155px}
+    #productsContainer .product-card-content{padding:12px 10px}
+    #productsContainer .product-card-title{margin-bottom:6px;font-size:13px;line-height:1.3}
+    #productsContainer .product-rating{font-size:11px;margin-bottom:6px}
+    #productsContainer .product-card-price{margin-bottom:10px;font-size:15px;margin-top: 0}
+    #productsContainer .product-view-btn{min-height:34px;padding:7px 6px;font-size:10px}
+}
+</style>
 <!-- <div class="cover-image">
     <img src="<?php echo e(asset('assets/frontend/images/cover.jpg')); ?>" alt="Cover Image" class="img-fluid w-100">
 </div> -->

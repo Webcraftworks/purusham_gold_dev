@@ -227,4 +227,4 @@
 <script src="<?php echo e(asset('assets/frontend/js/cart.js')); ?>"></script>
 <?php $__env->stopPush(); ?>
 
-<?php echo $__env->make('layouts.frontend.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\php-8.2.12\xampp\htdocs\purusham_gold_dev\resources\views\frontend\cart\index.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.frontend.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH E:\sohrab\purusham_gold_dev\resources\views/frontend/cart/index.blade.php ENDPATH**/ ?>

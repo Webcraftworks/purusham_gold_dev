@@ -19,13 +19,28 @@ class CartController extends Controller
      */
     private function getCart(): ?Cart
     {
-        if (!Auth::guard('web')->check()) {
-            return null;
+        $userId = Auth::guard('web')->id() ?: session('guest_checkout_user_id');
+
+        return $userId ? Cart::firstOrCreate(['user_id' => $userId]) : null;
+    }
+
+    private function getOrCreateGuestUser(): User
+    {
+        $guestUserId = session('guest_checkout_user_id');
+        $guestUser = $guestUserId ? User::find($guestUserId) : null;
+
+        if (!$guestUser) {
+            $guestUser = User::create([
+                'name' => 'Guest Checkout',
+                'email' => 'guest-' . Str::uuid() . '@checkout.local',
+                'password' => null,
+                'status' => true,
+            ]);
+
+            session()->put('guest_checkout_user_id', $guestUser->id);
         }
 
-        return Cart::firstOrCreate([
-            'user_id' => Auth::guard('web')->id(),
-        ]);
+        return $guestUser;
     }
 
     /**
@@ -76,13 +91,6 @@ class CartController extends Controller
      */
     public function add(Request $request)
     {
-        if (!Auth::guard('web')->check()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Please login to add products to your cart.',
-            ], 401);
-        }
-
         $validated = $request->validate([
             'product_id' => [
                 'required',
@@ -161,12 +169,16 @@ class CartController extends Controller
         | Cart
         |--------------------------------------------------------------------------
         */
+        if (!Auth::guard('web')->check()) {
+            $this->getOrCreateGuestUser();
+        }
+
         $cart = $this->getCart();
 
         if (!$cart) {
             return response()->json([
                 'success' => false,
-                'message' => 'Please login to add products to your cart.',
+                'message' => 'Unable to create your cart. Please try again.',
             ], 401);
         }
 

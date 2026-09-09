@@ -720,4 +720,4 @@ if (openReviewFormBtn && reviewForm) {
 }
 </script>
 <?php $__env->stopPush(); ?>
-<?php /**PATH C:\php-8.2.12\xampp\htdocs\purusham_gold_dev\resources\views\frontend\products\partials\detail-lower.blade.php ENDPATH**/ ?>
+<?php /**PATH E:\sohrab\purusham_gold_dev\resources\views/frontend/products/partials/detail-lower.blade.php ENDPATH**/ ?>

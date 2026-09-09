@@ -26,15 +26,17 @@ class AppServiceProvider extends ServiceProvider
 
             $cartCount = 0;
 
-            if (Auth::guard('web')->check()) {
+            $userId = Auth::guard('web')->id() ?: session('guest_checkout_user_id');
+
+            if ($userId) {
 
                 $cartCount = Cart::where(
                     'user_id',
-                    Auth::guard('web')->id()
+                    $userId
                 )
-                ->withCount('items')
+                ->withSum('items', 'quantity')
                 ->first()
-                ?->items_count ?? 0;
+                ?->items_sum_quantity ?? 0;
             }
 
             $view->with('cartCount', $cartCount);

@@ -668,7 +668,7 @@
             <div class="row">
                 <?php if($product->videos->count()): ?>
                     <?php $__currentLoopData = $product->videos; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $video): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                        <div class="col-sm-3">
+                        <div class="col-sm-3 col-6 mb-4">
                             <video class="product-detail-video" autoplay muted loop playsinline preload="metadata">
                                 <source src="<?php echo e(asset('storage/' . $video->video)); ?>">
                                 Your browser does not support video playback.
@@ -679,7 +679,7 @@
             </div>
         </div>
 
-        <div class="row align-items-start g-5">
+        <div class="row align-items-start">
             <div class="text-center">
                 <div class="eyebrow">Simple Daily Routine</div>
                 <h3 class="main-heading">How to Use Purusham Gold</h3>
@@ -854,35 +854,34 @@
                     <a href="<?php echo e(route('products.index')); ?>" class="similar-products-link">View all <i class="bi bi-arrow-up-right"></i></a>
                 </div>
             </div>
-
-            <div id="similarProductsTrack" class="similar-products-track" tabindex="0">
+            
+            <div class="row related-products">
                 <?php $__currentLoopData = $similarProducts; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $similarProduct): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <?php
-                        $similarImage = $similarProduct->featured_image;
-                        if (!$similarImage && $similarProduct->images->count()) {
-                            $similarImage = $similarProduct->images->first()->image;
-                        }
-                        $similarVariant = $similarProduct->variants->sortBy(function ($variant) {
-                            return $variant->sale_price ?? $variant->price;
-                        })->first();
-                        $similarPrice = $similarVariant?->sale_price ?? $similarVariant?->price;
-                    ?>
-
-                    <article class="similar-product-card">
-                        <a href="<?php echo e(route('products.show', $similarProduct->slug)); ?>" class="similar-product-image">
-                            <?php if($similarImage): ?>
-                                <img src="<?php echo e(asset('storage/' . ltrim($similarImage, '/'))); ?>" alt="<?php echo e($similarProduct->name); ?>" loading="lazy">
-                            <?php else: ?>
-                                <i class="bi bi-image"></i>
-                            <?php endif; ?>
-                        </a>
-                        <div class="similar-product-body">
-                            <h3><a href="<?php echo e(route('products.show', $similarProduct->slug)); ?>"><?php echo e($similarProduct->name); ?></a></h3>
-                            <?php if($similarPrice !== null): ?>
-                                <strong>₹<?php echo e(number_format($similarPrice, 2)); ?></strong>
-                            <?php endif; ?>
-                        </div>
-                    </article>
+                <?php
+                    $similarImage = $similarProduct->featured_image;
+                    if (!$similarImage && $similarProduct->images->count()) {
+                        $similarImage = $similarProduct->images->first()->image;
+                    }
+                    $similarVariant = $similarProduct->variants->sortBy(function ($variant) {
+                        return $variant->sale_price ?? $variant->price;
+                    })->first();
+                    $similarPrice = $similarVariant?->sale_price ?? $similarVariant?->price;
+                ?>
+                <div class="col-sm-3">
+                    <div class="product-image" onClick="window.location='<?php echo e(route('products.show', $similarProduct->slug)); ?>'">
+                        <?php if($similarImage): ?>
+                            <img class="img-fluid" src="<?php echo e(asset('storage/' . ltrim($similarImage, '/'))); ?>" alt="<?php echo e($similarProduct->name); ?>" loading="lazy">
+                        <?php else: ?>
+                            <i class="bi bi-image"></i>
+                        <?php endif; ?>
+                    </div>
+                    <div class="similar-product-body">
+                        <h3><?php echo e($similarProduct->name); ?></h3>
+                        <?php if($similarPrice !== null): ?>
+                            <p class="fw-bold">₹<?php echo e(number_format($similarPrice, 2)); ?></p>
+                        <?php endif; ?>
+                    </div>
+                </div>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             </div>
         </section>
@@ -890,10 +889,64 @@
 
 </div>
 
+<?php
+    $stickyProductImage = $product->featured_image;
+    if (!$stickyProductImage && $product->images->count()) {
+        $stickyProductImage = $product->images->first()->image;
+    }
+?>
+
+<div id="stickyAddToCart" class="sticky-add-to-cart" aria-hidden="true">
+    <div class="sticky-add-to-cart-inner">
+        <div class="sticky-product-summary">
+            <?php if($stickyProductImage): ?>
+                <img
+                    src="<?php echo e(asset('storage/' . ltrim($stickyProductImage, '/'))); ?>"
+                    alt="<?php echo e($product->name); ?>"
+                    class="sticky-product-image"
+                >
+            <?php endif; ?>
+
+            <div class="sticky-product-details">
+                <strong><?php echo e($product->name); ?></strong>
+                <span class="sticky-product-rating" aria-label="Rated <?php echo e(number_format($averageRating, 1)); ?> out of 5">
+                    <span aria-hidden="true">★</span>
+                    <?php echo e(number_format($averageRating, 1)); ?> (<?php echo e($approvedReviewsCount); ?> reviews)
+                </span>
+                <span id="stickyProductPrice" class="sticky-product-price">₹<?php echo e(number_format($firstSellingPrice, 2)); ?></span>
+            </div>
+        </div>
+
+        <div class="sticky-purchase-controls">
+            <div class="sticky-quantity-control" aria-label="Quantity">
+                <button type="button" id="stickyQtyMinus" aria-label="Decrease quantity">−</button>
+                <input type="number" id="stickyProductQuantity" value="1" min="1" max="<?php echo e($firstVariant->stock ?? 0); ?>" aria-label="Product quantity">
+                <button type="button" id="stickyQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+
+            <?php if($product->status === 'coming_soon'): ?>
+                <button type="button" class="btn btn-outline-gold sticky-cart-button" disabled>
+                    <i class="bi bi-clock"></i>
+                    Coming Soon
+                </button>
+            <?php else: ?>
+                <button type="button" id="stickyBuyNowBtn" class="btn btn-gold sticky-cart-button">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    <span>Buy Now</span>
+                </button>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+
 <?php $__env->stopSection(); ?>
 
 <?php $__env->startPush('styles'); ?>
 <style>
+.product-image{
+    object-fit: cover;
+    width: 100%;
+}
 .product-video-carousel {
     overflow: hidden;
     border: 1px solid rgba(212, 175, 55, .28);
@@ -1163,10 +1216,8 @@
 }
 
 .similar-product-body h3 {
-    min-height: 38px;
-    margin: 0 0 8px;
+    margin-bottom: 5px;
     font-size: 14px;
-    line-height: 1.35;
 }
 
 .similar-product-body h3 a {
@@ -1175,8 +1226,132 @@
 }
 
 .similar-product-body strong {
-    color: var(--pg-light-gold);
+    color: #bcbcbc;
     font-size: 14px;
+}
+
+.sticky-add-to-cart {
+    position: fixed;
+    z-index: 1040;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    padding: 10px 16px;
+    border-top: 2px solid var(--pg-gold);
+    background: linear-gradient(90deg, rgba(38, 29, 8, .98), rgba(9, 9, 9, .98) 42%, rgba(38, 29, 8, .98));
+    box-shadow: 0 -8px 28px rgba(212, 175, 55, .2);
+    backdrop-filter: blur(12px);
+}
+
+.sticky-add-to-cart.is-visible {
+    display: block;
+    animation: stickyCartReveal .22s ease-out;
+}
+
+.sticky-add-to-cart-inner {
+    display: flex;
+    width: min(100%, 1180px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+}
+
+.sticky-product-summary,
+.sticky-purchase-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sticky-product-image {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    object-fit: cover;
+    border: 2px solid var(--pg-gold);
+    border-radius: 8px;
+    box-shadow: 0 0 16px rgba(212, 175, 55, .22);
+}
+
+.sticky-product-details {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.sticky-product-details strong {
+    overflow: hidden;
+    max-width: 360px;
+    color: #f5eee2;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sticky-product-rating {
+    color: var(--pg-muted);
+    font-size: 12px;
+}
+
+.sticky-product-rating span {
+    color: var(--pg-gold);
+}
+
+.sticky-product-price {
+    color: var(--pg-gold);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sticky-quantity-control {
+    display: flex;
+    height: 42px;
+    align-items: center;
+    border: 1px solid rgba(212, 175, 55, .35);
+    border-radius: 6px;
+    background: #11100c;
+}
+
+.sticky-quantity-control button,
+.sticky-quantity-control input {
+    width: 34px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    color: #f5eee2;
+    background: transparent;
+    text-align: center;
+}
+
+.sticky-quantity-control button {
+    color: var(--pg-gold);
+    font-size: 20px;
+}
+
+.sticky-quantity-control input {
+    width: 38px;
+    border-right: 1px solid rgba(212, 175, 55, .2);
+    border-left: 1px solid rgba(212, 175, 55, .2);
+    -moz-appearance: textfield;
+}
+
+.sticky-quantity-control input::-webkit-inner-spin-button,
+.sticky-quantity-control input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.sticky-cart-button {
+    min-width: 150px;
+    min-height: 42px;
+    box-shadow: 0 0 14px rgba(212, 175, 55, .28);
+}
+
+@keyframes stickyCartReveal {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
 }
 
 @media (max-width: 575.98px) {
@@ -1232,6 +1407,82 @@
         width: min(100%, 200px);
         max-height: 135px;
     }
+
+    .sticky-add-to-cart {
+        padding: 8px 10px;
+    }
+
+    .sticky-add-to-cart-inner {
+        gap: 8px;
+    }
+
+    .sticky-product-image {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .sticky-product-details strong {
+        max-width: 145px;
+        font-size: 12px;
+    }
+
+    .sticky-product-rating {
+        font-size: 11px;
+    }
+
+    .sticky-product-price {
+        font-size: 12px;
+    }
+
+    .sticky-purchase-controls {
+        gap: 6px;
+    }
+
+    .sticky-quantity-control {
+        height: 38px;
+    }
+
+    .sticky-quantity-control button,
+    .sticky-quantity-control input {
+        width: 27px;
+        height: 36px;
+    }
+
+    .sticky-quantity-control input {
+        width: 30px;
+    }
+
+    .sticky-cart-button {
+        min-width: 78px;
+        min-height: 38px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .sticky-cart-button span {
+        display: inline !important;
+    }
+
+    .sticky-cart-button i {
+        display: none;
+    }
+
+    .step-wrapper{padding:14px 8px}.step-number{font-size:12px}.step-icon{width:42px;height:42px;margin:10px auto}.step-icon i{font-size:18px}.step-title{margin:8px 0 5px;font-size:14px}.step-text{margin:0 auto;font-size:11px;line-height:1.5;max-width:220px}.step-wrapper .arrow{display:none}.main-heading{margin-bottom:8px;font-size:21px}.eyebrow{font-size:9px;letter-spacing:.14em}
+}
+
+@media (max-width: 767.98px) {
+    .product-detail-page{padding-top:24px!important;padding-bottom:28px!important}
+    .product-breadcrumb{margin-bottom:14px;font-size:11px}
+    .product-detail-page .row.g-5{--bs-gutter-y:1.7rem}
+    .product-image-carousel .product-detail-image{height:250px}
+    .product-image-thumbnails{gap:6px;margin-top:8px}.product-image-thumbnail{width:54px;height:54px}
+    .product-assurance-grid{gap:8px;margin-top:18px}.product-assurance-card{min-height:68px;padding:10px 8px;gap:8px}.product-assurance-card i{font-size:20px}.product-assurance-card strong{font-size:12px}.product-assurance-card span{font-size:10px}
+    .product-detail-content{padding-top:0}.product-detail-kicker{font-size:9px;letter-spacing:.12em}.product-detail-content h1{margin-bottom:7px!important;font-size:clamp(1.45rem,7vw,2rem);line-height:1.12}.product-rating{margin-bottom:10px!important;font-size:12px}.productBenefits{gap:7px!important;margin:10px 0!important}.product-benefit{font-size:11px;gap:5px!important}.product-benefit i{font-size:12px}
+    .product-detail-content .mt-54{margin-top:18px!important}.product-detail-price{font-size:1.55rem!important}.product-detail-content .mt-54 p{margin-bottom:0;font-size:11px}.quantity-control{height:38px}.quantity-control button,.quantity-control input{height:36px}.cartToAdd .btn{padding:9px 10px;font-size:12px}
+    .product-detail-video{aspect-ratio:1.25/1;height:auto}.product-detail-page > .col-lg-12 .row{--bs-gutter-x:.65rem;--bs-gutter-y:.65rem}.product-detail-page > .col-lg-12 .row > .col-sm-3{width:50%;padding-right:calc(var(--bs-gutter-x)*.5);padding-left:calc(var(--bs-gutter-x)*.5)}
+    .similar-products{margin-top:28px!important;padding-top:20px}.similar-products .d-flex.align-items-end{align-items:center!important}.similar-products .section-title{font-size:20px}.related-products{--bs-gutter-x:.65rem;--bs-gutter-y:.8rem}.related-products > [class*="col-"]{width:50%;padding-right:calc(var(--bs-gutter-x)*.5);padding-left:calc(var(--bs-gutter-x)*.5)}.related-products .product-image{height:145px}.related-products .similar-product-body{padding:9px 8px}.related-products .similar-product-body h3{font-size:12px;line-height:1.3}.related-products .similar-product-body p{font-size:13px;margin-bottom:0}
+    .sticky-add-to-cart{padding:7px 8px}.sticky-add-to-cart-inner{gap:6px}.sticky-product-summary{min-width:0;flex:1;gap:7px}.sticky-product-image{width:36px;height:36px;flex-basis:36px}.sticky-product-details strong{max-width:108px;font-size:10px}.sticky-product-rating,.sticky-product-price{font-size:10px}.sticky-purchase-controls{flex:0 0 auto;gap:4px}.sticky-quantity-control{height:34px}.sticky-quantity-control button,.sticky-quantity-control input{width:23px;height:32px;font-size:16px}.sticky-quantity-control input{width:27px}.sticky-cart-button{min-height:34px;padding:6px 8px;font-size:11px}.sticky-cart-button i{margin:0!important}
 }
 </style>
 <?php $__env->stopPush(); ?>
@@ -1268,6 +1519,61 @@ $(document).ready(function () {
 
     let selectedVariant = null;
     let productDeliveryRequest = null;
+
+    const stickyAddToCart = $('#stickyAddToCart');
+    const stickyQuantity = $('#stickyProductQuantity');
+    const productQuantity = $('#productQuantity');
+
+    function syncQuantity(source, target) {
+        const max = parseInt(source.attr('max')) || 0;
+        let quantity = parseInt(source.val()) || 1;
+
+        quantity = Math.max(1, quantity);
+        if (max > 0) {
+            quantity = Math.min(quantity, max);
+        }
+
+        source.val(quantity);
+        target.val(quantity);
+    }
+
+    function updateStickyCartVisibility() {
+        if (!stickyAddToCart.length) {
+            return;
+        }
+
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = scrollableHeight > 0
+            ? window.scrollY / scrollableHeight
+            : 0;
+        const shouldShow = scrollProgress >= 0.2;
+
+        stickyAddToCart.toggleClass('is-visible', shouldShow).attr('aria-hidden', shouldShow ? 'false' : 'true');
+    }
+
+    $(window).on('scroll resize', updateStickyCartVisibility);
+    updateStickyCartVisibility();
+
+    $('#stickyQtyMinus').on('click', function () {
+        stickyQuantity.val((parseInt(stickyQuantity.val()) || 1) - 1).trigger('input');
+    });
+
+    $('#stickyQtyPlus').on('click', function () {
+        stickyQuantity.val((parseInt(stickyQuantity.val()) || 1) + 1).trigger('input');
+    });
+
+    stickyQuantity.on('input', function () {
+        syncQuantity(stickyQuantity, productQuantity);
+    });
+
+    productQuantity.on('input', function () {
+        syncQuantity(productQuantity, stickyQuantity);
+    });
+
+    $('#stickyBuyNowBtn').on('click', function () {
+        syncQuantity(stickyQuantity, productQuantity);
+        $('#buyNowBtn').trigger('click');
+    });
 
     function checkProductDelivery() {
         const pincode = $('#productDeliveryPincode').val();
@@ -1386,6 +1692,13 @@ $(document).ready(function () {
             })
         );
 
+        $('#stickyProductPrice').text(
+            '₹' + price.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })
+        );
+
         const originalPrice =
             parseFloat(selectedVariant.data('original-price')) || price;
 
@@ -1404,6 +1717,10 @@ $(document).ready(function () {
         */
 
         $('#productQuantity')
+            .attr('max', stock)
+            .val(1);
+
+        $('#stickyProductQuantity')
             .attr('max', stock)
             .val(1);
 
@@ -1664,13 +1981,6 @@ $(document).ready(function () {
                     response.message
                 );
 
-                window.location.href = "<?php echo e(route('cart.index')); ?>";
-
-
-                /*
-                | Header Cart Count
-                */
-
                 if (
                     typeof response.cart_count !== 'undefined'
                 ) {
@@ -1679,6 +1989,8 @@ $(document).ready(function () {
                         .text(response.cart_count)
                         .toggle(response.cart_count > 0);
                 }
+
+                    window.location.href = "<?php echo e(route('cart.index')); ?>";
             },
 
 
@@ -2002,4 +2314,4 @@ $(document).ready(function () {
 
 <?php $__env->stopPush(); ?>
 
-<?php echo $__env->make('layouts.frontend.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\php-8.2.12\xampp\htdocs\purusham_gold_dev\resources\views\frontend\products\show.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.frontend.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH E:\sohrab\purusham_gold_dev\resources\views/frontend/products/show.blade.php ENDPATH**/ ?>

@@ -26,47 +26,6 @@
 
             <div class="row g-4">
                 <div class="col-lg-7">
-                    <?php if($addresses->isNotEmpty()): ?>
-                        <div class="checkout-card mb-4">
-                            <div class="checkout-card-header">
-                                <h2>Use saved address</h2>
-                            </div>
-                            <div class="checkout-card-body">
-                                <div class="saved-address-list">
-                                    <?php $__currentLoopData = $addresses; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $address): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                        <button type="button" class="saved-address-item <?php echo e($address->is_default ? 'selected' : ''); ?>"
-                                            data-name="<?php echo e($address->name); ?>"
-                                            data-mobile="<?php echo e($address->mobile); ?>"
-                                            data-address="<?php echo e($address->address); ?>"
-                                            data-city="<?php echo e($address->city); ?>"
-                                            data-state="<?php echo e($address->state); ?>"
-                                            data-pincode="<?php echo e($address->pincode); ?>"
-                                            data-country="<?php echo e($address->country ?? 'India'); ?>">
-                                            <div class="saved-address-top">
-                                                <strong><?php echo e($address->name); ?></strong>
-                                                <?php if($address->is_default): ?>
-                                                    <span class="saved-address-badge">Default</span>
-                                                <?php endif; ?>
-                                            </div>
-                                            <div><?php echo e($address->mobile); ?></div>
-                                            <div><?php echo e($address->address); ?></div>
-                                            <div><?php echo e($address->city); ?>, <?php echo e($address->state); ?> - <?php echo e($address->pincode); ?></div>
-                                            <div><?php echo e($address->country ?? 'India'); ?></div>
-                                        </button>
-                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                                </div>
-                            </div>
-                        </div>
-                    <?php else: ?>
-                        <div class="checkout-card mb-4">
-                            <div class="checkout-card-header"><h2>Use saved address</h2></div>
-                            <div class="checkout-card-body">
-                                <p class="mb-3 text-secondary">No saved address found yet.</p>
-                                <a href="<?php echo e(route('account.addresses')); ?>" class="btn btn-gold btn-sm">Add Address</a>
-                            </div>
-                        </div>
-                    <?php endif; ?>
-
                     
                     <div class="checkout-card mb-4">
                         <div class="checkout-card-header"><h2>Customer Details</h2></div>
@@ -141,6 +100,46 @@
                         </div>
 
                     </div>
+                    <?php if($addresses->isNotEmpty()): ?>
+                        <div class="checkout-card mb-4">
+                            <div class="checkout-card-header">
+                                <h2>Use saved address</h2>
+                            </div>
+                            <div class="checkout-card-body">
+                                <div class="saved-address-list">
+                                    <?php $__currentLoopData = $addresses; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $address): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                        <button type="button" class="saved-address-item <?php echo e($address->is_default ? 'selected' : ''); ?>"
+                                            data-name="<?php echo e($address->name); ?>"
+                                            data-mobile="<?php echo e($address->mobile); ?>"
+                                            data-address="<?php echo e($address->address); ?>"
+                                            data-city="<?php echo e($address->city); ?>"
+                                            data-state="<?php echo e($address->state); ?>"
+                                            data-pincode="<?php echo e($address->pincode); ?>"
+                                            data-country="<?php echo e($address->country ?? 'India'); ?>">
+                                            <div class="saved-address-top">
+                                                <strong><?php echo e($address->name); ?></strong>
+                                                <?php if($address->is_default): ?>
+                                                    <span class="saved-address-badge">Default</span>
+                                                <?php endif; ?>
+                                            </div>
+                                            <div><?php echo e($address->mobile); ?></div>
+                                            <div><?php echo e($address->address); ?></div>
+                                            <div><?php echo e($address->city); ?>, <?php echo e($address->state); ?> - <?php echo e($address->pincode); ?></div>
+                                            <div><?php echo e($address->country ?? 'India'); ?></div>
+                                        </button>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                </div>
+                            </div>
+                        </div>
+                    <?php else: ?>
+                        <div class="checkout-card mb-4">
+                            <div class="checkout-card-header"><h2>Use saved address</h2></div>
+                            <div class="checkout-card-body">
+                                <p class="mb-3 text-secondary">No saved address found yet.</p>
+                                <a href="<?php echo e(route('account.addresses')); ?>" class="btn btn-gold btn-sm">Add Address</a>
+                            </div>
+                        </div>
+                    <?php endif; ?>
 
 
                     
@@ -271,10 +270,16 @@
                             ></textarea>
 
                         </div>
-
                     </div>
 
+                </div>
 
+
+                
+                
+                
+
+                <div class="col-lg-5">
                     
                     
                     
@@ -300,7 +305,7 @@
                                 <span class="payment-content">
 
                                     <span class="payment-title">
-                                        Pay Securely with Razorpay
+                                        Pay Securely with Razorpay (5% OFF)
                                     </span>
 
                                     <small>
@@ -320,9 +325,22 @@
                                     name="payment_method"
                                     value="cod"
                                 >
+
+                                <span class="payment-content">
+
+                                    <span class="payment-title">
+                                        Cash on Delivery
+                                    </span>
+
+                                    <small>
+                                        COD availability will depend on the selected product.
+                                    </small>
+
+                                </span>
+
                                 <div
                                     id="codPaymentInfo"
-                                    class="cod-payment-info mt-3"
+                                    class="cod-payment-info"
                                     style="display:none;"
                                 >
                                     <div class="cod-payment-row">
@@ -340,33 +358,11 @@
                                         class="cod-payment-message"
                                     ></div>
                                 </div>
-                                <span class="payment-content">
-
-                                    <span class="payment-title">
-                                        Cash on Delivery
-                                    </span>
-
-                                    <small>
-                                        COD availability will depend on the selected product.
-                                    </small>
-
-                                </span>
-
                             </label>
 
                         </div>
 
                     </div>
-
-                </div>
-
-
-                
-                
-                
-
-                <div class="col-lg-5">
-
                     <div class="checkout-summary sticky-lg-top">
 
 
@@ -463,7 +459,7 @@
                         
                         
 
-                        <div class="checkout-summary-section">
+                        <div class="checkout-summary-section mt-4">
 
                             <h2>Your Order</h2>
 
@@ -727,9 +723,96 @@
     text-transform: uppercase;
 }
 
+
 /* =========================================================
-   MOBILE
+   PAYMENT OPTIONS
 ========================================================= */
+
+.payment-option {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid rgba(212, 164, 60, .28);
+    border-radius: 12px;
+    background: rgba(17, 17, 17, 0.9);
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    margin-bottom: 12px;
+}
+
+.payment-option:last-child {
+    margin-bottom: 0;
+}
+
+.payment-option:hover,
+.payment-option:focus-within {
+    border-color: rgba(212, 164, 60, .8);
+    box-shadow: 0 0 0 1px rgba(212, 164, 60, 0.2);
+    transform: translateY(-1px);
+}
+
+.payment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 4px;
+    accent-color: var(--pg-gold);
+    flex-shrink: 0;
+}
+
+.payment-content {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.payment-title {
+    color: var(--pg-white);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.payment-content small {
+    color: var(--pg-muted);
+    line-height: 1.6;
+}
+
+.cod-payment-info {
+    width: 100%;
+    margin-left: 32px;
+    margin-top: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(212, 164, 60, .25);
+    border-radius: 10px;
+    background: rgba(212, 164, 60, 0.08);
+}
+
+.cod-payment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--pg-white);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.cod-payment-row strong {
+    color: var(--pg-light-gold);
+    font-weight: 800;
+}
+
+.cod-payment-message {
+    margin-top: 10px;
+    color: var(--pg-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
 
 @media (max-width: 575px) {
 
@@ -746,6 +829,13 @@
         width: 100%;
     }
 
+    .payment-option {
+        padding: 14px 12px;
+    }
+
+    .cod-payment-info {
+        margin-left: 0;
+    }
 }
 
 </style>
@@ -2039,9 +2129,8 @@ $(document).ready(function () {
     loadCheckout();
 
 });
-
 </script>
 
 <?php $__env->stopPush(); ?>
 
-<?php echo $__env->make('layouts.frontend.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\php-8.2.12\xampp\htdocs\purusham_gold_dev\resources\views\frontend\checkout\index.blade.php ENDPATH**/ ?>
+<?php echo $__env->make('layouts.frontend.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH E:\sohrab\purusham_gold_dev\resources\views/frontend/checkout/index.blade.php ENDPATH**/ ?>

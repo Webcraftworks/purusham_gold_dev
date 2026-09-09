@@ -661,7 +661,7 @@
             <div class="row">
                 @if($product->videos->count())
                     @foreach($product->videos as $index => $video)
-                        <div class="col-sm-3 mb-4">
+                        <div class="col-sm-3 col-6 mb-4">
                             <video class="product-detail-video" autoplay muted loop playsinline preload="metadata">
                                 <source src="{{ asset('storage/' . $video->video) }}">
                                 Your browser does not support video playback.
@@ -672,7 +672,7 @@
             </div>
         </div>
 
-        <div class="row align-items-start g-5">
+        <div class="row align-items-start">
             <div class="text-center">
                 <div class="eyebrow">Simple Daily Routine</div>
                 <h3 class="main-heading">How to Use Purusham Gold</h3>
@@ -1447,15 +1447,35 @@
     }
 
     .sticky-cart-button {
-        min-width: 0;
+        min-width: 78px;
         min-height: 38px;
         padding: 8px 10px;
         font-size: 12px;
     }
 
     .sticky-cart-button span {
+        display: inline !important;
+    }
+
+    .sticky-cart-button i {
         display: none;
     }
+
+    .step-wrapper{padding:14px 8px}.step-number{font-size:12px}.step-icon{width:42px;height:42px;margin:10px auto}.step-icon i{font-size:18px}.step-title{margin:8px 0 5px;font-size:14px}.step-text{margin:0 auto;font-size:11px;line-height:1.5;max-width:220px}.step-wrapper .arrow{display:none}.main-heading{margin-bottom:8px;font-size:21px}.eyebrow{font-size:9px;letter-spacing:.14em}
+}
+
+@media (max-width: 767.98px) {
+    .product-detail-page{padding-top:24px!important;padding-bottom:28px!important}
+    .product-breadcrumb{margin-bottom:14px;font-size:11px}
+    .product-detail-page .row.g-5{--bs-gutter-y:1.7rem}
+    .product-image-carousel .product-detail-image{height:250px}
+    .product-image-thumbnails{gap:6px;margin-top:8px}.product-image-thumbnail{width:54px;height:54px}
+    .product-assurance-grid{gap:8px;margin-top:18px}.product-assurance-card{min-height:68px;padding:10px 8px;gap:8px}.product-assurance-card i{font-size:20px}.product-assurance-card strong{font-size:12px}.product-assurance-card span{font-size:10px}
+    .product-detail-content{padding-top:0}.product-detail-kicker{font-size:9px;letter-spacing:.12em}.product-detail-content h1{margin-bottom:7px!important;font-size:clamp(1.45rem,7vw,2rem);line-height:1.12}.product-rating{margin-bottom:10px!important;font-size:12px}.productBenefits{gap:7px!important;margin:10px 0!important}.product-benefit{font-size:11px;gap:5px!important}.product-benefit i{font-size:12px}
+    .product-detail-content .mt-54{margin-top:18px!important}.product-detail-price{font-size:1.55rem!important}.product-detail-content .mt-54 p{margin-bottom:0;font-size:11px}.quantity-control{height:38px}.quantity-control button,.quantity-control input{height:36px}.cartToAdd .btn{padding:9px 10px;font-size:12px}
+    .product-detail-video{aspect-ratio:1.25/1;height:auto}.product-detail-page > .col-lg-12 .row{--bs-gutter-x:.65rem;--bs-gutter-y:.65rem}.product-detail-page > .col-lg-12 .row > .col-sm-3{width:50%;padding-right:calc(var(--bs-gutter-x)*.5);padding-left:calc(var(--bs-gutter-x)*.5)}
+    .similar-products{margin-top:28px!important;padding-top:20px}.similar-products .d-flex.align-items-end{align-items:center!important}.similar-products .section-title{font-size:20px}.related-products{--bs-gutter-x:.65rem;--bs-gutter-y:.8rem}.related-products > [class*="col-"]{width:50%;padding-right:calc(var(--bs-gutter-x)*.5);padding-left:calc(var(--bs-gutter-x)*.5)}.related-products .product-image{height:145px}.related-products .similar-product-body{padding:9px 8px}.related-products .similar-product-body h3{font-size:12px;line-height:1.3}.related-products .similar-product-body p{font-size:13px;margin-bottom:0}
+    .sticky-add-to-cart{padding:7px 8px}.sticky-add-to-cart-inner{gap:6px}.sticky-product-summary{min-width:0;flex:1;gap:7px}.sticky-product-image{width:36px;height:36px;flex-basis:36px}.sticky-product-details strong{max-width:108px;font-size:10px}.sticky-product-rating,.sticky-product-price{font-size:10px}.sticky-purchase-controls{flex:0 0 auto;gap:4px}.sticky-quantity-control{height:34px}.sticky-quantity-control button,.sticky-quantity-control input{width:23px;height:32px;font-size:16px}.sticky-quantity-control input{width:27px}.sticky-cart-button{min-height:34px;padding:6px 8px;font-size:11px}.sticky-cart-button i{margin:0!important}
 }
 </style>
 @endpush
@@ -1954,13 +1974,6 @@ $(document).ready(function () {
                     response.message
                 );
 
-                window.location.href = "{{ route('cart.index') }}";
-
-
-                /*
-                | Header Cart Count
-                */
-
                 if (
                     typeof response.cart_count !== 'undefined'
                 ) {
@@ -1969,6 +1982,8 @@ $(document).ready(function () {
                         .text(response.cart_count)
                         .toggle(response.cart_count > 0);
                 }
+
+                    window.location.href = "{{ route('cart.index') }}";
             },
 
 

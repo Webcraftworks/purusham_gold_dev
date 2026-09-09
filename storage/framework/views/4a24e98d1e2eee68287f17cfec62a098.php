@@ -59,6 +59,10 @@
             <div class="collapse navbar-collapse"
                  id="mainNavbar">
 
+                <button type="button" class="mobile-menu-close d-lg-none" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Close menu">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
                 <ul class="navbar-nav ms-auto align-items-lg-center">
 
 
@@ -204,6 +208,8 @@
         </div>
 
     </nav>
+
+    <div class="mobile-menu-backdrop" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-hidden="true"></div>
 
 </header>
 <?php /**PATH E:\sohrab\purusham_gold_dev\resources\views\frontend\partials\header.blade.php ENDPATH**/ ?>

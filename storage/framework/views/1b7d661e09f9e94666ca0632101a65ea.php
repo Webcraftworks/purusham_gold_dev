@@ -3,7 +3,7 @@
     
     <a href="<?php echo e(route('home')); ?>">
 
-        <span class="nav-icon">⌂</span>
+        <span class="nav-icon"><i class="bi bi-house-door-fill"></i></span>
 
         <small>Home</small>
 
@@ -13,7 +13,7 @@
     
     <a href="<?php echo e(route('products.index')); ?>">
 
-        <span class="nav-icon">🛍</span>
+        <span class="nav-icon"><i class="bi bi-bag-fill"></i></span>
 
         <small>Shop</small>
 
@@ -24,7 +24,7 @@
     <a href="<?php echo e(route('cart.index')); ?>"
        class="mobile-cart-link position-relative">
 
-        <span class="nav-icon">🛒</span>
+        <span class="nav-icon"><i class="bi bi-cart3"></i></span>
 
         <small>Cart</small>
 
@@ -44,7 +44,7 @@
 
         <a href="<?php echo e(route('account.dashboard')); ?>">
 
-            <span class="nav-icon">👤</span>
+            <span class="nav-icon"><i class="bi bi-person-fill"></i></span>
 
             <small>Account</small>
 
@@ -54,7 +54,7 @@
 
         <a href="<?php echo e(route('login')); ?>">
 
-            <span class="nav-icon">👤</span>
+            <span class="nav-icon"><i class="bi bi-person-fill"></i></span>
 
             <small>Login</small>
 

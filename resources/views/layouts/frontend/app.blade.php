@@ -62,7 +62,7 @@
 
 </head>
 
-<body class="{{ request()->routeIs('account.*') ? 'account-layout' : '' }}">
+<body class="{{ request()->routeIs('account.*') ? 'account-layout ' : '' }}{{ request()->routeIs('products.show') ? 'product-layout' : '' }}">
 
       @include('frontend.partials.announcement-bar')
 
@@ -102,6 +102,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
     <script src="{{ asset('assets/frontend/js/app.js') }}"></script>
+
+      <script>
+            (function () {
+                  const menu = document.getElementById('mainNavbar');
+                  if (!menu) return;
+
+                  menu.addEventListener('show.bs.collapse', function () {
+                        document.body.classList.add('mobile-menu-open');
+                  });
+
+                  menu.addEventListener('hide.bs.collapse', function () {
+                        document.body.classList.remove('mobile-menu-open');
+                  });
+            })();
+      </script>
 
       @if(request()->routeIs('account.*'))
             <script>

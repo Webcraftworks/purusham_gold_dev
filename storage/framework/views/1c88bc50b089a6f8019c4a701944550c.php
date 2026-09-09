@@ -63,7 +63,7 @@
 
 </head>
 
-<body class="<?php echo e(request()->routeIs('account.*') ? 'account-layout' : ''); ?>">
+<body class="<?php echo e(request()->routeIs('account.*') ? 'account-layout ' : ''); ?><?php echo e(request()->routeIs('products.show') ? 'product-layout' : ''); ?>">
 
       <?php echo $__env->make('frontend.partials.announcement-bar', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
@@ -103,6 +103,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
     <script src="<?php echo e(asset('assets/frontend/js/app.js')); ?>"></script>
+
+      <script>
+            (function () {
+                  const menu = document.getElementById('mainNavbar');
+                  if (!menu) return;
+
+                  menu.addEventListener('show.bs.collapse', function () {
+                        document.body.classList.add('mobile-menu-open');
+                  });
+
+                  menu.addEventListener('hide.bs.collapse', function () {
+                        document.body.classList.remove('mobile-menu-open');
+                  });
+            })();
+      </script>
 
       <?php if(request()->routeIs('account.*')): ?>
             <script>

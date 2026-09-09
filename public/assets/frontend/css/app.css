@@ -214,33 +214,65 @@ a {
 
     justify-content: space-around;
 
-    background: #0c0c0c;
+    background: rgba(12, 12, 12, .98);
 
     border-top: 1px solid rgba(212, 164, 60, 0.25);
 
-    padding: 8px 0;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 22px rgba(0, 0, 0, .28);
 }
 
 .mobile-bottom-nav a {
+    position: relative;
+    display: grid;
+    min-width: 62px;
+    padding: 4px 10px;
+    place-items: center;
+    gap: 3px;
     color: #999;
-
     text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: color .2s ease, background .2s ease;
 }
 
 .mobile-bottom-nav a:hover {
     color: var(--pg-gold);
+    background: rgba(212, 175, 55, .08);
 }
 
 .mobile-bottom-nav .nav-icon {
     display: block;
 
-    font-size: 18px;
+    font-size: 17px;
+    line-height: 1;
 }
 
 .mobile-bottom-nav small {
     display: block;
 
-    font-size: 10px;
+    color: #b9b2a6;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+.mobile-bottom-nav .mobile-cart-count {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    display: grid;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    place-items: center;
+    border: 2px solid #0c0c0c;
+    border-radius: 50%;
+    color: #080808;
+    background: var(--pg-gold);
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1;
 }
 
 /*
@@ -3490,10 +3522,74 @@ select:focus-visible {
 
     /* Mobile opened menu */
     .site-header .navbar-collapse {
-        margin-top: 10px;
-        padding: 12px 0 16px;
-
+        position: fixed;
+        z-index: 1049;
+        top: 28px;
+        left: 0;
+        width: 60vw;
+        height: calc(100vh - 64px);
+        margin: 0;
+        padding: 18px 20px 30px;
+        overflow-y: auto;
         border-top: 1px solid rgba(212, 175, 55, 0.16);
+        border-right: 1px solid rgba(212, 175, 55, .24);
+        background: #0b0a08;
+        box-shadow: -14px 0 30px rgba(0, 0, 0, .32);
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform .28s ease, visibility .28s ease;
+    }
+
+    .site-header .navbar-collapse.collapse {
+        display: block !important;
+    }
+
+    .site-header .navbar-collapse.show {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .site-header .navbar-collapse.collapsing {
+        display: block;
+        height: calc(100vh - 64px) !important;
+        transform: translateX(-100%);
+        transition: transform .28s ease;
+    }
+
+    .mobile-menu-close {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        margin-left: auto;
+        margin-bottom: 14px;
+        place-items: center;
+        border: 1px solid rgba(212, 175, 55, .42);
+        border-radius: 7px;
+        color: var(--pg-light-gold);
+        background: transparent;
+    }
+
+    .mobile-menu-backdrop {
+        position: fixed;
+        z-index: 1048;
+        inset: 64px 0 0;
+        display: block;
+        visibility: hidden;
+        background: rgba(0, 0, 0, .44);
+        opacity: 0;
+        transition: opacity .28s ease, visibility .28s ease;
+    }
+
+    body.mobile-menu-open .mobile-menu-backdrop {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    body.mobile-menu-open main,
+    body.mobile-menu-open .pg-footer,
+    body.mobile-menu-open .mobile-bottom-nav {
+        filter: blur(5px);
+        transition: filter .28s ease;
     }
 
     .site-header .navbar-nav {
@@ -3520,6 +3616,16 @@ select:focus-visible {
     /* Cart is already permanently in mobile header */
     .site-header .navbar-nav .cart-link {
         display: none !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.product-layout {
+        padding-bottom: 0;
+    }
+
+    body.product-layout .mobile-bottom-nav {
+        display: none;
     }
 }
 /* =========================================================
@@ -8357,6 +8463,7 @@ body {
 
     .benefits-card {
         margin-top: 45px;
+        margin-left: 20px;
     }
 }
 

@@ -155,7 +155,6 @@
     </div>
 </section>
 
-
 {{-- HOME EDUCATION FUNNEL --}}
 <section class="home-funnel-section home-about-section">
     <div class="container">
@@ -772,6 +771,21 @@
 .pg-hero::before,.pg-hero::after,.pg-hero-glow{display:none}.pg-hero-row{display:flex;height:100%;align-items:center}.pg-hero-content{position:relative;z-index:1;max-width:650px;padding:42px 0}.pg-hero-kicker{color:#f2c94c}.pg-hero-content h1{max-width:640px;margin:16px 0 12px;font-size:clamp(2.5rem,5vw,5.5rem);line-height:.96;text-transform:uppercase;text-shadow:0 3px 15px rgba(0,0,0,.45)}
 .pg-hero-content h1 strong{color:#f2c94c}.pg-hero-content h2{color:#f2c94c;font-size:clamp(1rem,2vw,1.45rem)}.pg-hero-content>p{max-width:560px;color:#f4ead3}.pg-hero-actions{gap:12px}.pg-hero-actions .btn{border:2px solid #d6a936;box-shadow:0 4px 12px rgba(0,0,0,.3)}.pg-hero-trust,.pg-hero-visual{display:none}.pg-hero .carousel-indicators{z-index:3;bottom:18px}.pg-hero .carousel-indicators button{width:28px;height:3px;margin:0 4px;border:0;background:#f2c94c;opacity:.45}.pg-hero .carousel-indicators button.active{width:52px;opacity:1}.pg-hero .carousel-control-prev,.pg-hero .carousel-control-next{z-index:3;width:8%;opacity:.75}.pg-hero.carousel-fade .carousel-item{transition:opacity .75s ease-in-out;backface-visibility:hidden}
 @media (max-width:767.98px){.home-funnel-section{padding:68px 0}.home-funnel-image,.home-funnel-image img{min-height:300px;height:300px}.home-funnel-heading{margin-bottom:28px}.home-ingredient-disclosure{font-size:13px}.pg-hero-product{min-height:265px}.home-cod-card{align-items:flex-start;flex-wrap:wrap;padding:20px}.home-cod-card .btn{margin-left:74px}.pg-hero,.pg-hero .carousel-inner,.pg-hero .carousel-item{height:590px}.pg-hero-slide{background-position:68% center;background-size:auto 100%}.pg-hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.32)),linear-gradient(0deg,rgba(0,0,0,.25),transparent 60%)}.pg-hero-row{height:590px}.pg-hero-content{padding:48px 0 42px}.pg-hero-content h1{font-size:clamp(2.35rem,11vw,4rem)}.pg-hero-content h2{max-width:300px}.pg-hero-content>p{max-width:320px}.pg-hero-actions{display:flex;flex-direction:column;align-items:flex-start}.pg-hero-actions .btn{width:auto}.pg-hero .carousel-control-prev,.pg-hero .carousel-control-next{width:12%}}
+@media (max-width:767.98px){
+    .home-funnel-section{padding:48px 0}
+    .pg-benefits{padding:0}.pg-benefit-item{min-height:82px;padding:12px 9px;gap:8px}.pg-benefit-item strong{font-size:12px;line-height:1.2}.pg-benefit-item span{font-size:10px;line-height:1.35}.pg-benefit-icon{font-size:20px}
+    .home-funnel-section h2{font-size:clamp(1.65rem,7vw,2.2rem)}
+    .home-funnel-section h3{font-size:1rem}
+    .home-funnel-section p{font-size:13px}
+    .home-funnel-image,.home-funnel-image img{min-height:240px;height:240px}
+    .home-funnel-heading{margin-bottom:24px}
+    .home-audience-card,.home-ingredient-card,.home-routine-card,.home-quality-card{padding:18px}
+    .home-audience-card i,.home-ingredient-card i,.home-routine-card i,.home-quality-card i{margin:16px 0 12px;font-size:22px}
+    .home-audience-card h3,.home-ingredient-card strong,.home-routine-card h3,.home-quality-card h3{font-size:14px}
+    .home-audience-card p,.home-ingredient-card span,.home-routine-card p,.home-quality-card p{font-size:12px;line-height:1.55}
+    .home-cod-section{padding:14px 0}.home-cod-card{gap:12px;padding:16px}.home-cod-icon{width:42px;height:42px;flex-basis:42px;font-size:19px}.home-cod-card h2{font-size:1.2rem}.home-cod-card p{font-size:12px}.home-cod-card .btn{margin-left:54px;padding:8px 12px;font-size:12px}
+    .pg-hero,.pg-hero .carousel-inner,.pg-hero .carousel-item{height:300px;min-height:300px}.pg-hero-row{height:300px}.pg-hero-slide{background-position:center;background-size:cover}.pg-hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.28)),linear-gradient(0deg,rgba(0,0,0,.2),transparent 65%)}.pg-hero-content{max-width:265px;padding:24px 0 30px;margin: 0 auto}.pg-hero-kicker{font-size:8px;letter-spacing:.14em}.pg-hero-content h1{margin:9px 0 7px;font-size:clamp(1.65rem,8vw,2.5rem)}.pg-hero-content h2{max-width:235px;margin-bottom:6px;font-size:.8rem}.pg-hero-content>p{max-width:240px;margin-bottom:10px;font-size:10px;line-height:1.45}.pg-hero-actions{flex-direction:row;gap:6px}.pg-hero-actions .btn{padding:12px 8px;font-size:11px}.pg-hero .carousel-indicators{bottom:7px}.pg-hero .carousel-indicators button{width:18px;height:2px}.pg-hero .carousel-indicators button.active{width:32px}
+}
 </style>
 @endpush
 
@@ -779,6 +793,7 @@
 <script>
 $('#newsletterForm').on('submit', function (event) {
     event.preventDefault();
+
 
     const form = $(this);
     const button = form.find('button[type="submit"]');
