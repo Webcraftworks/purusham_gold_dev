@@ -102,7 +102,11 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
     <script src="<?php echo e(asset('assets/frontend/js/app.js')); ?>"></script>
+      <script src="<?php echo e(asset('assets/frontend/js/gsap-animations.js')); ?>?v=<?php echo e(filemtime(public_path('assets/frontend/js/gsap-animations.js'))); ?>"></script>
 
       <script>
             (function () {
