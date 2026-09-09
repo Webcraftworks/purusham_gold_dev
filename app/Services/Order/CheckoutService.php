@@ -31,7 +31,11 @@ class CheckoutService
      * Prices are always taken from the database,
      * never trusted from frontend/AJAX.
      */
-    public function summary(int $userId, ?string $couponCode = null): array
+    public function summary(
+        int $userId,
+        ?string $couponCode = null,
+        string $paymentMethod = 'razorpay'
+    ): array
     {
         $cart = $this->getCart($userId);
 
@@ -104,13 +108,19 @@ class CheckoutService
             $coupon = $couponResult['coupon'];
         }
 
+        $onlinePaymentDiscount = $paymentMethod === 'razorpay'
+            ? round(max(0, $subtotal - $discount) * 0.05, 2)
+            : 0;
+
+        $totalDiscount = round($discount + $onlinePaymentDiscount, 2);
+
         $shipping = $this->calculateShipping(
             subtotal: $subtotal,
-            discount: $discount
+            discount: $totalDiscount
         );
 
         $total = round(
-            max(0, $subtotal - $discount + $shipping),
+            max(0, $subtotal - $totalDiscount + $shipping),
             2
         );
 
@@ -146,7 +156,9 @@ class CheckoutService
         return [
             'items' => $items,
             'subtotal' => $subtotal,
-            'discount' => round($discount, 2),
+            'discount' => $totalDiscount,
+            'coupon_discount' => round($discount, 2),
+            'online_payment_discount' => $onlinePaymentDiscount,
             'coupon_code' => $coupon?->code,
             'shipping_amount' => round($shipping, 2),
             'total_amount' => $total,
@@ -270,15 +282,23 @@ class CheckoutService
                 $coupon = $couponResult['coupon'];
             }
 
+            $paymentMethod = $data['payment_method'];
+
+            $onlinePaymentDiscount = $paymentMethod === 'razorpay'
+                ? round(max(0, $subtotal - $discount) * 0.05, 2)
+                : 0;
+
+            $totalDiscount = round($discount + $onlinePaymentDiscount, 2);
+
             $shippingAmount = $this->calculateShipping(
                 subtotal: $subtotal,
-                discount: $discount
+                discount: $totalDiscount
             );
 
             $totalAmount = round(
                 max(
                     0,
-                    $subtotal - $discount + $shippingAmount
+                    $subtotal - $totalDiscount + $shippingAmount
                 ),
                 2
             );
@@ -286,8 +306,6 @@ class CheckoutService
             /*
              * Payment calculations.
              */
-            $paymentMethod = $data['payment_method'];
-
             $advanceAmount = 0;
             $codAmount = 0;
 
@@ -330,8 +348,8 @@ class CheckoutService
                  * Existing orders table has both discount and
                  * discount_amount. Keep them synchronized.
                  */
-                'discount' => $discount,
-                'discount_amount' => $discount,
+                'discount' => $totalDiscount,
+                'discount_amount' => $totalDiscount,
 
                 'coupon_code' => $coupon?->code,
 
@@ -580,7 +598,8 @@ class CheckoutService
     ): array {
         $summary = $this->summary(
             userId: $userId,
-            couponCode: $couponCode !== '' ? $couponCode : null
+            couponCode: $couponCode !== '' ? $couponCode : null,
+            paymentMethod: $paymentMethod
         );
 
         if ($paymentMethod === 'cod') {
