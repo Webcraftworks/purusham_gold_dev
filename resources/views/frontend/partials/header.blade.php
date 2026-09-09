@@ -1,6 +1,9 @@
 <style>
    .badge, .product-badge {margin-top: 10px !important;}
 </style>
+<style>
+.nav-shop-cta{border:1px solid rgba(212,175,55,.55);color:var(--pg-gold)!important;padding-right:14px!important;padding-left:14px!important}.nav-shop-cta:hover{background:var(--pg-gold);color:#080808!important}
+</style>
 <header class="site-header">
 
     <nav class="navbar navbar-expand-lg navbar-dark">
@@ -80,6 +83,12 @@
                         <a href="{{ route('products.index') }}"
                         class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
                             Our Products
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-2">
+                        <a href="{{ route('products.index') }}" class="nav-link nav-shop-cta">
+                            Shop Now <i class="bi bi-arrow-right"></i>
                         </a>
                     </li>
                     <!-- {{-- How To Order --}}

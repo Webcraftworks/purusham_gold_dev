@@ -25,6 +25,8 @@ class HomeController extends Controller
 
         $homeProducts = Product::with([
             'variants',
+            'images',
+            'faqs',
             'reviews' => function ($query) {
                 $query->where('is_approved', 1);
             },
@@ -32,6 +34,14 @@ class HomeController extends Controller
             ->where('status', 1)
             ->latest()
             ->take(4)
+            ->get();
+
+        $featuredProduct = $homeProducts->first();
+
+        $homeReviews = \App\Models\Review::with('product')
+            ->where('is_approved', 1)
+            ->latest()
+            ->take(10)
             ->get();
 
         $homeBlogs = Blog::with('category:id,name')
@@ -43,7 +53,9 @@ class HomeController extends Controller
 
         return view('frontend.pages.home', compact(
             'homeProducts',
-            'homeBlogs'
+            'homeBlogs',
+            'featuredProduct',
+            'homeReviews'
         ));
     }
 }

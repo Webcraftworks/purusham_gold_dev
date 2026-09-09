@@ -882,6 +882,56 @@
 
 </div>
 
+@php
+    $stickyProductImage = $product->featured_image;
+    if (!$stickyProductImage && $product->images->count()) {
+        $stickyProductImage = $product->images->first()->image;
+    }
+@endphp
+
+<div id="stickyAddToCart" class="sticky-add-to-cart" aria-hidden="true">
+    <div class="sticky-add-to-cart-inner">
+        <div class="sticky-product-summary">
+            @if($stickyProductImage)
+                <img
+                    src="{{ asset('storage/' . ltrim($stickyProductImage, '/')) }}"
+                    alt="{{ $product->name }}"
+                    class="sticky-product-image"
+                >
+            @endif
+
+            <div class="sticky-product-details">
+                <strong>{{ $product->name }}</strong>
+                <span class="sticky-product-rating" aria-label="Rated {{ number_format($averageRating, 1) }} out of 5">
+                    <span aria-hidden="true">★</span>
+                    {{ number_format($averageRating, 1) }} ({{ $approvedReviewsCount }} reviews)
+                </span>
+                <span id="stickyProductPrice" class="sticky-product-price">₹{{ number_format($firstSellingPrice, 2) }}</span>
+            </div>
+        </div>
+
+        <div class="sticky-purchase-controls">
+            <div class="sticky-quantity-control" aria-label="Quantity">
+                <button type="button" id="stickyQtyMinus" aria-label="Decrease quantity">−</button>
+                <input type="number" id="stickyProductQuantity" value="1" min="1" max="{{ $firstVariant->stock ?? 0 }}" aria-label="Product quantity">
+                <button type="button" id="stickyQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+
+            @if($product->status === 'coming_soon')
+                <button type="button" class="btn btn-outline-gold sticky-cart-button" disabled>
+                    <i class="bi bi-clock"></i>
+                    Coming Soon
+                </button>
+            @else
+                <button type="button" id="stickyBuyNowBtn" class="btn btn-gold sticky-cart-button">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    <span>Buy Now</span>
+                </button>
+            @endif
+        </div>
+    </div>
+</div>
+
 @endsection
 
 @push('styles')
@@ -1173,6 +1223,130 @@
     font-size: 14px;
 }
 
+.sticky-add-to-cart {
+    position: fixed;
+    z-index: 1040;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: none;
+    padding: 10px 16px;
+    border-top: 2px solid var(--pg-gold);
+    background: linear-gradient(90deg, rgba(38, 29, 8, .98), rgba(9, 9, 9, .98) 42%, rgba(38, 29, 8, .98));
+    box-shadow: 0 -8px 28px rgba(212, 175, 55, .2);
+    backdrop-filter: blur(12px);
+}
+
+.sticky-add-to-cart.is-visible {
+    display: block;
+    animation: stickyCartReveal .22s ease-out;
+}
+
+.sticky-add-to-cart-inner {
+    display: flex;
+    width: min(100%, 1180px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 auto;
+}
+
+.sticky-product-summary,
+.sticky-purchase-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sticky-product-image {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    object-fit: cover;
+    border: 2px solid var(--pg-gold);
+    border-radius: 8px;
+    box-shadow: 0 0 16px rgba(212, 175, 55, .22);
+}
+
+.sticky-product-details {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.sticky-product-details strong {
+    overflow: hidden;
+    max-width: 360px;
+    color: #f5eee2;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sticky-product-rating {
+    color: var(--pg-muted);
+    font-size: 12px;
+}
+
+.sticky-product-rating span {
+    color: var(--pg-gold);
+}
+
+.sticky-product-price {
+    color: var(--pg-gold);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sticky-quantity-control {
+    display: flex;
+    height: 42px;
+    align-items: center;
+    border: 1px solid rgba(212, 175, 55, .35);
+    border-radius: 6px;
+    background: #11100c;
+}
+
+.sticky-quantity-control button,
+.sticky-quantity-control input {
+    width: 34px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    color: #f5eee2;
+    background: transparent;
+    text-align: center;
+}
+
+.sticky-quantity-control button {
+    color: var(--pg-gold);
+    font-size: 20px;
+}
+
+.sticky-quantity-control input {
+    width: 38px;
+    border-right: 1px solid rgba(212, 175, 55, .2);
+    border-left: 1px solid rgba(212, 175, 55, .2);
+    -moz-appearance: textfield;
+}
+
+.sticky-quantity-control input::-webkit-inner-spin-button,
+.sticky-quantity-control input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.sticky-cart-button {
+    min-width: 150px;
+    min-height: 42px;
+    box-shadow: 0 0 14px rgba(212, 175, 55, .28);
+}
+
+@keyframes stickyCartReveal {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
 @media (max-width: 575.98px) {
     .similar-products-arrow {
         width: 30px;
@@ -1226,6 +1400,62 @@
         width: min(100%, 200px);
         max-height: 135px;
     }
+
+    .sticky-add-to-cart {
+        padding: 8px 10px;
+    }
+
+    .sticky-add-to-cart-inner {
+        gap: 8px;
+    }
+
+    .sticky-product-image {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .sticky-product-details strong {
+        max-width: 145px;
+        font-size: 12px;
+    }
+
+    .sticky-product-rating {
+        font-size: 11px;
+    }
+
+    .sticky-product-price {
+        font-size: 12px;
+    }
+
+    .sticky-purchase-controls {
+        gap: 6px;
+    }
+
+    .sticky-quantity-control {
+        height: 38px;
+    }
+
+    .sticky-quantity-control button,
+    .sticky-quantity-control input {
+        width: 27px;
+        height: 36px;
+    }
+
+    .sticky-quantity-control input {
+        width: 30px;
+    }
+
+    .sticky-cart-button {
+        min-width: 0;
+        min-height: 38px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .sticky-cart-button span {
+        display: none;
+    }
 }
 </style>
 @endpush
@@ -1262,6 +1492,61 @@ $(document).ready(function () {
 
     let selectedVariant = null;
     let productDeliveryRequest = null;
+
+    const stickyAddToCart = $('#stickyAddToCart');
+    const stickyQuantity = $('#stickyProductQuantity');
+    const productQuantity = $('#productQuantity');
+
+    function syncQuantity(source, target) {
+        const max = parseInt(source.attr('max')) || 0;
+        let quantity = parseInt(source.val()) || 1;
+
+        quantity = Math.max(1, quantity);
+        if (max > 0) {
+            quantity = Math.min(quantity, max);
+        }
+
+        source.val(quantity);
+        target.val(quantity);
+    }
+
+    function updateStickyCartVisibility() {
+        if (!stickyAddToCart.length) {
+            return;
+        }
+
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = scrollableHeight > 0
+            ? window.scrollY / scrollableHeight
+            : 0;
+        const shouldShow = scrollProgress >= 0.2;
+
+        stickyAddToCart.toggleClass('is-visible', shouldShow).attr('aria-hidden', shouldShow ? 'false' : 'true');
+    }
+
+    $(window).on('scroll resize', updateStickyCartVisibility);
+    updateStickyCartVisibility();
+
+    $('#stickyQtyMinus').on('click', function () {
+        stickyQuantity.val((parseInt(stickyQuantity.val()) || 1) - 1).trigger('input');
+    });
+
+    $('#stickyQtyPlus').on('click', function () {
+        stickyQuantity.val((parseInt(stickyQuantity.val()) || 1) + 1).trigger('input');
+    });
+
+    stickyQuantity.on('input', function () {
+        syncQuantity(stickyQuantity, productQuantity);
+    });
+
+    productQuantity.on('input', function () {
+        syncQuantity(productQuantity, stickyQuantity);
+    });
+
+    $('#stickyBuyNowBtn').on('click', function () {
+        syncQuantity(stickyQuantity, productQuantity);
+        $('#buyNowBtn').trigger('click');
+    });
 
     function checkProductDelivery() {
         const pincode = $('#productDeliveryPincode').val();
@@ -1380,6 +1665,13 @@ $(document).ready(function () {
             })
         );
 
+        $('#stickyProductPrice').text(
+            '₹' + price.toLocaleString('en-IN', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })
+        );
+
         const originalPrice =
             parseFloat(selectedVariant.data('original-price')) || price;
 
@@ -1398,6 +1690,10 @@ $(document).ready(function () {
         */
 
         $('#productQuantity')
+            .attr('max', stock)
+            .val(1);
+
+        $('#stickyProductQuantity')
             .attr('max', stock)
             .val(1);
 
