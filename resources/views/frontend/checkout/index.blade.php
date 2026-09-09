@@ -233,9 +233,6 @@
                                             placeholder="Enter 6-digit pincode"
                                             required
                                         >
-                                        <button type="button" id="checkDeliveryBtn" class="btn btn-outline-light">
-                                            Check Delivery
-                                        </button>
                                     </div>
                                     <div class="invalid-feedback d-block" data-error-for="pincode"></div>
                                     <div id="deliveryCheckMessage" class="small mt-2" aria-live="polite"></div>
@@ -866,6 +863,7 @@ let appliedCoupon = null;
 let deliveryCheckPincode = null;
 let deliveryCheckPassed = false;
 let deliveryCheckRequest = null;
+let deliveryCheckTimer = null;
 
 function fillCheckoutAddress(addressData) {
     if (!addressData) {
@@ -1197,26 +1195,18 @@ $(document).ready(function () {
         deliveryCheckPincode = null;
         deliveryCheckPassed = false;
         $('#deliveryCheckMessage').removeClass('text-success text-danger text-warning').empty();
-    });
 
-    $('#checkDeliveryBtn').on('click', function () {
-        const pincode = $('#checkoutPincode').val();
-
-        if (!/^[1-9][0-9]{5}$/.test(pincode)) {
-            $('#checkoutPincode').addClass('is-invalid');
-            $('[data-error-for="pincode"]').text('Enter a valid 6-digit pincode first.');
-            return;
+        if (deliveryCheckRequest) {
+            deliveryCheckRequest.abort();
         }
 
-        $('#checkoutPincode').removeClass('is-invalid');
-        $('[data-error-for="pincode"]').empty();
-        const button = $(this);
-        button.prop('disabled', true).text('Checking...');
+        window.clearTimeout(deliveryCheckTimer);
 
-        const request = checkDeliveryAvailability();
-        request.always(function () {
-            button.prop('disabled', false).text('Check Delivery');
-        });
+        if (/^[1-9][0-9]{5}$/.test(this.value)) {
+            deliveryCheckTimer = window.setTimeout(function () {
+                checkDeliveryAvailability();
+            }, 250);
+        }
     });
 
     if (defaultAddress) {
