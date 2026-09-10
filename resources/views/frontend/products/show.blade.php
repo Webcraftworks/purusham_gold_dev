@@ -63,7 +63,10 @@
                                     <img
                                         src="{{ $image['src'] }}"
                                         alt="{{ $image['alt'] }}"
-                                        class="product-detail-image"
+                                        class="product-detail-image product-media-trigger"
+                                        data-media-type="image"
+                                        data-media-src="{{ $image['src'] }}"
+                                        data-media-alt="{{ $image['alt'] }}"
                                     >
                                 </div>
                             </div>
@@ -696,7 +699,17 @@
                 @if($product->videos->count())
                     @foreach($product->videos as $index => $video)
                         <div class="col-sm-3 col-6 mb-4">
-                            <video class="product-detail-video" autoplay muted loop playsinline preload="metadata">
+                            <video
+                                class="product-detail-video product-media-trigger"
+                                autoplay
+                                muted
+                                loop
+                                playsinline
+                                preload="metadata"
+                                data-media-type="video"
+                                data-media-src="{{ asset('storage/' . $video->video) }}"
+                                data-media-alt="{{ $product->name }} video {{ $index + 1 }}"
+                            >
                                 <source src="{{ asset('storage/' . $video->video) }}">
                                 Your browser does not support video playback.
                             </video>
@@ -921,6 +934,22 @@
 
 </div>
 
+<div id="productMediaViewer" class="product-media-viewer" aria-hidden="true">
+    <button type="button" class="product-media-close" aria-label="Close media viewer">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <button type="button" class="product-media-nav product-media-prev" aria-label="Previous media">
+        <i class="bi bi-chevron-left"></i>
+    </button>
+    <div class="product-media-viewer-stage">
+        <div id="productMediaViewerContent"></div>
+        <div id="productMediaViewerCaption" class="product-media-caption"></div>
+    </div>
+    <button type="button" class="product-media-nav product-media-next" aria-label="Next media">
+        <i class="bi bi-chevron-right"></i>
+    </button>
+</div>
+
 @php
     $stickyProductImage = $product->featured_image;
     if (!$stickyProductImage && $product->images->count()) {
@@ -987,6 +1016,89 @@
 
 @push('styles')
 <style>
+.product-media-trigger {
+    cursor: zoom-in;
+}
+
+body.product-media-is-open {
+    overflow: hidden;
+}
+
+.product-media-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 70px;
+    background: rgba(3, 3, 3, .94);
+}
+
+.product-media-viewer.is-open {
+    display: flex;
+}
+
+.product-media-viewer-stage {
+    display: flex;
+    max-width: min(92vw, 1100px);
+    max-height: 88vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-media-viewer-stage img,
+.product-media-viewer-stage video {
+    display: block;
+    max-width: min(88vw, 1050px);
+    max-height: 80vh;
+    object-fit: contain;
+    border: 1px solid rgba(212, 175, 55, .35);
+    border-radius: 10px;
+    background: #090909;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+}
+
+.product-media-close,
+.product-media-nav {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(212, 175, 55, .45);
+    border-radius: 50%;
+    color: #f7e6ae;
+    background: rgba(17, 16, 12, .9);
+    font-size: 20px;
+}
+
+.product-media-close { top: 20px; right: 24px; }
+.product-media-prev { top: 50%; left: 22px; transform: translateY(-50%); }
+.product-media-next { top: 50%; right: 22px; transform: translateY(-50%); }
+.product-media-close:hover,
+.product-media-nav:hover { color: #080808; background: var(--pg-gold); }
+
+.product-media-caption {
+    max-width: 80vw;
+    margin-top: 12px;
+    color: #c8c0b2;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 576px) {
+    .product-media-viewer { padding: 52px 12px 38px; }
+    .product-media-viewer-stage img,
+    .product-media-viewer-stage video { max-width: 94vw; max-height: 74vh; }
+    .product-media-close { top: 12px; right: 12px; }
+    .product-media-prev { left: 8px; }
+    .product-media-next { right: 8px; }
+}
+
 .product-image{
     object-fit: cover;
     width: 100%;
@@ -2380,6 +2492,96 @@ $(document).ready(function () {
                 );
             }
         });
+    });
+
+    const productMediaViewer = document.getElementById('productMediaViewer');
+    const productMediaContent = document.getElementById('productMediaViewerContent');
+    const productMediaCaption = document.getElementById('productMediaViewerCaption');
+    const productMediaItems = Array.from(document.querySelectorAll('.product-media-trigger'));
+    let productMediaIndex = 0;
+
+    function renderProductMedia(index) {
+        if (!productMediaViewer || !productMediaContent || !productMediaItems.length) {
+            return;
+        }
+
+        productMediaIndex = (index + productMediaItems.length) % productMediaItems.length;
+        const item = productMediaItems[productMediaIndex];
+        const type = item.dataset.mediaType;
+        const source = item.dataset.mediaSrc;
+
+        productMediaContent.innerHTML = '';
+
+        if (type === 'video') {
+            const video = document.createElement('video');
+            video.src = source;
+            video.controls = true;
+            video.autoplay = true;
+            video.playsInline = true;
+            productMediaContent.appendChild(video);
+        } else {
+            const image = document.createElement('img');
+            image.src = source;
+            image.alt = item.dataset.mediaAlt || '';
+            productMediaContent.appendChild(image);
+        }
+
+        productMediaCaption.textContent = `${item.dataset.mediaAlt || ''}  |  ${productMediaIndex + 1} / ${productMediaItems.length}`;
+    }
+
+    function openProductMedia(item) {
+        productMediaIndex = productMediaItems.indexOf(item);
+        renderProductMedia(productMediaIndex);
+        productMediaViewer.classList.add('is-open');
+        productMediaViewer.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('product-media-is-open');
+    }
+
+    function closeProductMedia() {
+        if (!productMediaViewer) {
+            return;
+        }
+
+        productMediaViewer.classList.remove('is-open');
+        productMediaViewer.setAttribute('aria-hidden', 'true');
+        productMediaContent.innerHTML = '';
+        document.body.classList.remove('product-media-is-open');
+    }
+
+    productMediaItems.forEach(function (item) {
+        item.addEventListener('click', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            openProductMedia(item);
+        });
+    });
+
+    $('.product-media-close').on('click', closeProductMedia);
+    $('.product-media-prev').on('click', function () {
+        renderProductMedia(productMediaIndex - 1);
+    });
+    $('.product-media-next').on('click', function () {
+        renderProductMedia(productMediaIndex + 1);
+    });
+
+    $('#productMediaViewer').on('click', function (event) {
+        if (event.target === this) {
+            closeProductMedia();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (!productMediaViewer?.classList.contains('is-open')) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            closeProductMedia();
+        } else if (event.key === 'ArrowLeft') {
+            renderProductMedia(productMediaIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+            renderProductMedia(productMediaIndex + 1);
+        }
     });
 
 });
