@@ -699,20 +699,30 @@
                 @if($product->videos->count())
                     @foreach($product->videos as $index => $video)
                         <div class="col-sm-3 col-6 mb-4">
-                            <video
-                                class="product-detail-video product-media-trigger"
-                                autoplay
-                                loop
-                                playsinline
-                                controls
-                                preload="metadata"
-                                data-media-type="video"
-                                data-media-src="{{ asset('storage/' . $video->video) }}"
-                                data-media-alt="{{ $product->name }} video {{ $index + 1 }}"
-                            >
-                                <source src="{{ asset('storage/' . $video->video) }}">
-                                Your browser does not support video playback.
-                            </video>
+                            <div class="product-detail-video-wrap">
+                                <video
+                                    class="product-detail-video product-media-trigger"
+                                    autoplay
+                                    loop
+                                    playsinline
+                                    controls
+                                    preload="metadata"
+                                    data-media-type="video"
+                                    data-media-src="{{ asset('storage/' . $video->video) }}"
+                                    data-media-alt="{{ $product->name }} video {{ $index + 1 }}"
+                                >
+                                    <source src="{{ asset('storage/' . $video->video) }}">
+                                    Your browser does not support video playback.
+                                </video>
+                                <div class="product-mobile-video-controls" aria-label="Video controls">
+                                    <button type="button" class="product-mobile-video-play" aria-label="Play video">
+                                        <i class="bi bi-pause-fill"></i>
+                                    </button>
+                                    <button type="button" class="product-mobile-video-mute" aria-label="Mute video">
+                                        <i class="bi bi-volume-up-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     @endforeach
                 @endif
@@ -1020,6 +1030,14 @@
     cursor: zoom-in;
 }
 
+.product-detail-video-wrap {
+    position: relative;
+}
+
+.product-mobile-video-controls {
+    display: none;
+}
+
 body.product-media-is-open {
     overflow: hidden;
 }
@@ -1091,6 +1109,34 @@ body.product-media-is-open {
 }
 
 @media (max-width: 576px) {
+    .product-detail-video-wrap video::-webkit-media-controls {
+        display: none !important;
+    }
+
+    .product-mobile-video-controls {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        left: 8px;
+        z-index: 3;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+
+    .product-mobile-video-controls button {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 50%;
+        color: #fff;
+        background: rgba(0, 0, 0, .68);
+        pointer-events: auto;
+    }
+
     .product-media-viewer { padding: 52px 12px 38px; }
     .product-media-viewer-stage img,
     .product-media-viewer-stage video { max-width: 94vw; max-height: 74vh; }
@@ -2508,6 +2554,41 @@ $(document).ready(function () {
 
         document.removeEventListener('pointerdown', enableProductVideoSound);
     }, { once: true });
+
+    if (window.matchMedia('(max-width: 576px)').matches) {
+        document.querySelectorAll('.product-detail-video').forEach(function (video) {
+            video.controls = false;
+
+            const wrapper = video.closest('.product-detail-video-wrap');
+            const playButton = wrapper?.querySelector('.product-mobile-video-play');
+            const muteButton = wrapper?.querySelector('.product-mobile-video-mute');
+
+            playButton?.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (video.paused) {
+                    video.play().catch(function () {});
+                    playButton.innerHTML = '<i class="bi bi-pause-fill"></i>';
+                    playButton.setAttribute('aria-label', 'Pause video');
+                } else {
+                    video.pause();
+                    playButton.innerHTML = '<i class="bi bi-play-fill"></i>';
+                    playButton.setAttribute('aria-label', 'Play video');
+                }
+            });
+
+            muteButton?.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                video.muted = !video.muted;
+                muteButton.innerHTML = video.muted
+                    ? '<i class="bi bi-volume-mute-fill"></i>'
+                    : '<i class="bi bi-volume-up-fill"></i>';
+                muteButton.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video');
+            });
+        });
+    }
 
     function renderProductMedia(index) {
         if (!productMediaViewer || !productMediaContent || !productMediaItems.length) {
