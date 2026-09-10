@@ -702,9 +702,9 @@
                             <video
                                 class="product-detail-video product-media-trigger"
                                 autoplay
-                                muted
                                 loop
                                 playsinline
+                                controls
                                 preload="metadata"
                                 data-media-type="video"
                                 data-media-src="{{ asset('storage/' . $video->video) }}"
@@ -2499,6 +2499,15 @@ $(document).ready(function () {
     const productMediaCaption = document.getElementById('productMediaViewerCaption');
     const productMediaItems = Array.from(document.querySelectorAll('.product-media-trigger'));
     let productMediaIndex = 0;
+
+    document.addEventListener('pointerdown', function enableProductVideoSound() {
+        document.querySelectorAll('.product-detail-video').forEach(function (video) {
+            video.muted = false;
+            video.play().catch(function () {});
+        });
+
+        document.removeEventListener('pointerdown', enableProductVideoSound);
+    }, { once: true });
 
     function renderProductMedia(index) {
         if (!productMediaViewer || !productMediaContent || !productMediaItems.length) {
