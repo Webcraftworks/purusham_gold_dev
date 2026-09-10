@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Services\ProductBadgeService;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
@@ -101,15 +102,28 @@ class ProductController extends Controller
         if ($request->filled('search')) {
 
             $search = trim($request->search);
+            $badgeValues = collect(app(ProductBadgeService::class)->all())
+                ->filter(function ($label, $value) use ($search) {
+                    return str_contains(strtolower($label), strtolower($search))
+                        || str_contains(strtolower($value), strtolower($search));
+                })
+                ->keys()
+                ->all();
 
-            $query->where(function ($q) use ($search) {
+            $query->where(function ($q) use ($search, $badgeValues) {
 
                 $q->where('name', 'like', '%' . $search . '%')
                     ->orWhere(
                         'short_description',
                         'like',
                         '%' . $search . '%'
-                    );
+                    )
+                    ->orWhere('slug', 'like', '%' . $search . '%')
+                    ->orWhere('sku', 'like', '%' . $search . '%');
+
+                if ($badgeValues) {
+                    $q->orWhereIn('badge', $badgeValues);
+                }
 
             });
         }

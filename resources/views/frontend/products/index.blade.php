@@ -272,8 +272,8 @@
         </div>
 
 
-        {{-- Horizontal Filters --}}
-        <!-- <div class="products-filter-wrap">
+        {{-- Search Results Filter --}}
+        <div class="products-filter-wrap">
 
             <div class="products-filter-panel">
 
@@ -281,9 +281,13 @@
 
                     <span>REFINE</span>
 
-                    <h2>
-                        Find Your Product
+                        <h2>
+                            Search Products
                     </h2>
+
+                        @if(request('search'))
+                            <small class="text-muted">Showing results for: {{ request('search') }}</small>
+                        @endif
 
                 </div>
 
@@ -294,7 +298,8 @@
                         type="text"
                         id="productSearch"
                         class="form-control"
-                        placeholder="Search products..."
+                        value="{{ request('search') }}"
+                        placeholder="Search by product name or badge..."
                     >
 
                     <i class="bi bi-search"></i>
@@ -338,7 +343,7 @@
 
             </div>
 
-        </div> -->
+        </div>
 
 
         {{-- Products --}}
@@ -386,6 +391,7 @@ $(document).ready(function () {
 
     let currentPage = 1;
     let searchTimer = null;
+    const initialSearch = @json(request('search', ''));
 
 
     function loadProducts(page = 1) {
@@ -409,7 +415,7 @@ $(document).ready(function () {
             type: "GET",
 
             data: {
-                search: $('#productSearch').val(),
+                search: $('#productSearch').val() || initialSearch,
                 sort: $('#productSort').val(),
                 page: page
             },

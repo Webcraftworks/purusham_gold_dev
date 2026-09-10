@@ -67,7 +67,7 @@
 
 
                         {{-- Sale Badge --}}
-                        @if($hasSale)
+                        @if($hasSale && $product->badge !== 'sale')
 
                             <span class="product-badge sale-badge">
                                 SALE
@@ -75,11 +75,7 @@
 
                         @endif
 
-                        @if($product->badge)
-                            <span class="product-badge custom-product-badge">
-                                {{ str_replace('_', ' ', strtoupper($product->badge)) }}
-                            </span>
-                        @endif
+                        @include('frontend.products.partials.badge', ['product' => $product])
 
 
                         {{-- Stock Badge --}}

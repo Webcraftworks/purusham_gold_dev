@@ -63,4 +63,11 @@ class Product extends Model
     {
         return route('products.verify', $this->authenticity_code);
     }
+
+    public function getBadgeLabelAttribute(): ?string
+    {
+        return $this->badge
+            ? app(\App\Services\ProductBadgeService::class)->all()[$this->badge] ?? null
+            : null;
+    }
 }

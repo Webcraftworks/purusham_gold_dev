@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductBadgeController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
@@ -124,6 +125,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
         Route::get('/analytics/data', [AnalyticsController::class, 'data'])->name('analytics.data');
         Route::get('/qr-code', [QrCodeController::class, 'index'])->name('qr-code');
+        Route::prefix('product-badges')->name('product-badges.')->group(function () {
+            Route::get('/', [ProductBadgeController::class, 'index'])->name('index');
+            Route::post('/', [ProductBadgeController::class, 'store'])->name('store');
+            Route::delete('/{value}', [ProductBadgeController::class, 'destroy'])->name('destroy');
+        });
 
         Route::prefix('admins')->name('admins.')->group(function () {
             Route::get('/', [AdminController::class, 'index'])->name('index');

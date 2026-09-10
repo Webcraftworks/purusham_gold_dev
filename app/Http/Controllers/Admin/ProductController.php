@@ -13,6 +13,7 @@ use App\Models\ProductVideo;
 use App\Models\ProductVariant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Services\ProductBadgeService;
 
 class ProductController extends Controller
 {
@@ -494,11 +495,7 @@ class ProductController extends Controller
 
             'badge' => [
                 'nullable',
-                Rule::in([
-                    'best_seller',
-                    'premium',
-                    'offer',
-                ]),
+                Rule::in(array_keys(app(ProductBadgeService::class)->all())),
             ],
 
             /*

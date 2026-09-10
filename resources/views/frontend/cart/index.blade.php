@@ -54,6 +54,11 @@
                                     {{ $item->product->name }}
                                 </h5>
 
+                                @include('frontend.products.partials.badge', [
+                                    'product' => $item->product,
+                                    'class' => 'cart-product-badge',
+                                ])
+
                                 <small class="text-muted">
                                     {{ $item->variant->weight ?? '' }}
                                 </small>

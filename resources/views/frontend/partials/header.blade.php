@@ -3,6 +3,16 @@
 </style>
 <style>
 .nav-shop-cta{border:1px solid rgba(212,175,55,.55);color:var(--pg-gold)!important;padding-right:14px!important;padding-left:14px!important}.nav-shop-cta:hover{background:var(--pg-gold);color:#080808!important}
+.header-search-toggle{display:inline-grid;place-items:center;width:38px;height:38px;margin:0 6px;padding:0;border:1px solid rgba(212,175,55,.42);border-radius:50%;color:#d4af37;background:rgba(212,175,55,.06);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.header-search-toggle:hover,.header-search-toggle[aria-expanded="true"]{border-color:#d4af37;color:#080808;background:#d4af37;transform:translateY(-1px)}
+.header-search-panel{display:none;padding:14px 0;border-top:1px solid rgba(212,175,55,.16);background:linear-gradient(180deg,#11100d,#080808);box-shadow:0 12px 24px rgba(0,0,0,.28)}
+.header-search-panel.is-open{display:block}
+.header-product-search{display:flex;max-width:620px;margin:0 auto;padding:0 16px}
+.header-product-search input{width:100%;height:46px;padding:0 16px;color:#eee;background:#050505;border:1px solid rgba(212,175,55,.5);border-right:0;border-radius:6px 0 0 6px;font-size:13px;box-shadow:inset 0 0 18px rgba(212,175,55,.04)}
+.header-product-search input::placeholder{color:#888}
+.header-product-search input:focus{outline:none;border-color:#d4af37;box-shadow:0 0 0 .15rem rgba(212,175,55,.1)}
+.header-product-search button{width:52px;height:46px;padding:0;border:1px solid #d4af37;border-radius:0 6px 6px 0;color:#080808;background:#d4af37;font-size:16px}
+@media (max-width: 991.98px){.header-search-toggle{margin-right:10px}.header-search-panel{padding:12px 0}.header-product-search{max-width:none}.header-product-search input,.header-product-search button{height:44px}}
 </style>
 <header class="site-header">
 
@@ -37,6 +47,15 @@
 
                 </a>
 
+                <button
+                    type="button"
+                    class="header-search-toggle d-lg-none"
+                    aria-label="Open product search"
+                    aria-expanded="false"
+                >
+                    <i class="bi bi-search"></i>
+                </button>
+
 
                 {{-- Mobile Menu --}}
                 <button class="navbar-toggler"
@@ -64,6 +83,17 @@
 
                 <ul class="navbar-nav ms-auto align-items-lg-center">
 
+                    <li class="nav-item">
+                        <button
+                            type="button"
+                            id="headerSearchToggle"
+                            class="header-search-toggle d-none d-lg-inline-grid"
+                            aria-label="Open product search"
+                            aria-expanded="false"
+                        >
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </li>
 
                     {{-- Home --}}
                     <li class="nav-item">
@@ -208,6 +238,56 @@
 
     </nav>
 
+    <div id="headerSearchPanel" class="header-search-panel" aria-hidden="true">
+        <form action="{{ route('products.index') }}" method="GET" class="header-product-search">
+            <input
+                type="search"
+                id="headerProductSearch"
+                name="search"
+                value="{{ request('search') }}"
+                placeholder="Search by product name or badge..."
+                aria-label="Search by product name or badge"
+                required
+            >
+            <button type="submit" aria-label="Search products">
+                <i class="bi bi-search"></i>
+            </button>
+        </form>
+    </div>
+
     <div class="mobile-menu-backdrop" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-hidden="true"></div>
 
 </header>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toggles = document.querySelectorAll('.header-search-toggle');
+    const panel = document.getElementById('headerSearchPanel');
+    const input = document.getElementById('headerProductSearch');
+
+    if (!toggles.length || !panel || !input) {
+        return;
+    }
+
+    toggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+        const isOpen = panel.classList.toggle('is-open');
+        toggles.forEach(function (searchToggle) {
+            searchToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        panel.setAttribute('aria-hidden', String(!isOpen));
+
+        if (isOpen) {
+            input.focus();
+        }
+        });
+    });
+
+    input.form.addEventListener('submit', function (event) {
+        if (!input.value.trim()) {
+            event.preventDefault();
+            input.focus();
+        }
+    });
+});
+</script>

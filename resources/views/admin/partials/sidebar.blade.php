@@ -51,6 +51,13 @@
 
         </a>
         @endif
+        @if(auth('admin')->user()?->hasPermission('products.view'))
+        <a href="{{ route('admin.product-badges.index') }}"
+           class="sidebar-link {{ request()->routeIs('admin.product-badges.*') ? 'active' : '' }}">
+            <i class="bi bi-tags"></i>
+            Product Badge Master
+        </a>
+        @endif
         @if(auth('admin')->user()?->hasPermission('coupons.view'))
         <a href="{{ route('admin.coupons.index') }}"
            class="sidebar-link {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}">

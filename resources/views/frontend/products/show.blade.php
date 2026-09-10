@@ -166,6 +166,11 @@
                     PURUSHAM GOLD / PREMIUM HERBAL WELLNESS
                 </span>
 
+                @include('frontend.products.partials.badge', [
+                    'product' => $product,
+                    'class' => 'product-detail-badge',
+                ])
+
                 <h1 class="mb-2">
                     {{ $product->name }}
                 </h1>
@@ -847,7 +852,7 @@
                     <a href="{{ route('products.index') }}" class="similar-products-link">View all <i class="bi bi-arrow-up-right"></i></a>
                 </div>
             </div>
-            
+
             <div class="row related-products">
                 @foreach($similarProducts as $similarProduct)
                 @php
@@ -862,6 +867,11 @@
                 @endphp
                 <div class="col-sm-3">
                     <div class="product-image" onClick="window.location='{{ route('products.show', $similarProduct->slug) }}'">
+                        @include('frontend.products.partials.badge', [
+                            'product' => $similarProduct,
+                            'class' => 'similar-product-badge',
+                        ])
+
                         @if($similarImage)
                             <img class="img-fluid" src="{{ asset('storage/' . ltrim($similarImage, '/')) }}" alt="{{ $similarProduct->name }}" loading="lazy">
                         @else

@@ -266,14 +266,17 @@
 
                     <div class="pg-product-card" onclick="window.location='{{ route('products.show', $product->slug) }}'" style="cursor: pointer;">
 
-                        {{-- BADGE --}}
-
                         {{-- IMAGE --}}
                         <div class="pg-product-image">
 
-                            @if($hasSale)
+                            @if($hasSale && $product->badge !== 'sale')
                                 <span class="pg-sale-badge">SALE</span>
                             @endif
+
+                            @include('frontend.products.partials.badge', [
+                                'product' => $product,
+                                'class' => 'pg-product-badge',
+                            ])
 
                             @if($product->featured_image)
                                 <img src="{{ asset('storage/' . $product->featured_image) }}"

@@ -232,15 +232,11 @@
                         <option value="" @selected(!old('badge', $product->badge ?? ''))>
                             No Badge
                         </option>
-                        <option value="best_seller" @selected(old('badge', $product->badge ?? '') === 'best_seller')>
-                            Best Seller
-                        </option>
-                        <option value="premium" @selected(old('badge', $product->badge ?? '') === 'premium')>
-                            Premium
-                        </option>
-                        <option value="offer" @selected(old('badge', $product->badge ?? '') === 'offer')>
-                            Offer
-                        </option>
+                        @foreach(app(\App\Services\ProductBadgeService::class)->all() as $value => $label)
+                            <option value="{{ $value }}" @selected(old('badge', $product->badge ?? '') === $value)>
+                                {{ $label }}
+                            </option>
+                        @endforeach
                     </select>
 
                 </div>
