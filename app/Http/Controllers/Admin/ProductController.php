@@ -498,6 +498,11 @@ class ProductController extends Controller
                 Rule::in(array_keys(app(ProductBadgeService::class)->all())),
             ],
 
+            'enquiry_only' => [
+                'nullable',
+                'boolean',
+            ],
+
             /*
             |--------------------------------------------------------------------------
             | Featured Image
@@ -713,6 +718,9 @@ class ProductController extends Controller
             'badge' =>
                 $validated['badge']
                 ?? null,
+
+            'enquiry_only' =>
+                (bool) ($validated['enquiry_only'] ?? false),
 
             'status' =>
                 $validated['status'] ?? 'active',

@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Mail\EnquiryNotificationMail;
+use App\Mail\ProductEnquiryNotificationMail;
 use App\Models\Enquiry;
+use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -65,6 +67,58 @@ class EnquiryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Thank you. Your enquiry has been sent successfully.',
+        ]);
+    }
+
+    public function productStore(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+            'name' => ['required', 'string', 'max:150'],
+            'mobile' => ['required', 'string', 'max:20'],
+            'email' => ['required', 'email', 'max:255'],
+            'message' => ['required', 'string', 'max:3000'],
+        ]);
+
+        $product = Product::whereKey($validated['product_id'])
+            ->where('enquiry_only', true)
+            ->whereIn('status', ['active', 'coming_soon'])
+            ->first();
+
+        if (! $product) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This product is not available for enquiry.',
+            ], 422);
+        }
+
+        $enquiry = Enquiry::create([
+            'name' => $validated['name'],
+            'mobile' => $validated['mobile'],
+            'email' => $validated['email'],
+            'subject' => 'Product Enquiry: ' . $product->name,
+            'message' => $validated['message'],
+            'status' => 'new',
+        ]);
+
+        try {
+            Mail::to(config('mail.from.address'))
+                ->send(new ProductEnquiryNotificationMail($enquiry));
+        } catch (Throwable $exception) {
+            Log::error('Product enquiry notification email failed.', [
+                'enquiry_id' => $enquiry->id,
+                'error' => $exception->getMessage(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Your enquiry was saved, but the notification email could not be sent. Please try again later.',
+            ], 503);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Thank you. Your product enquiry has been sent successfully.',
         ]);
     }
 

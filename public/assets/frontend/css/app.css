@@ -1696,6 +1696,50 @@ a {
     color: #777;
     font-size: 11px;
 }
+
+.product-enquiry-swal {
+    width: min(94vw, 520px) !important;
+    color: #f5eee2 !important;
+    background: #11100c !important;
+    border: 1px solid rgba(212, 175, 55, .35) !important;
+    border-radius: 14px !important;
+}
+
+.product-enquiry-swal .swal2-title {
+    color: var(--pg-light-gold) !important;
+}
+
+.product-enquiry-name {
+    margin: -4px 0 18px;
+    color: var(--pg-gold);
+    font-weight: 700;
+}
+
+.product-enquiry-swal .swal2-input,
+.product-enquiry-swal .swal2-textarea {
+    width: calc(100% - 40px);
+    color: #f5eee2;
+    background: #080808;
+    border: 1px solid rgba(212, 175, 55, .28);
+    border-radius: 6px;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+.product-enquiry-swal .swal2-input:focus,
+.product-enquiry-swal .swal2-textarea:focus {
+    border-color: var(--pg-gold);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, .12);
+}
+
+.product-enquiry-swal .swal2-confirm {
+    color: #080808;
+    background: var(--pg-gold);
+}
+
+.product-enquiry-swal .swal2-cancel {
+    background: #38342c;
+}
 .product-card-image {
     position: relative;
     width: 100%;

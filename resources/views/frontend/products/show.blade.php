@@ -220,6 +220,7 @@
 
 
                 {{-- Variant Selection --}}
+                @unless($product->enquiry_only)
                 <div class="mt-54">
 
                     <label class="form-label fw-bold">
@@ -257,6 +258,7 @@
                     </div>
 
                 </div>
+                @endunless
 
 
                 {{-- Price --}}
@@ -309,6 +311,7 @@
 
                 {{-- Quantity --}}
                 <div class="d-flex gap-3 mt-4">
+                    @unless($product->enquiry_only)
                     <div class="qty">
                         <label class="form-label fw-bold">
                             Quantity
@@ -339,8 +342,21 @@
                             </button>
                         </div>
                     </div>
+                    @endunless
                     <div class="cartToAdd flex-grow-1">
-                        @if($product->status === 'coming_soon')
+                        @if($product->enquiry_only)
+
+                            <button
+                                type="button"
+                                class="btn btn-gold btn-lg w-100 product-enquiry-trigger"
+                                data-product-id="{{ $product->id }}"
+                                data-product-name="{{ $product->name }}"
+                            >
+                                <i class="bi bi-chat-square-text"></i>
+                                Enquire Now
+                            </button>
+
+                        @elseif($product->status === 'coming_soon')
 
                             <button
                                 type="button"
@@ -371,11 +387,24 @@
                     </div>
                 </div>
 
-                <div class="mt-2">
-                    <button type="button" id="buyNowBtn" class="btn btn-gold w-100" style="background:#d4af37!important;color:#050505 !important" data-product-id="{{ $product->id }}">
-                        <i class="bi bi-lightning-charge"></i> Buy Now
-                    </button>
-                </div>
+                @if($product->enquiry_only)
+                    <div class="mt-2">
+                        <button
+                            type="button"
+                            class="btn btn-outline-gold w-100 product-enquiry-trigger"
+                            data-product-id="{{ $product->id }}"
+                            data-product-name="{{ $product->name }}"
+                        >
+                            <i class="bi bi-envelope"></i> Send Enquiry
+                        </button>
+                    </div>
+                @else
+                    <div class="mt-2">
+                        <button type="button" id="buyNowBtn" class="btn btn-gold w-100" style="background:#d4af37!important;color:#050505 !important" data-product-id="{{ $product->id }}">
+                            <i class="bi bi-lightning-charge"></i> Buy Now
+                        </button>
+                    </div>
+                @endif
 
                 <div class="my-4">
                     <div class="product-delivery-check-heading">
@@ -921,13 +950,25 @@
         </div>
 
         <div class="sticky-purchase-controls">
+            @unless($product->enquiry_only)
             <div class="sticky-quantity-control" aria-label="Quantity">
                 <button type="button" id="stickyQtyMinus" aria-label="Decrease quantity">−</button>
                 <input type="number" id="stickyProductQuantity" value="1" min="1" max="{{ $firstVariant->stock ?? 0 }}" aria-label="Product quantity">
                 <button type="button" id="stickyQtyPlus" aria-label="Increase quantity">+</button>
             </div>
+            @endunless
 
-            @if($product->status === 'coming_soon')
+            @if($product->enquiry_only)
+                <button
+                    type="button"
+                    class="btn btn-gold sticky-cart-button product-enquiry-trigger"
+                    data-product-id="{{ $product->id }}"
+                    data-product-name="{{ $product->name }}"
+                >
+                    <i class="bi bi-chat-square-text"></i>
+                    Enquire Now
+                </button>
+            @elseif($product->status === 'coming_soon')
                 <button type="button" class="btn btn-outline-gold sticky-cart-button" disabled>
                     <i class="bi bi-clock"></i>
                     Coming Soon

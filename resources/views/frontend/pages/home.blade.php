@@ -320,11 +320,22 @@
 
                             </div>
 
-                            <a href="{{ route('products.show', $product->slug) }}"
-                               class="btn btn-gold">
-                                View Product
-                                <i class="bi bi-arrow-right"></i>
-                            </a>
+                            @if($product->enquiry_only)
+                                <button
+                                    type="button"
+                                    class="btn btn-gold product-enquiry-trigger"
+                                    data-product-id="{{ $product->id }}"
+                                    data-product-name="{{ $product->name }}"
+                                >
+                                    Enquire Now
+                                    <i class="bi bi-chat-square-text"></i>
+                                </button>
+                            @else
+                                <a href="{{ route('products.show', $product->slug) }}" class="btn btn-gold">
+                                    View Product
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            @endif
 
                         </div>
 

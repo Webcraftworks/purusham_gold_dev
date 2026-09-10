@@ -27,6 +27,17 @@ class EnquiryController extends Controller
         return view('admin.enquiries.index', ['campaignOnly' => true]);
     }
 
+    public function product()
+    {
+        return view('admin.enquiries.index', ['productOnly' => true]);
+    }
+
+    public function productData(Request $request): JsonResponse
+    {
+        $request->merge(['product' => true]);
+        return $this->data($request);
+    }
+
     public function campaignData(Request $request): JsonResponse
     {
         $request->merge(['campaign' => true]);
@@ -38,6 +49,9 @@ class EnquiryController extends Controller
         $query = Enquiry::query()->latest('id');
         if ($request->boolean('campaign')) {
             $query->where('subject', 'Campaign Lead');
+        }
+        if ($request->boolean('product')) {
+            $query->where('subject', 'like', 'Product Enquiry:%');
         }
         $search = trim((string) $request->input('search', ''));
 

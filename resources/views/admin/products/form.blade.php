@@ -241,6 +241,30 @@
 
                 </div>
 
+                <div class="col-12 col-md-6 d-flex align-items-end">
+                    <div class="form-check mb-2">
+                        <input
+                            type="hidden"
+                            name="enquiry_only"
+                            value="0"
+                        >
+                        <input
+                            type="checkbox"
+                            name="enquiry_only"
+                            id="enquiryOnly"
+                            class="form-check-input"
+                            value="1"
+                            @checked(old('enquiry_only', $product->enquiry_only ?? false))
+                        >
+                        <label class="form-check-label" for="enquiryOnly">
+                            Enquiry Only Product
+                        </label>
+                        <small class="d-block text-muted">
+                            Replace purchase buttons with an enquiry form on the website.
+                        </small>
+                    </div>
+                </div>
+
             </div>
 
         </div>

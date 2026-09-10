@@ -152,6 +152,11 @@
             Enquiries
 
         </a>
+        <a href="{{ route('admin.enquiries.products') }}"
+           class="sidebar-link {{ request()->routeIs('admin.enquiries.products*') ? 'active' : '' }}">
+            <span><i class="bi bi-chat-square-text"></i></span>
+            Product Enquiries
+        </a>
         @endif
 
         @if(auth('admin')->user()?->hasPermission('campaign-enquiries.view'))

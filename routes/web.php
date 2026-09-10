@@ -65,6 +65,7 @@ Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 Route::get('/how-to-order', [PageController::class, 'howToOrder'])->name('how-to-order');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact/enquiry', [FrontendEnquiryController::class, 'store'])->name('contact.enquiry.store');
+Route::post('/product-enquiry', [FrontendEnquiryController::class, 'productStore'])->name('product.enquiry.store');
 Route::get('/campaign', [FrontendEnquiryController::class, 'campaign'])->name('campaign');
 Route::post('/campaign/enquiry', [FrontendEnquiryController::class, 'campaignStore'])->name('campaign.enquiry.store');
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'store'])->name('newsletter.subscribe');
@@ -203,6 +204,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::prefix('enquiries')->name('enquiries.')->group(function () {
             Route::get('/', [AdminEnquiryController::class, 'index'])->name('index');
             Route::get('/data', [AdminEnquiryController::class, 'data'])->name('data');
+            Route::get('/products', [AdminEnquiryController::class, 'product'])->name('products');
+            Route::get('/products/data', [AdminEnquiryController::class, 'productData'])->name('products.data');
             Route::get('/unread-count', [AdminEnquiryController::class, 'unreadCount'])->name('unread-count');
             Route::post('/{enquiry}/read', [AdminEnquiryController::class, 'markRead'])->name('read');
         });

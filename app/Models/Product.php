@@ -14,6 +14,7 @@ class Product extends Model
         'description',
         'how_to_use',
         'badge',
+        'enquiry_only',
         'featured_image',
         'status',
         'authenticity_code',
@@ -26,6 +27,10 @@ class Product extends Model
         'canonical_url',
         'robots',
         'sku',
+    ];
+
+    protected $casts = [
+        'enquiry_only' => 'boolean',
     ];
 
 

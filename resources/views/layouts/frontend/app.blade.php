@@ -68,6 +68,7 @@
 
     {{-- Header --}}
     @include('frontend.partials.header')
+      @include('frontend.partials.product-enquiry-modal')
 
 
     {{-- Main Content --}}

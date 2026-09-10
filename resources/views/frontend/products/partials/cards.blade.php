@@ -79,7 +79,19 @@
 
 
                         {{-- Stock Badge --}}
-                        @if($isComingSoon)
+                        @if($product->enquiry_only)
+
+                            <button
+                                type="button"
+                                class="btn btn-gold product-view-btn product-enquiry-trigger"
+                                data-product-id="{{ $product->id }}"
+                                data-product-name="{{ $product->name }}"
+                            >
+                                Enquire Now
+                                <i class="bi bi-chat-square-text"></i>
+                            </button>
+
+                        @elseif($isComingSoon)
                             <span class="product-badge coming-soon-badge">
                                 COMING SOON
                             </span>
