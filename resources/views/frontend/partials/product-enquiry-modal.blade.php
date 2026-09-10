@@ -60,10 +60,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 })
             })
                 .then(async function (response) {
-                    const data = await response.json();
+                    const responseText = await response.text();
+                    let data;
+
+                    try {
+                        data = JSON.parse(responseText);
+                    } catch (parseError) {
+                        throw new Error('Your enquiry was submitted, but the server returned an invalid response.');
+                    }
+
                     if (!response.ok) {
                         throw new Error(data.message || Object.values(data.errors || {}).flat().join('<br>') || 'Unable to submit enquiry.');
                     }
+
+                    if (!data.success) {
+                        throw new Error(data.message || 'Unable to submit enquiry.');
+                    }
+
                     return data;
                 })
                 .then(function (data) {

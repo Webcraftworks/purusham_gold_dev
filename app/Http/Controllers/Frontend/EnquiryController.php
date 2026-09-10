@@ -119,7 +119,7 @@ class EnquiryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Thank you. Your product enquiry has been sent successfully.',
-        ]);
+        ], 200, ['Content-Type' => 'application/json']);
     }
 
     private function notifyAdmins(Enquiry $enquiry): bool
