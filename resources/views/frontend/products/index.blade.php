@@ -239,7 +239,9 @@
     .products-filter-wrap{margin-bottom:18px}.products-filter-panel{gap:8px;padding:10px}.products-filter-heading h2{font-size:13px}.product-search .form-control,.products-filter-sort .form-select{height:36px;font-size:10px}
     #productsContainer{min-height:220px}
     #productsContainer .row{--bs-gutter-x:.65rem;--bs-gutter-y:.8rem}
-    #productsContainer .product-card-image{height:155px}
+    #productsContainer .product-card-image{height:auto;aspect-ratio:1 / 1;padding:8px}
+    #productsContainer .product-card-image a{display:flex;align-items:center;justify-content:center}
+    #productsContainer .product-card-img{padding:6px;object-fit:contain}
     #productsContainer .product-card-content{padding:12px 10px}
     #productsContainer .product-card-title{margin-bottom:6px;font-size:13px;line-height:1.3}
     #productsContainer .product-rating{font-size:11px;margin-bottom:6px}

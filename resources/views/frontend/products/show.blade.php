@@ -43,6 +43,11 @@
             @endphp
 
             @if($productImages->count())
+                @include('frontend.products.partials.badge', [
+                    'product' => $product,
+                    'class' => 'product-detail-image-badge',
+                ])
+
                 <div id="productImageCarousel" class="product-image-carousel carousel slide" data-bs-ride="false">
                     <div class="carousel-inner">
                         @foreach($productImages as $index => $image)
@@ -165,11 +170,6 @@
                 <span class="product-detail-kicker">
                     PURUSHAM GOLD / PREMIUM HERBAL WELLNESS
                 </span>
-
-                @include('frontend.products.partials.badge', [
-                    'product' => $product,
-                    'class' => 'product-detail-badge',
-                ])
 
                 <h1 class="mb-2">
                     {{ $product->name }}
@@ -970,6 +970,22 @@
 
 .product-image-carousel .product-detail-image {
     height: 410px;
+    padding: 14px;
+    object-fit: contain;
+}
+
+.product-detail-image-badge {
+    display: inline-block;
+    margin: 0 0 12px 2px;
+    padding: 7px 12px;
+    color: #080808;
+    background: var(--pg-gold);
+    border: 1px solid var(--pg-gold);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
 .product-image-carousel .carousel-control-prev,
@@ -1094,11 +1110,25 @@
 
 @media (max-width: 991.98px) {
     .product-image-carousel .product-detail-image {
-        height: 320px;
+        height: min(72vw, 380px);
+        padding: 12px;
     }
 
     .product-detail-page {
         padding-bottom: 92px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-image-carousel .product-detail-image {
+        height: min(84vw, 330px);
+        padding: 10px;
+    }
+
+    .product-detail-image-badge {
+        margin-bottom: 8px;
+        padding: 6px 10px;
+        font-size: 9px;
     }
 }
 
