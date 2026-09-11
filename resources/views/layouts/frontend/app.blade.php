@@ -2,11 +2,16 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <link rel="icon" type="image/png" href="{{ asset('assets/frontend/images/favicon.png') }}">
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="csrf-token" content="{{ csrf_token() }}">
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="Purusham Gold – Premium Herbal Wellness for Modern Men">
+      <meta property="og:description" content="A premium herbal wellness formula crafted with traditionally used herbs to support everyday energy, stamina and vitality.">
+      <meta property="og:url" content="https://purushamgold.com/">
+      <meta property="og:image" content="https://purushamgold.com/assets/frontend/images/logo.png">
+      <meta property="og:site_name" content="Purusham Gold">
+      <link rel="icon" type="image/png" href="{{ asset('assets/frontend/images/favicon.png') }}">
 
     @php
         $seoSettings = \App\Models\Setting::whereIn('key', [
