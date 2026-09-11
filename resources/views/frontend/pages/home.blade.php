@@ -17,13 +17,35 @@
 {{-- ========== HERO ============ --}}
 <section id="homeHeroCarousel" class="pg-hero carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6500">
     <div class="carousel-indicators hidden-xs">
-        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Purusham Gold banner"></button>
-        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="1" aria-label="Honey Garlic banner"></button>
-        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="2" aria-label="Desi Honey banner"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Purusham Gold video"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="1" aria-label="Purusham Gold banner"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="2" aria-label="Honey Garlic banner"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="3" aria-label="Desi Honey banner"></button>
     </div>
 
     <div class="carousel-inner">
-        <div class="carousel-item active pg-hero-slide pg-hero-slide-main">
+        <div class="carousel-item active pg-hero-slide pg-hero-slide-video">
+            <video class="pg-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                <source src="{{ asset('assets/frontend/images/video/purusham-video1.mp4') }}" type="video/mp4">
+            </video>
+            <div class="pg-hero-overlay"></div>
+            <div class="container position-relative">
+                <div class="pg-hero-row">
+                    <div class="pg-hero-content">
+                        <div class="pg-hero-kicker"><span></span>PURUSHAM GOLD<span></span></div>
+                        <h1>Strength.<br>Stamina.<br><strong>Vitality.</strong></h1>
+                        <h2>Premium Herbal Wellness For Modern Men</h2>
+                        <p>A premium herbal wellness formula crafted with traditionally used herbs to support everyday energy, stamina and vitality.</p>
+                        <div class="pg-hero-actions">
+                            <a href="{{ route('products.index') }}" class="btn btn-gold">Shop Now <i class="bi bi-arrow-right"></i></a>
+                            <a href="#ingredients" class="btn btn-outline-gold">Explore Ingredients <i class="bi bi-arrow-up-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-item pg-hero-slide pg-hero-slide-main">
             <div class="pg-hero-overlay"></div>
             <div class="container position-relative">
                 <div class="pg-hero-row">
@@ -779,6 +801,9 @@
  /* height:clamp(398px,27.64vw,590px); */
 }
 .pg-hero .carousel-inner,.pg-hero .carousel-item{height:100%}
+.pg-hero-video{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover}
+.pg-hero .container,.pg-hero .pg-hero-overlay{z-index:1}
+.pg-hero .pg-hero-content,.pg-hero .pg-hero-content *{opacity:1!important;visibility:visible!important}
 .pg-hero-slide{background-position:center center;background-size:cover;background-repeat:no-repeat}
 .pg-hero-slide-main{background-image:url('{{ asset('assets/frontend/images/banner/banner1.jpg') }}')}
 .pg-hero-slide-honey-garlic{background-image:url('{{ asset('assets/frontend/images/banner/banner2.jpg') }}')}
@@ -800,7 +825,7 @@
     .home-audience-card h3,.home-ingredient-card strong,.home-routine-card h3,.home-quality-card h3{font-size:14px}
     .home-audience-card p,.home-ingredient-card span,.home-routine-card p,.home-quality-card p{font-size:12px;line-height:1.55}
     .home-cod-section{padding:14px 0}.home-cod-card{gap:12px;padding:16px}.home-cod-icon{width:42px;height:42px;flex-basis:42px;font-size:19px}.home-cod-card h2{font-size:1.2rem}.home-cod-card p{font-size:12px}.home-cod-card .btn{margin-left:54px;padding:8px 12px;font-size:12px}
-    .pg-hero,.pg-hero .carousel-inner,.pg-hero .carousel-item{height:350px;min-height:300px}.pg-hero-row{height:300px}.pg-hero-slide{background-position:center;background-size:cover}.pg-hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.28)),linear-gradient(0deg,rgba(0,0,0,.2),transparent 65%)}.pg-hero-content{max-width:265px;padding:24px 0 30px;margin: 0 auto}.pg-hero-kicker{font-size:8px;letter-spacing:.14em}.pg-hero-content h1{margin:9px 0 7px;font-size:clamp(1.65rem,8vw,2.5rem)}.pg-hero-content h2{max-width:235px;margin-bottom:6px;font-size:.8rem}.pg-hero-content>p{max-width:240px;margin-bottom:10px;font-size:10px;line-height:1.45}.pg-hero-actions{flex-direction:row;gap:6px}.pg-hero-actions .btn{padding:12px 8px;font-size:11px}.pg-hero .carousel-indicators{bottom:7px;display:none}.pg-hero .carousel-indicators button{width:18px;height:2px}.pg-hero .carousel-indicators button.active{width:32px}
+    .pg-hero,.pg-hero .carousel-inner,.pg-hero .carousel-item{height:320px;min-height:300px}.pg-hero-row{height:300px}.pg-hero-slide{background-position:center;background-size:cover}.pg-hero-overlay{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.28)),linear-gradient(0deg,rgba(0,0,0,.2),transparent 65%)}.pg-hero-content{max-width:265px;padding:24px 0 30px;margin: 0 auto}.pg-hero-kicker{font-size:8px;letter-spacing:.14em}.pg-hero-content h1{margin:9px 0 7px;font-size:clamp(1.65rem,8vw,2.5rem)}.pg-hero-content h2{max-width:235px;margin-bottom:6px;font-size:.8rem}.pg-hero-content>p{max-width:240px;margin-bottom:10px;font-size:10px;line-height:1.45}.pg-hero-actions{flex-direction:row;gap:6px}.pg-hero-actions .btn{padding:12px 8px;font-size:11px}.pg-hero .carousel-indicators{bottom:7px;display:none}.pg-hero .carousel-indicators button{width:18px;height:2px}.pg-hero .carousel-indicators button.active{width:32px}
 }
 </style>
 @endpush
