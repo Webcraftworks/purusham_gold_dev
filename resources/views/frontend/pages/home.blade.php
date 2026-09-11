@@ -196,7 +196,7 @@
                 ['03', 'Daily Energy & Vitality', 'For men looking to support everyday vitality.', 'bi-lightning-charge'],
                 ['04', 'Consistent Wellness', 'For men who want to build a simple daily wellness routine.', 'bi-arrow-repeat'],
             ] as $audience)
-                <div class="col-12 col-md-6 col-lg-3">
+                <div class="col-6 col-md-6 col-lg-3">
                     <article class="home-audience-card"><span>{{ $audience[0] }}</span><i class="bi {{ $audience[3] }}"></i><h3>{{ $audience[1] }}</h3><p>{{ $audience[2] }}</p></article>
                 </div>
             @endforeach
@@ -779,7 +779,6 @@
  /* height:clamp(398px,27.64vw,590px); */
 }
 .pg-hero .carousel-inner,.pg-hero .carousel-item{height:100%}
-.pg-hero .pg-hero-content,.pg-hero .pg-hero-content *{opacity:1!important;visibility:visible!important}
 .pg-hero-slide{background-position:center center;background-size:cover;background-repeat:no-repeat}
 .pg-hero-slide-main{background-image:url('{{ asset('assets/frontend/images/banner/banner1.jpg') }}')}
 .pg-hero-slide-honey-garlic{background-image:url('{{ asset('assets/frontend/images/banner/banner2.jpg') }}')}
