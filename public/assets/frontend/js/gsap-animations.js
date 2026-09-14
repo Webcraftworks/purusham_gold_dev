@@ -19,7 +19,7 @@
         '.announcement-bar',
         '.site-header',
         '.page-hero',
-        '.pg-hero',
+        '.pg-hero:not(#homeHeroCarousel)',
         '.pg-about-hero',
         '.pg-order-hero',
         '.product-hero',
@@ -27,7 +27,7 @@
     ].join(', ');
 
     const sectionTargets = [
-        'main > section',
+        'main > section:not(#homeHeroCarousel)',
         'main > .container > section',
         '.pg-about-intro',
         '.pg-about-brand-card',
@@ -130,7 +130,7 @@
         });
     });
 
-    gsap.utils.toArray('main h1, main h2, main h3').forEach(function (heading) {
+    gsap.utils.toArray('main h1:not(#homeHeroCarousel h1), main h2:not(#homeHeroCarousel h2), main h3:not(#homeHeroCarousel h3)').forEach(function (heading) {
         gsap.from(heading, {
             autoAlpha: 0,
             y: 14,
@@ -147,9 +147,9 @@
 
     const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTimeline
-        .from('.pg-hero-content', { x: -70, autoAlpha: 0, duration: 0.9 }, 0.05)
+        .from('.pg-hero:not(#homeHeroCarousel) .pg-hero-content', { x: -70, autoAlpha: 0, duration: 0.9 }, 0.05)
         .from('.pg-hero-visual', { x: 70, scale: 0.82, autoAlpha: 0, duration: 1.1 }, 0.1)
-        .from('.pg-hero-trust div, .pg-hero-actions a', { y: 20, autoAlpha: 0, stagger: 0.08, duration: 0.5 }, 0.4)
+        .from('.pg-hero:not(#homeHeroCarousel) .pg-hero-trust div, .pg-hero:not(#homeHeroCarousel) .pg-hero-actions a', { y: 20, autoAlpha: 0, stagger: 0.08, duration: 0.5 }, 0.4)
         .from('.pg-orbit-outer, .pg-orbit-middle', { scale: 0.7, rotation: -35, autoAlpha: 0, stagger: 0.12, duration: 1.2 }, 0.2);
 
     gsap.to('.pg-orbit-outer', {

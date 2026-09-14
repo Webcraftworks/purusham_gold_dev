@@ -3757,12 +3757,7 @@ select:focus-visible {
 
 .pg-hero {
     position: relative;
-
-    height: calc(100vh - 70px);
     min-height: 570px;
-    max-height: 780px;
-
-    overflow: hidden;
 
     display: flex;
     align-items: center;
@@ -3833,7 +3828,7 @@ select:focus-visible {
 
 .pg-hero-row {
     height: calc(100vh - 70px);
-    min-height: 570px;
+    min-height: 790px;
 }
 
 /* =========================================================
