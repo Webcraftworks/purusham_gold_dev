@@ -1,5 +1,6 @@
 @if($products->count())
 
+<div class="table-responsive">
 <table class="table table-dark table-hover align-middle mb-0">
 
     <thead>
@@ -132,8 +133,10 @@
                 <a
                     href="{{ route('admin.products.edit', $product) }}"
                     class="btn btn-sm btn-outline-light"
+                    title="Edit product"
+                    aria-label="Edit product"
                 >
-                    Edit
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
                 </a>
                 @endif
 
@@ -142,8 +145,10 @@
                     type="button"
                     class="btn btn-sm btn-outline-danger"
                     onclick="deleteProduct({{ $product->id }})"
+                    title="Delete product"
+                    aria-label="Delete product"
                 >
-                    Delete
+                    <i class="bi bi-trash" aria-hidden="true"></i>
                 </button>
                 @endif
 
@@ -156,6 +161,7 @@
     </tbody>
 
 </table>
+</div>
 
 @else
 

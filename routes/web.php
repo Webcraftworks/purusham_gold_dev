@@ -134,6 +134,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::prefix('admins')->name('admins.')->group(function () {
             Route::get('/', [AdminController::class, 'index'])->name('index');
+            Route::get('/data', [AdminController::class, 'data'])->name('data');
             Route::post('/', [AdminController::class, 'store'])->name('store');
             Route::put('/{admin}', [AdminController::class, 'update'])->name('update');
             Route::delete('/{admin}', [AdminController::class, 'destroy'])->name('destroy');
@@ -141,6 +142,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::prefix('roles')->name('roles.')->group(function () {
             Route::get('/', [RoleController::class, 'index'])->name('index');
+            Route::get('/data', [RoleController::class, 'data'])->name('data');
             Route::post('/', [RoleController::class, 'store'])->name('store');
             Route::put('/{role}', [RoleController::class, 'update'])->name('update');
             Route::delete('/{role}', [RoleController::class, 'destroy'])->name('destroy');

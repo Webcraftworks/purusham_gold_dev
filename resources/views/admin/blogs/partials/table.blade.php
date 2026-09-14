@@ -1,4 +1,5 @@
 @if($blogs->count())
+<div class="table-responsive">
 <table class="table admin-table align-middle mb-0">
     <thead>
         <tr>
@@ -49,17 +50,22 @@
             <td class="text-end">
                 @if(auth('admin')->user()?->hasPermission('blogs.edit'))
                 <button type="button" class="btn btn-sm btn-outline-light edit-blog"
-                        data-blog='@json($blog)'>Edit</button>
+                    data-blog='@json($blog)'
+                    title="Edit blog"
+                    aria-label="Edit blog"><i class="bi bi-pencil" aria-hidden="true"></i></button>
                 @endif
                 @if(auth('admin')->user()?->hasPermission('blogs.delete'))
                 <button type="button" class="btn btn-sm btn-outline-danger delete-blog"
-                        data-url="{{ route('admin.blogs.destroy', $blog) }}">Delete</button>
+                    data-url="{{ route('admin.blogs.destroy', $blog) }}"
+                    title="Delete blog"
+                    aria-label="Delete blog"><i class="bi bi-trash" aria-hidden="true"></i></button>
                 @endif
             </td>
         </tr>
     @endforeach
     </tbody>
 </table>
+</div>
 @else
 <div class="text-center py-5">
     <h5>No blogs found</h5>

@@ -66,28 +66,14 @@
         </form>
     </div>
 
+    <div class="admin-card mb-4">
+        <label class="form-label" for="roleSearch">Search roles</label>
+        <input type="search" id="roleSearch" class="form-control" placeholder="Search by role name or slug..." autocomplete="off">
+    </div>
+
     <div class="admin-card">
-        <div class="table-responsive">
-            <table class="table admin-table align-middle mb-0">
-                <thead><tr><th>Role Name</th><th>Slug</th><th>Admins</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
-                <tbody>
-                    @forelse($roles as $role)
-                        <tr>
-                            <td>{{ $role->name }}</td>
-                            <td>{{ $role->slug }}</td>
-                            <td>{{ $role->admins_count }}</td>
-                            <td><span class="badge {{ $role->status ? 'bg-success' : 'bg-secondary' }}">{{ $role->status ? 'Active' : 'Inactive' }}</span></td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-light edit-role" data-role='@json($role)'><i class="bi bi-pencil"></i></button>
-                                <button type="button" class="btn btn-sm btn-outline-danger delete-role" data-id="{{ $role->id }}"><i class="bi bi-trash"></i></button>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="5" class="text-center py-4">No roles found.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+        <div id="roleTableWrapper"><div class="text-center py-5">Loading roles...</div></div>
+        <div id="rolePagination" class="mt-4"></div>
     </div>
 </div>
 @endsection
@@ -135,6 +121,30 @@ $(function () {
     const form = $('#roleForm');
     const card = $('#roleFormCard');
     const baseUrl = "{{ url('/admin/roles') }}";
+    let searchTimer;
+
+    loadRoles();
+
+    $('#roleSearch').on('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () { loadRoles(1); }, 350);
+    });
+
+    $(document).on('click', '#rolePagination a', function (event) {
+        event.preventDefault();
+        const url = new URL($(this).attr('href'));
+        loadRoles(url.searchParams.get('page') || 1);
+    });
+
+    function loadRoles(page = 1) {
+        $('#roleTableWrapper').html('<div class="text-center py-5">Loading roles...</div>');
+        $.get("{{ route('admin.roles.data') }}", { search: $('#roleSearch').val(), page: page })
+            .done(function (response) {
+                $('#roleTableWrapper').html(response.html);
+                $('#rolePagination').html(response.pagination);
+            })
+            .fail(function () { showToast('error', 'Unable to load roles.'); });
+    }
 
     function resetForm() {
         form[0].reset();
@@ -148,7 +158,7 @@ $(function () {
     $('#showRoleForm').on('click', function () { resetForm(); card.slideDown(150); });
     $('#cancelRoleForm').on('click', function () { card.slideUp(150, resetForm); });
 
-    $('.edit-role').on('click', function () {
+    $(document).on('click', '.edit-role', function () {
         const role = $(this).data('role');
         $('#roleId').val(role.id);
         $('#roleName').val(role.name);
@@ -181,7 +191,7 @@ $(function () {
         });
     });
 
-    $('.delete-role').on('click', function () {
+    $(document).on('click', '.delete-role', function () {
         const roleId = $(this).data('id');
         if (!confirm('Are you sure you want to delete this role?')) return;
         $.ajax({

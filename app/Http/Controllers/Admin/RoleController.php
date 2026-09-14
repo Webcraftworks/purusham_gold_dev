@@ -37,9 +37,31 @@ class RoleController extends Controller
         $this->ensureSuperAdmin();
 
         return view('admin.roles.index', [
-            'roles' => Role::query()->withCount('admins')->with('permissions')->latest('id')->get(),
             'permissions' => Permission::query()->orderBy('module')->orderBy('id')->get()->groupBy('module'),
             'moduleActions' => self::MODULE_ACTIONS,
+        ]);
+    }
+
+    public function data(Request $request): JsonResponse
+    {
+        $this->ensureSuperAdmin();
+
+        $query = Role::query()->withCount('admins')->with('permissions')->latest('id');
+        $search = trim((string) $request->input('search', ''));
+
+        if ($search !== '') {
+            $query->where(function ($builder) use ($search) {
+                $builder->where('name', 'like', "%{$search}%")
+                    ->orWhere('slug', 'like', "%{$search}%");
+            });
+        }
+
+        $roles = $query->paginate(15)->withQueryString();
+
+        return response()->json([
+            'success' => true,
+            'html' => view('admin.roles.partials.table', compact('roles'))->render(),
+            'pagination' => view('admin.roles.partials.pagination', compact('roles'))->render(),
         ]);
     }
 

@@ -1,3 +1,4 @@
+<div class="table-responsive">
 <table class="table table-dark table-hover align-middle mb-0">
 
     <thead>
@@ -194,8 +195,10 @@
                         <a
                             href="{{ route('admin.coupons.edit', $coupon) }}"
                             class="btn btn-sm btn-outline-light"
+                            title="Edit coupon"
+                            aria-label="Edit coupon"
                         >
-                            Edit
+                            <i class="bi bi-pencil" aria-hidden="true"></i>
                         </a>
                         @endif
 
@@ -245,3 +248,4 @@
     </tbody>
 
 </table>
+</div>

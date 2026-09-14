@@ -17,8 +17,32 @@ class AdminController extends Controller
         $this->ensureSuperAdmin();
 
         return view('admin.admins.index', [
-            'admins' => Admin::query()->latest('id')->get(),
             'roles' => Role::query()->where('status', true)->orderBy('name')->get(),
+        ]);
+    }
+
+    public function data(Request $request): JsonResponse
+    {
+        $this->ensureSuperAdmin();
+
+        $query = Admin::query()->latest('id');
+        $search = trim((string) $request->input('search', ''));
+
+        if ($search !== '') {
+            $query->where(function ($builder) use ($search) {
+                $builder->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('role', 'like', "%{$search}%");
+            });
+        }
+
+        $admins = $query->paginate(15)->withQueryString();
+
+        return response()->json([
+            'success' => true,
+            'html' => view('admin.admins.partials.table', compact('admins'))->render(),
+            'pagination' => view('admin.admins.partials.pagination', compact('admins'))->render(),
         ]);
     }
 

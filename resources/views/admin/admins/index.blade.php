@@ -64,46 +64,14 @@
         </form>
     </div>
 
+    <div class="admin-card mb-4">
+        <label class="form-label" for="adminSearch">Search admins</label>
+        <input type="search" id="adminSearch" class="form-control" placeholder="Search by name, email, phone or role..." autocomplete="off">
+    </div>
+
     <div class="admin-card">
-        <div class="table-responsive">
-            <table class="table admin-table align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                        <th class="text-end">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($admins as $admin)
-                        <tr>
-                            <td>{{ $admin->name }}</td>
-                            <td>{{ $admin->email }}</td>
-                            <td>{{ $admin->phone ?: '-' }}</td>
-                            <td>{{ str_replace('_', ' ', ucwords($admin->role, '_')) }}</td>
-                            <td>
-                                <span class="badge {{ $admin->status ? 'bg-success' : 'bg-secondary' }}">
-                                    {{ $admin->status ? 'Active' : 'Inactive' }}
-                                </span>
-                            </td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-light edit-admin" data-admin='@json($admin)'>
-                                    <i class="bi bi-pencil"></i>
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-danger delete-admin" data-id="{{ $admin->id }}">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="6" class="text-center py-4">No admins found.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+        <div id="adminTableWrapper"><div class="text-center py-5">Loading admins...</div></div>
+        <div id="adminPagination" class="mt-4"></div>
     </div>
 </div>
 @endsection
@@ -114,6 +82,30 @@ $(function () {
     const form = $('#adminForm');
     const card = $('#adminFormCard');
     const baseUrl = "{{ url('/admin/admins') }}";
+    let searchTimer;
+
+    loadAdmins();
+
+    $('#adminSearch').on('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () { loadAdmins(1); }, 350);
+    });
+
+    $(document).on('click', '#adminPagination a', function (event) {
+        event.preventDefault();
+        const url = new URL($(this).attr('href'));
+        loadAdmins(url.searchParams.get('page') || 1);
+    });
+
+    function loadAdmins(page = 1) {
+        $('#adminTableWrapper').html('<div class="text-center py-5">Loading admins...</div>');
+        $.get("{{ route('admin.admins.data') }}", { search: $('#adminSearch').val(), page: page })
+            .done(function (response) {
+                $('#adminTableWrapper').html(response.html);
+                $('#adminPagination').html(response.pagination);
+            })
+            .fail(function () { showToast('error', 'Unable to load admins.'); });
+    }
 
     function resetForm() {
         form[0].reset();
@@ -135,7 +127,7 @@ $(function () {
         card.slideUp(150, resetForm);
     });
 
-    $('.edit-admin').on('click', function () {
+    $(document).on('click', '.edit-admin', function () {
         const admin = $(this).data('admin');
         $('#adminId').val(admin.id);
         $('#adminName').val(admin.name);
@@ -183,7 +175,7 @@ $(function () {
         });
     });
 
-    $('.delete-admin').on('click', function () {
+    $(document).on('click', '.delete-admin', function () {
         const button = $(this);
         const adminId = button.data('id');
 
