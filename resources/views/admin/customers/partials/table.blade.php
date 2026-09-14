@@ -1,5 +1,6 @@
 @if($customers->count())
 
+<div class="table-responsive">
 <table class="table admin-table align-middle mb-0">
 
     <thead>
@@ -53,6 +54,7 @@
     </tbody>
 
 </table>
+</div>
 
 @else
 

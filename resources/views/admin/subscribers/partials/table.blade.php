@@ -1,4 +1,5 @@
 @if($subscribers->count())
+<div class="table-responsive">
 <table class="table admin-table align-middle mb-0">
     <thead>
         <tr>
@@ -23,6 +24,7 @@
     @endforeach
     </tbody>
 </table>
+</div>
 @else
 <div class="text-center py-5">
     <h5>No subscribers found</h5>

@@ -1,4 +1,5 @@
 @if($enquiries->count())
+<div class="table-responsive">
 <table class="table admin-table align-middle mb-0">
     <thead>
         <tr>
@@ -32,17 +33,20 @@
                         type="button"
                         class="btn btn-sm btn-gold mark-enquiry-read"
                         data-url="{{ route('admin.enquiries.read', $enquiry) }}"
+                        title="Mark as read"
+                        aria-label="Mark as read"
                     >
-                        Mark Read
+                        <i class="bi bi-check2" aria-hidden="true"></i>
                     </button>
                 @else
-                    <span class="text-muted small">Read</span>
+                    <span class="text-muted small" title="Already read" aria-label="Already read"><i class="bi bi-check2-all" aria-hidden="true"></i></span>
                 @endif
             </td>
         </tr>
     @endforeach
     </tbody>
 </table>
+</div>
 @else
 <div class="text-center py-5">
     <h5>No enquiries found</h5>

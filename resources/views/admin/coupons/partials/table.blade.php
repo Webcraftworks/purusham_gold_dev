@@ -213,12 +213,10 @@
                                         : 'btn-outline-success'
                                     }}"
                                 data-url="{{ route('admin.coupons.toggle-status', $coupon) }}"
+                                title="{{ $coupon->is_active ? 'Disable coupon' : 'Enable coupon' }}"
+                                aria-label="{{ $coupon->is_active ? 'Disable coupon' : 'Enable coupon' }}"
                             >
-
-                                {{ $coupon->is_active
-                                    ? 'Disable'
-                                    : 'Enable'
-                                }}
+                                <i class="bi {{ $coupon->is_active ? 'bi-toggle-off' : 'bi-toggle-on' }}" aria-hidden="true"></i>
 
                             </button>
 

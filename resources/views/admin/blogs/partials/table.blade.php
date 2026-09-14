@@ -40,8 +40,10 @@
                     @if(auth('admin')->user()?->hasPermission('blogs.edit'))
                         <button type="button"
                                 class="btn btn-xs toggle-blog-status {{ $blog->status ? 'btn-outline-danger' : 'btn-outline-success' }}"
-                                data-url="{{ route('admin.blogs.toggle-status', $blog) }}">
-                            {{ $blog->status ? 'Unpublish' : 'Publish' }}
+                                data-url="{{ route('admin.blogs.toggle-status', $blog) }}"
+                                title="{{ $blog->status ? 'Unpublish blog' : 'Publish blog' }}"
+                                aria-label="{{ $blog->status ? 'Unpublish blog' : 'Publish blog' }}">
+                            <i class="bi {{ $blog->status ? 'bi-eye-slash' : 'bi-eye' }}" aria-hidden="true"></i>
                         </button>
                     @endif
                 </div>

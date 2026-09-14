@@ -50,7 +50,9 @@
                                 <form method="POST" action="{{ route('admin.product-badges.destroy', $value) }}" class="d-inline ms-2 remove-badge-form">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Remove badge" aria-label="Remove badge">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>

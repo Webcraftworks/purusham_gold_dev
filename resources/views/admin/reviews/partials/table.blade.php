@@ -1,5 +1,6 @@
 @if($reviews->count())
 
+<div class="table-responsive">
 <table class="table admin-table align-middle mb-0">
 
     <thead>
@@ -54,7 +55,8 @@
                     class="btn btn-sm {{ $review->is_approved ? 'btn-outline-danger' : 'btn-gold' }} toggle-review-approval"
                     data-url="{{ route('admin.reviews.toggle-approval', $review) }}"
                 >
-                    {{ $review->is_approved ? 'Unapprove' : 'Approve' }}
+                    <i class="bi {{ $review->is_approved ? 'bi-x-circle' : 'bi-check-circle' }}" aria-hidden="true"></i>
+                    <span class="visually-hidden">{{ $review->is_approved ? 'Unapprove' : 'Approve' }}</span>
                 </button>
                 @endif
             </td>
@@ -65,6 +67,7 @@
     </tbody>
 
 </table>
+</div>
 
 @else
 
