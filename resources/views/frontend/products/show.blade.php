@@ -1170,7 +1170,7 @@ body.product-media-is-open {
 .product-image-carousel .product-detail-image {
     height: 410px;
     padding: 14px;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .product-detail-image-badge {
