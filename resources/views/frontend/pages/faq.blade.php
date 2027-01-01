@@ -4,458 +4,81 @@
 
 @section('content')
 
-<div class="pg-faq-page">
+<div class="pdp home">
+    <div class="container home-narrow">
 
-    {{-- HERO --}}
-    <section class="page-hero">
-        <div class="container">
-            <div class="pg-faq-hero-inner">
-
-                <span class="pg-faq-kicker">
-                    PURUSHAM GOLD
-                </span>
-
-                <h1>Frequently Asked Questions</h1>
-
-                <p>
-                    Find answers to common questions about Purusham Gold,
-                    ordering, payments, delivery and product usage.
-                </p>
-
-            </div>
+        <div class="page-intro">
+            <h1>Common questions</h1>
+            <p>Ordering, payment, delivery and how to use our products.</p>
         </div>
-    </section>
 
-
-    {{-- FAQ --}}
-    <section class="pg-faq-section">
-        <div class="container">
-
-            <div class="pg-faq-grid">
-
-                {{-- LEFT --}}
-                <div class="pg-faq-intro">
-
-                    <span class="pg-faq-section-kicker">
-                        NEED TO KNOW
-                    </span>
-
-                    <h2>
-                        Everything you need to know.
-                    </h2>
-
-                    <p>
-                        We have answered some of the most common questions
-                        customers ask before placing an order.
-                    </p>
-
-                    <div class="pg-faq-note">
-                        <i class="bi bi-info-circle"></i>
-
-                        <span>
-                            For product-specific information, always refer
-                            to the product packaging and instructions supplied
-                            with your order.
-                        </span>
-                    </div>
-
-                </div>
-
-
-                {{-- RIGHT FAQ --}}
-                <div class="pg-faq-list">
-
-                    <div class="accordion" id="faqAccordion">
-
-
-                        {{-- FAQ 1 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqOne"
-                                    aria-expanded="true"
-                                    aria-controls="faqOne"
-                                >
-                                    What is Purusham Gold?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqOne"
-                                class="accordion-collapse collapse show"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    Purusham Gold is a premium men's wellness
-                                    product made with a blend of traditionally used
-                                    Indian herbs and selected natural ingredients.
-                                    It is intended to complement a balanced lifestyle
-                                    and daily wellness routine.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 2 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqTwo"
-                                    aria-expanded="false"
-                                    aria-controls="faqTwo"
-                                >
-                                    How should I use the product?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqTwo"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    Please follow the recommended usage and serving
-                                    instructions provided on the product packaging.
-                                    Do not exceed the recommended daily usage.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 3 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqThree"
-                                    aria-expanded="false"
-                                    aria-controls="faqThree"
-                                >
-                                    Is Purusham Gold a medicine?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqThree"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    No. Purusham Gold is positioned as a wellness
-                                    product and is not intended to diagnose, treat,
-                                    cure or prevent any disease or medical condition.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 4 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqFour"
-                                    aria-expanded="false"
-                                    aria-controls="faqFour"
-                                >
-                                    How can I place an order?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqFour"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    Open the product you want and tap Order on WhatsApp. Send the
-                                    message, then share your quantity and delivery address in the chat.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 5 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqFive"
-                                    aria-expanded="false"
-                                    aria-controls="faqFive"
-                                >
-                                    What payment methods are available?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqFive"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    We share the available payment options in the WhatsApp chat when
-                                    we confirm your order. Cash on Delivery may be available for
-                                    eligible products and orders.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 6 --}}
-                        <div class="pg-faq-item">
-
-                            <h3 class="accordion-header">
-
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqSix"
-                                    aria-expanded="false"
-                                    aria-controls="faqSix"
-                                >
-                                    How does Cash on Delivery work?
-                                </button>
-
-                            </h3>
-
-                            <div
-                                id="faqSix"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-
-                                <div class="accordion-body">
-
-                                    For eligible COD orders, an advance payment may be
-                                    required when you confirm your order. The remaining amount is collected
-                                    when the order is delivered.
-
-                                    The exact advance and remaining amount are shared on WhatsApp before you pay.
-
-                                    The COD advance payment is refunded in full if the order is
-                cancelled before dispatch. It is not refunded if you cancel after
-                dispatch or refuse the delivery without a valid reason, subject to
-                applicable law
-                                    and our Refund & Cancellation Policy.
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        {{-- FAQ 7 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqSeven"
-                                    aria-expanded="false"
-                                    aria-controls="faqSeven"
-                                >
-                                    How can I track my order?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqSeven"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    Message us on WhatsApp with your name and mobile number and we
-                                    will share your order status and available shipment details.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 8 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqEight"
-                                    aria-expanded="false"
-                                    aria-controls="faqEight"
-                                >
-                                    How long does delivery take?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqEight"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    Delivery time can vary depending on the
-                                    destination, courier service and order
-                                    processing time. The available tracking
-                                    information can be used to follow your shipment.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 9 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqNine"
-                                    aria-expanded="false"
-                                    aria-controls="faqNine"
-                                >
-                                    Can I cancel my order?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqNine"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    Yes, you can cancel before your order is dispatched, and any
-                                    advance you paid is refunded in full. Message us on WhatsApp as
-                                    soon as possible. After dispatch, the advance is not refunded.
-                                </div>
-                            </div>
-                        </div>
-
-
-                        {{-- FAQ 11 --}}
-                        <div class="pg-faq-item">
-
-                            <h3 class="accordion-header">
-
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqEleven"
-                                    aria-expanded="false"
-                                    aria-controls="faqEleven"
-                                >
-                                    How can I verify that my product is authentic?
-                                </button>
-
-                            </h3>
-
-                            <div
-                                id="faqEleven"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-
-                                <div class="accordion-body">
-
-                                    Selected Purusham Gold products may include a QR code
-                                    or unique authentication code.
-
-                                    Scan the QR code or enter the authentication code on
-                                    our product verification page to check the product
-                                    verification status.
-
-                                    If the submitted code is recognised as valid by our
-                                    verification system, the page will display the applicable
-                                    authenticity verification result.
-
-                                    Each authentication code is intended for product
-                                    verification and should not be shared publicly.
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        {{-- FAQ 10 --}}
-                        <div class="pg-faq-item">
-                            <h3 class="accordion-header">
-                                <button
-                                    class="accordion-button collapsed"
-                                    type="button"
-                                    data-bs-toggle="collapse"
-                                    data-bs-target="#faqTen"
-                                    aria-expanded="false"
-                                    aria-controls="faqTen"
-                                >
-                                    Where should I contact you for help?
-                                </button>
-                            </h3>
-
-                            <div
-                                id="faqTen"
-                                class="accordion-collapse collapse"
-                                data-bs-parent="#faqAccordion"
-                            >
-                                <div class="accordion-body">
-                                    If you have a question about an order,
-                                    payment, delivery or product information,
-                                    please use the contact details provided on
-                                    our Contact page.
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <div>
+            <details class="pdp-faq">
+                <summary>What is Purusham Gold? <i class="bi bi-plus-lg"></i></summary>
+                <p>Purusham Gold is a premium men's wellness product made with a blend of traditionally used Indian herbs and selected natural ingredients. It is intended to complement a balanced lifestyle and daily wellness routine.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>How should I use the product? <i class="bi bi-plus-lg"></i></summary>
+                <p>Please follow the recommended usage and serving instructions provided on the product packaging. Do not exceed the recommended daily usage.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>Is Purusham Gold a medicine? <i class="bi bi-plus-lg"></i></summary>
+                <p>No. Purusham Gold is positioned as a wellness product and is not intended to diagnose, treat, cure or prevent any disease or medical condition.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>How can I place an order? <i class="bi bi-plus-lg"></i></summary>
+                <p>Open the product you want and tap Order on WhatsApp. Send the message, then share your quantity and delivery address in the chat.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>What payment methods are available? <i class="bi bi-plus-lg"></i></summary>
+                <p>We share the available payment options in the WhatsApp chat when we confirm your order. Cash on Delivery may be available for eligible products and orders.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>How does Cash on Delivery work? <i class="bi bi-plus-lg"></i></summary>
+                <p>For eligible COD orders, an advance payment may be required when you confirm your order. The remaining amount is collected when the order is delivered.</p>
+                <p>The exact advance and remaining amount are shared on WhatsApp before you pay.</p>
+                <p>The COD advance payment is refunded in full if the order is cancelled before dispatch. It is not refunded if you cancel after dispatch or refuse the delivery without a valid reason, subject to applicable law and our Refund & Cancellation Policy.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>How can I track my order? <i class="bi bi-plus-lg"></i></summary>
+                <p>Message us on WhatsApp with your name and mobile number and we will share your order status and available shipment details.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>How long does delivery take? <i class="bi bi-plus-lg"></i></summary>
+                <p>Delivery time can vary depending on the destination, courier service and order processing time. The available tracking information can be used to follow your shipment.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>Can I cancel my order? <i class="bi bi-plus-lg"></i></summary>
+                <p>Yes, you can cancel before your order is dispatched, and any advance you paid is refunded in full. Message us on WhatsApp as soon as possible. After dispatch, the advance is not refunded.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>How can I verify that my product is authentic? <i class="bi bi-plus-lg"></i></summary>
+                <p>Selected Purusham Gold products may include a QR code or unique authentication code.</p>
+                <p>Scan the QR code or enter the authentication code on our product verification page to check the product verification status.</p>
+                <p>If the submitted code is recognised as valid by our verification system, the page will display the applicable authenticity verification result.</p>
+                <p>Each authentication code is intended for product verification and should not be shared publicly.</p>
+            </details>
+            <details class="pdp-faq">
+                <summary>Where should I contact you for help? <i class="bi bi-plus-lg"></i></summary>
+                <p>If you have a question about an order, payment, delivery or product information, please use the contact details provided on our Contact page.</p>
+            </details>
         </div>
-    </section>
 
-
-    {{-- CTA --}}
-    <section class="pg-faq-cta">
-        <div class="container">
-            <div class="pg-faq-cta-inner">
-
-                <div>
-                    <span>STILL HAVE A QUESTION?</span>
-
-                    <h2>
-                        We're here to help.
-                    </h2>
-                </div>
-                <a
-                    href="{{ route('contact') }}"
-                    class="btn btn-gold"
-                >
-                     CONTACT US
-                    <i class="bi bi-arrow-right"></i>
-                </a>
-
-            </div>
+        <div class="legal-help">
+            <h2>Still have a question?</h2>
+            <p>Message us on WhatsApp.</p>
+            <a href="{{ \App\Support\WhatsAppOrder::url('Hi Purusham Gold, I have a question.') }}" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+            </a>
         </div>
-    </section>
 
+    </div>
 </div>
 
 @endsection
+
+@push('styles')
+@foreach(['product', 'home'] as $sheet)
+<link rel="stylesheet" href="{{ asset("assets/frontend/css/{$sheet}.css") }}?v={{ filemtime(public_path("assets/frontend/css/{$sheet}.css")) }}">
+@endforeach
+@endpush

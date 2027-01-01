@@ -4,32 +4,47 @@
 
 @section('content')
 
-<section class="page-hero">
-    <div class="container text-center">
+<div class="pdp home">
+    <div class="container home-narrow">
 
-        <span class="gold-label">
-            PRIVACY & SECURITY
-        </span>
+        <div class="page-intro">
+            <h1>Privacy policy</h1>
+            <p>What information we collect and how we use it.</p>
+        </div>
 
-        <h1 class="mt-2">
-            Privacy <span>Policy</span>
-        </h1>
+        <div class="legal-short">
+            <h2>In short</h2>
+            <ul>
+                <li>We use your name, number and address to handle your order and answer your questions.</li>
+                <li>We do not take payments on this website.</li>
+                <li>We share delivery details with courier partners so your parcel can reach you.</li>
+                <li>Never share your UPI PIN, card PIN or OTP with anyone, including us.</li>
+                <li>You can contact us about seeing, correcting or deleting your information.</li>
+            </ul>
+        </div>
 
-        <p>
-            Your privacy and the security of your personal information
-            are important to us.
-        </p>
+        <details class="legal-toc">
+            <summary>Find a section <i class="bi bi-chevron-down"></i></summary>
+            <ol>
+                <li><a href="#section-1">Information We Collect</a></li>
+                <li><a href="#section-2">Payment Information</a></li>
+                <li><a href="#section-3">How We Use Your Information</a></li>
+                <li><a href="#section-4">Cookies and Website Data</a></li>
+                <li><a href="#section-5">Order and Delivery Information</a></li>
+                <li><a href="#section-6">Communications</a></li>
+                <li><a href="#section-7">Data Security</a></li>
+                <li><a href="#section-8">Third-Party Services</a></li>
+                <li><a href="#section-9">Reviews and Public Information</a></li>
+                <li><a href="#section-10">Product Authenticity Verification</a></li>
+                <li><a href="#section-11">Data Retention</a></li>
+                <li><a href="#section-12">Your Information</a></li>
+                <li><a href="#section-13">Children's Privacy</a></li>
+                <li><a href="#section-14">Changes to This Policy</a></li>
+                <li><a href="#section-15">Contact Us</a></li>
+            </ol>
+        </details>
 
-    </div>
-</section>
-
-
-<section class="py-5 legal-page">
-
-    <div class="container">
-
-        <div class="legal-content">
-
+        <div class="legal-text">
             <p>
                 This Privacy Policy explains how Purusham Gold collects,
                 uses, stores and protects information when you visit our website, place an order or contact us.
@@ -40,8 +55,7 @@
                 in this Privacy Policy.
             </p>
 
-
-            <h2>1. Information We Collect</h2>
+            <h2 id="section-1">1. Information We Collect</h2>
 
             <p>
                 When you use our website, we may collect information
@@ -60,8 +74,7 @@
                 <li>Payment-related transaction information</li>
             </ul>
 
-
-            <h2>2. Payment Information</h2>
+            <h2 id="section-2">2. Payment Information</h2>
 
             <p>
                 We do not take payments on this website. Available payment options
@@ -74,8 +87,7 @@
                 handles your payment under its own privacy policy.
             </p>
 
-
-            <h2>3. How We Use Your Information</h2>
+            <h2 id="section-3">3. How We Use Your Information</h2>
 
             <p>
                 We may use the information collected from you to:
@@ -93,8 +105,7 @@
                 <li>Comply with applicable legal and regulatory requirements.</li>
             </ul>
 
-
-            <h2>4. Cookies and Website Data</h2>
+            <h2 id="section-4">4. Cookies and Website Data</h2>
 
             <p>
                 Our website may use cookies, sessions and similar
@@ -108,8 +119,7 @@
                 functionality.
             </p>
 
-
-            <h2>5. Order and Delivery Information</h2>
+            <h2 id="section-5">5. Order and Delivery Information</h2>
 
             <p>
                 Orders are placed through WhatsApp, and the details you share in
@@ -119,8 +129,7 @@
                 delivery partners to fulfil and deliver your order.
             </p>
 
-
-            <h2>6. Communications</h2>
+            <h2 id="section-6">6. Communications</h2>
 
             <p>
                 We may contact you regarding your order,
@@ -134,8 +143,7 @@
                 to applicable requirements.
             </p>
 
-
-            <h2>7. Data Security</h2>
+            <h2 id="section-7">7. Data Security</h2>
 
             <p>
                 We take reasonable technical and organisational measures
@@ -148,8 +156,7 @@
                 system can be guaranteed to be completely secure.
             </p>
 
-
-            <h2>8. Third-Party Services</h2>
+            <h2 id="section-8">8. Third-Party Services</h2>
 
             <p>
                 Our website may use third-party services such as WhatsApp, analytics services
@@ -157,8 +164,7 @@
                 information according to their respective policies.
             </p>
 
-
-            <h2>9. Reviews and Public Information</h2>
+            <h2 id="section-9">9. Reviews and Public Information</h2>
 
             <p>
                 Information submitted as part of a product review may be
@@ -171,8 +177,7 @@
                 a review.
             </p>
 
-
-            <h2>10. Product Authenticity Verification</h2>
+            <h2 id="section-10">10. Product Authenticity Verification</h2>
 
             <p>
                 Purusham Gold products may include a QR code, unique authentication
@@ -199,8 +204,7 @@
                 our records, security checks and system availability.
             </p>
 
-
-            <h2>11. Data Retention</h2>
+            <h2 id="section-11">11. Data Retention</h2>
 
             <p>
                 We may retain customer, order, transaction and support
@@ -209,8 +213,7 @@
                 dispute resolution and applicable legal requirements.
             </p>
 
-
-            <h2>12. Your Information</h2>
+            <h2 id="section-12">12. Your Information</h2>
 
             <p>
                 Depending on applicable law, you may have rights relating
@@ -223,8 +226,7 @@
                 the contact details published on our website.
             </p>
 
-
-            <h2>13. Children's Privacy</h2>
+            <h2 id="section-13">13. Children's Privacy</h2>
 
             <p>
                 Our website and products are intended for adults. We do
@@ -232,8 +234,7 @@
                 children.
             </p>
 
-
-            <h2>14. Changes to This Policy</h2>
+            <h2 id="section-14">14. Changes to This Policy</h2>
 
             <p>
                 We may update this Privacy Policy from time to time to
@@ -242,19 +243,30 @@
                 this page with the revised date.
             </p>
 
-
-            <h2>15. Contact Us</h2>
+            <h2 id="section-15">15. Contact Us</h2>
 
             <p>
                 For questions regarding this Privacy Policy, please
                 contact Purusham Gold through the contact information
                 provided on our Contact Us page.
             </p>
+        </div>
 
+        <div class="legal-help">
+            <h2>Need help?</h2>
+            <p>Message us and we will explain anything on this page.</p>
+            <a href="{{ \App\Support\WhatsAppOrder::url('Hi Purusham Gold, I have a question.') }}" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+            </a>
         </div>
 
     </div>
-
-</section>
+</div>
 
 @endsection
+
+@push('styles')
+@foreach(['product', 'home'] as $sheet)
+<link rel="stylesheet" href="{{ asset("assets/frontend/css/{$sheet}.css") }}?v={{ filemtime(public_path("assets/frontend/css/{$sheet}.css")) }}">
+@endforeach
+@endpush

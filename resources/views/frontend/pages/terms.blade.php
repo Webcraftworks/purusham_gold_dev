@@ -4,32 +4,51 @@
 
 @section('content')
 
-<section class="page-hero">
-    <div class="container text-center">
+<div class="pdp home">
+    <div class="container home-narrow">
 
-        <span class="gold-label">
-            WEBSITE TERMS
-        </span>
+        <div class="page-intro">
+            <h1>Terms and conditions</h1>
+            <p>The rules for using this website and ordering from us.</p>
+        </div>
 
-        <h1 class="mt-2">
-            Terms & <span>Conditions</span>
-        </h1>
+        <div class="legal-short">
+            <h2>In short</h2>
+            <ul>
+                <li>Orders are placed on WhatsApp and are final only when we confirm them in the chat.</li>
+                <li>We share the full amount, including any delivery charge, before you confirm.</li>
+                <li>Our products are for adults and are for wellness. They are not medicine.</li>
+                <li>Ask a doctor first if you have a health condition, take medicine, or are pregnant or breastfeeding.</li>
+                <li>Please give a correct address and mobile number so your parcel can reach you.</li>
+            </ul>
+        </div>
 
-        <p>
-            Please read these terms carefully before using our website
-            or placing an order.
-        </p>
+        <details class="legal-toc">
+            <summary>Find a section <i class="bi bi-chevron-down"></i></summary>
+            <ol>
+                <li><a href="#section-1">About Our Products</a></li>
+                <li><a href="#section-2">Health and Wellness Disclaimer</a></li>
+                <li><a href="#section-3">Eligibility</a></li>
+                <li><a href="#section-4">Product Availability</a></li>
+                <li><a href="#section-5">Product Price</a></li>
+                <li><a href="#section-6">Orders</a></li>
+                <li><a href="#section-7">Payment</a></li>
+                <li><a href="#section-8">Offers</a></li>
+                <li><a href="#section-9">Shipping and Delivery</a></li>
+                <li><a href="#section-10">Incorrect Address or Contact Information</a></li>
+                <li><a href="#section-11">Order Cancellation</a></li>
+                <li><a href="#section-12">Returns and Refunds</a></li>
+                <li><a href="#section-13">Product Authenticity Verification</a></li>
+                <li><a href="#section-14">Intellectual Property</a></li>
+                <li><a href="#section-15">Prohibited Use</a></li>
+                <li><a href="#section-16">Limitation of Liability</a></li>
+                <li><a href="#section-17">Third-Party Services</a></li>
+                <li><a href="#section-18">Changes to These Terms</a></li>
+                <li><a href="#section-19">Contact</a></li>
+            </ol>
+        </details>
 
-    </div>
-</section>
-
-
-<section class="py-5 legal-page">
-
-    <div class="container">
-
-        <div class="legal-content">
-
+        <div class="legal-text">
             <p>
                 These Terms & Conditions govern your use of the Purusham
                 Gold website and your purchase of products through the
@@ -43,8 +62,7 @@
                 applicable law.
             </p>
 
-
-            <h2>1. About Our Products</h2>
+            <h2 id="section-1">1. About Our Products</h2>
 
             <p>
                 Purusham Gold offers men's wellness products featuring
@@ -65,8 +83,7 @@
                 before purchasing or using any product.
             </p>
 
-
-            <h2>2. Health and Wellness Disclaimer</h2>
+            <h2 id="section-2">2. Health and Wellness Disclaimer</h2>
 
             <p>
                 Our products are intended for wellness purposes and should
@@ -95,8 +112,7 @@
                 qualified healthcare professional before use.
             </p>
 
-
-            <h2>3. Eligibility</h2>
+            <h2 id="section-3">3. Eligibility</h2>
 
             <p>
                 By using this website, you confirm that the information
@@ -112,8 +128,7 @@
                 applicable requirements.
             </p>
 
-
-            <h2>4. Product Availability</h2>
+            <h2 id="section-4">4. Product Availability</h2>
 
             <p>
                 Products are subject to availability. We reserve the
@@ -121,8 +136,7 @@
                 or discontinue a product without prior notice.
             </p>
 
-
-            <h2>5. Product Price</h2>
+            <h2 id="section-5">5. Product Price</h2>
 
             <p>
                 Product prices displayed on the website are applicable at
@@ -135,8 +149,7 @@
                 be shared with you on WhatsApp before the order is confirmed.
             </p>
 
-
-            <h2>6. Orders</h2>
+            <h2 id="section-6">6. Orders</h2>
 
             <p>
                 Orders are placed through WhatsApp. An order is placed when we
@@ -157,8 +170,7 @@
                 limitations.
             </p>
 
-
-            <h2>7. Payment</h2>
+            <h2 id="section-7">7. Payment</h2>
 
             <p>
                 We may provide online payment and Cash on Delivery options
@@ -185,8 +197,7 @@
                 and the terms of our Refund & Cancellation Policy.
             </p>
 
-
-            <h2>8. Offers</h2>
+            <h2 id="section-8">8. Offers</h2>
 
             <p>
                 Promotional offers are subject to their individual terms, validity
@@ -198,8 +209,7 @@
                 promotional offer where permitted under applicable terms.
             </p>
 
-
-            <h2>9. Shipping and Delivery</h2>
+            <h2 id="section-9">9. Shipping and Delivery</h2>
 
             <p>
                 Orders are shipped to the address provided by the customer when
@@ -217,8 +227,7 @@
                 circumstances beyond our reasonable control.
             </p>
 
-
-            <h2>10. Incorrect Address or Contact Information</h2>
+            <h2 id="section-10">10. Incorrect Address or Contact Information</h2>
 
             <p>
                 If an order cannot be delivered because of an incorrect,
@@ -233,8 +242,7 @@
                 address where required.
             </p>
 
-
-            <h2>11. Order Cancellation</h2>
+            <h2 id="section-11">11. Order Cancellation</h2>
 
             <p>
                 Cancellation requests may be accepted only before the
@@ -254,8 +262,7 @@
                 Refund & Cancellation Policy.
             </p>
 
-
-            <h2>12. Returns and Refunds</h2>
+            <h2 id="section-12">12. Returns and Refunds</h2>
 
             <p>
                 Returns, replacements and refunds are governed by our
@@ -270,8 +277,7 @@
                 law.
             </p>
 
-
-            <h2>13. Product Authenticity Verification</h2>
+            <h2 id="section-13">13. Product Authenticity Verification</h2>
 
             <p>
                 Certain Purusham Gold products may include a QR code,
@@ -304,8 +310,7 @@
                 checks, records and system availability.
             </p>
 
-
-            <h2>14. Intellectual Property</h2>
+            <h2 id="section-14">14. Intellectual Property</h2>
 
             <p>
                 Website content including text, graphics, logos, images,
@@ -315,8 +320,7 @@
                 commercially used without appropriate permission.
             </p>
 
-
-            <h2>15. Prohibited Use</h2>
+            <h2 id="section-15">15. Prohibited Use</h2>
 
             <p>
                 You must not use the website for fraudulent, unlawful,
@@ -331,8 +335,7 @@
                 operation of the website.
             </p>
 
-
-            <h2>16. Limitation of Liability</h2>
+            <h2 id="section-16">16. Limitation of Liability</h2>
 
             <p>
                 To the extent permitted by applicable law, Purusham Gold
@@ -348,8 +351,7 @@
                 excluded or limited under applicable law.
             </p>
 
-
-            <h2>17. Third-Party Services</h2>
+            <h2 id="section-17">17. Third-Party Services</h2>
 
             <p>
                 Our website may use third-party service providers for messaging, shipping, analytics or other website-related services.
@@ -361,8 +363,7 @@
                 providers.
             </p>
 
-
-            <h2>18. Changes to These Terms</h2>
+            <h2 id="section-18">18. Changes to These Terms</h2>
 
             <p>
                 We may update these Terms & Conditions from time to time
@@ -376,25 +377,35 @@
                 of the website and future orders, subject to applicable law.
             </p>
 
-
-            <h2>19. Contact</h2>
+            <h2 id="section-19">19. Contact</h2>
 
             <p>
                 If you have questions about these Terms & Conditions,
                 please contact Purusham Gold through the Contact Us page.
             </p>
 
-
             <p class="legal-disclaimer">
                 Nothing in these Terms & Conditions is intended to limit
                 or exclude any rights or remedies available to customers
                 under applicable law.
             </p>
+        </div>
 
+        <div class="legal-help">
+            <h2>Need help?</h2>
+            <p>Message us and we will explain anything on this page.</p>
+            <a href="{{ \App\Support\WhatsAppOrder::url('Hi Purusham Gold, I have a question.') }}" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+            </a>
         </div>
 
     </div>
-
-</section>
+</div>
 
 @endsection
+
+@push('styles')
+@foreach(['product', 'home'] as $sheet)
+<link rel="stylesheet" href="{{ asset("assets/frontend/css/{$sheet}.css") }}?v={{ filemtime(public_path("assets/frontend/css/{$sheet}.css")) }}">
+@endforeach
+@endpush
