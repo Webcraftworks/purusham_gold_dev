@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Turns the plain text typed in the admin description box into blocks that are
+ * easy to read: paragraphs, headings, bullets and "Title: detail" points.
+ */
+class ProductDescription
+{
+    /** @return array<int, array{type: string, text?: string, items?: array}> */
+    public static function blocks(?string $text): array
+    {
+        $blocks = [];
+        $pendingTitle = null;
+
+        foreach (preg_split('/\R/u', (string) $text) as $line) {
+            $line = trim($line);
+
+            // Blank lines and divider lines
+            if ($line === '' || ! preg_match('/[\p{L}\p{N}]/u', $line)) {
+                continue;
+            }
+
+            if ($pendingTitle !== null) {
+                self::addItem($blocks, 'points', ['title' => $pendingTitle, 'text' => $line]);
+                $pendingTitle = null;
+                continue;
+            }
+
+            if (preg_match('/^[*•●✓✔\-–]\s*(.+)$/u', $line, $match)) {
+                self::addItem($blocks, 'bullets', $match[1]);
+                continue;
+            }
+
+            if (preg_match('/^([^:.]{3,60}):\s+(.{12,})$/u', $line, $match)) {
+                self::addItem($blocks, 'points', ['title' => $match[1], 'text' => $match[2]]);
+                continue;
+            }
+
+            $isShort = mb_strlen($line) <= 60 && ! preg_match('/[.!,;]$/u', $line);
+
+            // An emoji title such as "⚡ Energy Support", explained on the next line
+            if ($isShort && preg_match('/^[^\p{L}\p{N}"\'(]+(.+)$/u', $line, $match)) {
+                $pendingTitle = trim($match[1]);
+                continue;
+            }
+
+            if ($isShort) {
+                // The page already shows the product name as its title
+                if ($blocks !== [] || mb_strtoupper($line) !== $line) {
+                    $blocks[] = ['type' => 'heading', 'text' => rtrim($line, ': ')];
+                }
+                continue;
+            }
+
+            $blocks[] = ['type' => 'paragraph', 'text' => $line];
+        }
+
+        if ($pendingTitle !== null) {
+            self::addItem($blocks, 'bullets', $pendingTitle);
+        }
+
+        return $blocks;
+    }
+
+    private static function addItem(array &$blocks, string $type, array|string $item): void
+    {
+        $last = array_key_last($blocks);
+
+        if ($last !== null && $blocks[$last]['type'] === $type) {
+            $blocks[$last]['items'][] = $item;
+            return;
+        }
+
+        $blocks[] = ['type' => $type, 'items' => [$item]];
+    }
+}

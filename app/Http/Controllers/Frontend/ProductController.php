@@ -27,7 +27,6 @@ class ProductController extends Controller
         $product->load([
             'variants',
             'images',
-            'videos',
             'faqs',
             'reviews' => function ($query) {
                 $query->where(function ($reviewQuery) {

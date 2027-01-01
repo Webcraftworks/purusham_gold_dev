@@ -124,4 +124,29 @@ class WhatsAppOrderTest extends TestCase
             $this->get('/admin/' . $page)->assertOk()->assertDontSee('Coupons')->assertDontSee('Create Shiprocket');
         }
     }
+
+    public function test_description_is_split_into_readable_blocks(): void
+    {
+        $blocks = \App\Support\ProductDescription::blocks(
+            "PURUSHAM GOLD – PRE WORKOUT\n\nA long opening paragraph that explains what this product is for.\n"
+            . "Why Purusham Gold?\n⚡ Energy Support\nHelps support energy levels.\n⸻\nKey Benefits\n* Supports stamina\n* Easy to use\n"
+            . "Shilajit: Himalayan resin known for energy."
+        );
+
+        $this->assertSame(['paragraph', 'heading', 'points', 'heading', 'bullets', 'points'], array_column($blocks, 'type'));
+        $this->assertSame('Energy Support', $blocks[2]['items'][0]['title']);
+        $this->assertCount(2, $blocks[4]['items']);
+    }
+
+    public function test_product_page_shows_photos_only_in_the_slider(): void
+    {
+        $product = $this->product(['featured_image' => 'products/a.png']);
+        $product->images()->create(['image' => 'products/b.png', 'sort_order' => 1]);
+        $product->videos()->create(['video' => 'products/v.mp4', 'sort_order' => 1, 'status' => true]);
+
+        $html = $this->get('/products/honey-garlic')->assertOk()->assertSee('data-bs-ride="carousel"', false)->getContent();
+
+        $this->assertSame(1, substr_count($html, 'src="' . asset('storage/products/b.png') . '"') - substr_count($html, 'data-media-src="' . asset('storage/products/b.png') . '"'));
+        $this->assertStringNotContainsString('<video', $html);
+    }
 }

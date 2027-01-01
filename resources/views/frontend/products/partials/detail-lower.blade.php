@@ -1,36 +1,5 @@
 <div class="product-detail-lower">
 
-    @if($product->description)
-        <div class="product-description text-center">
-            <h4>Purusham Gold {{ $product->name }}</h4>
-            <div class="mt-3">
-                <p>{!! nl2br(e($product->description)) !!}</p>  
-            </div>
-        </div>
-    @endif
-
-    @if($product->faqs->count())
-        <section class="product-faqs mt-5">
-            <span class="section-subtitle">PRODUCT FAQS</span>
-            <h2 class="section-title">Questions & Answers</h2>
-
-            <div class="accordion mt-4" id="productFaqAccordion">
-                @foreach($product->faqs as $index => $faq)
-                    <div class="accordion-item">
-                        <h3 class="accordion-header" id="productFaqHeading{{ $faq->id }}">
-                            <button class="accordion-button {{ $index ? 'collapsed' : '' }}" type="button" data-bs-toggle="collapse" data-bs-target="#productFaq{{ $faq->id }}" aria-expanded="{{ $index ? 'false' : 'true' }}" aria-controls="productFaq{{ $faq->id }}">
-                                {{ $faq->question }}
-                            </button>
-                        </h3>
-                        <div id="productFaq{{ $faq->id }}" class="accordion-collapse collapse {{ $index ? '' : 'show' }}" data-bs-parent="#productFaqAccordion">
-                            <div class="accordion-body">{{ $faq->answer }}</div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </section>
-    @endif
-
     @if($product->reviews->count())
     <section class="product-reviews mt-5">
         <div class="reviews-header mb-4">
