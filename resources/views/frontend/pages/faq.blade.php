@@ -178,11 +178,8 @@
                                 data-bs-parent="#faqAccordion"
                             >
                                 <div class="accordion-body">
-                                    Select the product you want, choose the
-                                    available variant, add it to your cart and
-                                    proceed to checkout. Enter your delivery
-                                    details, select a payment method and place
-                                    your order.
+                                    Open the product you want and tap Order on WhatsApp. Send the
+                                    message, then share your quantity and delivery address in the chat.
                                 </div>
                             </div>
                         </div>
@@ -209,11 +206,9 @@
                                 data-bs-parent="#faqAccordion"
                             >
                                 <div class="accordion-body">
-                                    Online payments are processed securely through
-                                    Razorpay and may support available methods such
-                                    as UPI, cards and net banking. Cash on Delivery
-                                    may also be available for eligible products and
-                                    orders.
+                                    We share the available payment options in the WhatsApp chat when
+                                    we confirm your order. Cash on Delivery may be available for
+                                    eligible products and orders.
                                 </div>
                             </div>
                         </div>
@@ -246,11 +241,10 @@
                                 <div class="accordion-body">
 
                                     For eligible COD orders, an advance payment may be
-                                    required at checkout. The remaining amount is collected
+                                    required when you confirm your order. The remaining amount is collected
                                     when the order is delivered.
 
-                                    The exact advance and remaining amount are displayed
-                                    during checkout before payment.
+                                    The exact advance and remaining amount are shared on WhatsApp before you pay.
 
                                     The COD advance payment is non-refundable once the order
                                     has been successfully placed, subject to applicable law
@@ -284,10 +278,8 @@
                                 data-bs-parent="#faqAccordion"
                             >
                                 <div class="accordion-body">
-                                    After your order is processed and tracking
-                                    information is available, you can view your
-                                    order status and available shipment details
-                                    from your account.
+                                    Message us on WhatsApp with your name and mobile number and we
+                                    will share your order status and available shipment details.
                                 </div>
                             </div>
                         </div>

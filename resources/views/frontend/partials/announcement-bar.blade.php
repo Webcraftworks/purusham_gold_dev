@@ -8,7 +8,7 @@
     if ($announcements->isEmpty()) {
         $announcements = collect([
             "Premium men's wellness",
-            'Secure checkout',
+            'Order on WhatsApp',
             'Reliable delivery',
         ]);
     }

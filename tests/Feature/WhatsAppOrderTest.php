@@ -1,0 +1,100 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Product;
+use App\Models\Setting;
+use App\Support\WhatsAppOrder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class WhatsAppOrderTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private function product(array $attributes = [], int $stock = 5): Product
+    {
+        $product = Product::create($attributes + [
+            'name' => 'Honey & Garlic Blend',
+            'slug' => 'honey-garlic',
+            'status' => 'active',
+            'sku' => 'HG-1',
+            'short_description' => 'Daily wellness blend',
+            'meta_keywords' => 'honey',
+            'authenticity_code' => 'ABC123',
+        ]);
+
+        $product->variants()->create(['weight' => '250 g', 'sku' => 'HG-250', 'price' => 1299, 'sale_price' => 999, 'stock' => $stock]);
+        $product->variants()->create(['weight' => '500 g', 'sku' => 'HG-500', 'price' => 1999, 'stock' => $stock]);
+
+        return $product->load('variants');
+    }
+
+    public function test_product_page_links_to_whatsapp_with_product_details(): void
+    {
+        $product = $this->product();
+        $url = WhatsAppOrder::productUrl($product, $product->variants->first());
+
+        $this->assertStringStartsWith('https://wa.me/918976453212?text=', $url);
+        $message = rawurldecode(explode('?text=', $url)[1]);
+        $this->assertStringContainsString('Honey & Garlic Blend', $message);
+        $this->assertStringContainsString('₹999.00', $message);
+        $this->assertStringContainsString('/products/honey-garlic', $message);
+
+        $this->get('/products/honey-garlic')
+            ->assertOk()
+            ->assertSee('Order on WhatsApp')
+            ->assertSee($url)
+            ->assertDontSee('Add to Cart')
+            ->assertDontSee('pincode')
+            ->assertDontSee(route('login'));
+    }
+
+    public function test_product_list_shows_whatsapp_button(): void
+    {
+        $this->product();
+
+        $this->assertStringContainsString('Order on WhatsApp', $this->getJson('/products/data')->json('html'));
+    }
+
+    public function test_sold_out_and_coming_soon_products_cannot_be_ordered(): void
+    {
+        $this->product(stock: 0);
+        $this->get('/products/honey-garlic')->assertSee('Ask on WhatsApp')->assertDontSee(rawurlencode('I want to order'));
+
+        Product::query()->update(['status' => 'coming_soon']);
+        $this->get('/products/honey-garlic')->assertSee('Coming Soon')->assertDontSee('btn btn-whatsapp');
+    }
+
+    public function test_closed_pages_redirect_to_products(): void
+    {
+        foreach (['/cart', '/checkout', '/login', '/register', '/account', '/account/orders'] as $path) {
+            $this->get($path)->assertRedirect('/products');
+        }
+
+        $this->postJson('/cart/add')->assertStatus(410);
+    }
+
+    public function test_public_pages_load_without_cart_or_login_links(): void
+    {
+        foreach (['/', '/products', '/how-to-order', '/faq', '/contact', '/terms-and-conditions', '/refund-policy', '/privacy-policy', '/about-us', '/blogs'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('https://wa.me/918976453212', false)
+                ->assertDontSee(route('cart.index') . '"', false)
+                ->assertDontSee(route('login') . '"', false);
+        }
+
+        $this->get('/admin/login')->assertOk();
+    }
+
+    public function test_admin_can_change_the_number(): void
+    {
+        $this->withoutMiddleware(\App\Http\Middleware\AdminAuth::class);
+
+        $this->postJson('/admin/settings/whatsapp', ['whatsapp_number' => '12345'])->assertStatus(422);
+        $this->postJson('/admin/settings/whatsapp', ['whatsapp_number' => '+91 98765 43210'])->assertOk();
+
+        $this->assertSame('919876543210', Setting::where('key', 'whatsapp_number')->value('value'));
+    }
+}

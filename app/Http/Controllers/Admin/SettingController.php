@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\WhatsAppOrder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -17,12 +18,13 @@ class SettingController extends Controller
             'wati_token',
             'wati_template',
         ])->pluck('value', 'key');
+        $whatsappNumber = WhatsAppOrder::number();
         $admins = \App\Models\Admin::query()
             ->where('status', true)
             ->orderBy('name')
             ->get(['id', 'name', 'email', 'phone']);
 
-        return view('admin.settings.index', compact('announcement', 'notificationSettings', 'admins'));
+        return view('admin.settings.index', compact('announcement', 'whatsappNumber', 'notificationSettings', 'admins'));
     }
 
     public function updateAnnouncement(Request $request): JsonResponse
@@ -39,6 +41,32 @@ class SettingController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Announcement bar updated successfully.',
+        ]);
+    }
+
+    public function updateWhatsapp(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'whatsapp_number' => ['required', 'string', 'max:25'],
+        ]);
+
+        $number = WhatsAppOrder::normalize($validated['whatsapp_number']);
+
+        if (! $number) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Enter a valid WhatsApp number, for example 89764 53212.',
+            ], 422);
+        }
+
+        Setting::updateOrCreate(
+            ['key' => WhatsAppOrder::SETTING_KEY],
+            ['value' => $number]
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'WhatsApp number updated successfully.',
         ]);
     }
 

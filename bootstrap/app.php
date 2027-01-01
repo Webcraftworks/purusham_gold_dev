@@ -6,7 +6,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Http\Middleware\AdminAuth;
-use App\Http\Middleware\EnsureGoogleMobile;
+use App\Http\Middleware\RedirectToShop;
 use App\Http\Middleware\ClearInvalidRememberCookie;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -16,11 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [ClearInvalidRememberCookie::class, EnsureGoogleMobile::class]);
+        $middleware->web(append: [ClearInvalidRememberCookie::class]);
         $middleware->validateCsrfTokens(except: ['webhooks/shiprocket']);
 
         $middleware->alias([
             'admin.auth' => AdminAuth::class,
+            'orders.whatsapp' => RedirectToShop::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

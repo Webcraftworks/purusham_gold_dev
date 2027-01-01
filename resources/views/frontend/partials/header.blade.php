@@ -31,22 +31,6 @@
             {{-- MOBILE ACTIONS --}}
             <div class="mobile-header-actions d-lg-none">
 
-                {{-- Mobile Cart --}}
-                <a href="{{ route('cart.index') }}"
-                   class="mobile-header-cart position-relative"
-                   aria-label="Shopping Cart">
-
-                    <i class="bi bi-cart3"></i>
-
-                    <span
-                        class="mobile-header-cart-count cart-count"
-                        style="{{ ($cartCount ?? 0) > 0 ? '' : 'display:none;' }}"
-                    >
-                        {{ $cartCount ?? 0 }}
-                    </span>
-
-                </a>
-
                 <button
                     type="button"
                     class="header-search-toggle d-lg-none"
@@ -149,86 +133,11 @@
                         </a>
                     </li>
 
-                    {{-- Desktop Cart --}}
-                    <li class="nav-item ms-lg-3 d-none d-lg-block">
-
-                        <a href="{{ route('cart.index') }}"
-                           class="nav-link cart-link position-relative {{ request()->routeIs('cart.*') ? 'active' : '' }}"
-                           aria-label="Shopping Cart">
-
-                            <i class="bi bi-cart3 fs-5"></i>
-
-                            <span
-                                class="cart-count badge rounded-pill bg-warning text-dark position-absolute top-0 start-100 translate-middle"
-                                style="{{ ($cartCount ?? 0) > 0 ? '' : 'display:none;' }}"
-                            >
-                                {{ $cartCount ?? 0 }}
-                            </span>
-
+                    <li class="nav-item ms-lg-2">
+                        <a href="{{ \App\Support\WhatsAppOrder::url() }}" target="_blank" rel="noopener" class="nav-link nav-whatsapp">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
                         </a>
-
                     </li>
-
-
-                    {{-- Guest --}}
-                    @guest('web')
-
-                        {{-- Login --}}
-                        <li class="nav-item ms-lg-2">
-                            <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}"
-                               href="{{ route('login') }}">
-                                Login
-                            </a>
-                        </li>
-                        {{-- Register --}}
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('register') ? 'active' : '' }}"
-                               href="{{ route('register') }}">
-                                Register
-                            </a>
-                        </li>
-
-                    @endguest
-
-
-                    {{-- Logged In Customer --}}
-                    @auth('web')
-
-                        {{-- Account --}}
-                        <li class="nav-item ms-lg-2">
-
-                            <a class="nav-link {{ request()->routeIs('account.*') ? 'active' : '' }}"
-                               href="{{ route('account.dashboard') }}">
-
-                                <i class="bi bi-person-circle me-1"></i>
-                                {{ auth()->user()->name ?? 'Account' }}
-
-
-                            </a>
-
-                        </li>
-
-
-                        {{-- Logout --}}
-                        <li class="nav-item">
-
-                            <form action="{{ route('logout') }}"
-                                  method="POST"
-                                  class="d-inline">
-
-                                @csrf
-
-                                <button type="submit"
-                                        class="nav-link logout-btn">
-                                     <i class="bi bi-box-arrow-right me-1"></i>
-                                    Logout
-                                </button>
-
-                            </form>
-
-                        </li>
-
-                    @endauth
 
                 </ul>
 

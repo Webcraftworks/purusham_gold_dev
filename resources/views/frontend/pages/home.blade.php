@@ -18,9 +18,8 @@
 <section id="homeHeroCarousel" class="pg-hero carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6500">
     <div class="carousel-indicators hidden-xs">
         <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Purusham Gold video"></button>
-        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="1" aria-label="Purusham Gold banner"></button>
-        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="2" aria-label="Honey Garlic banner"></button>
-        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="3" aria-label="Desi Honey banner"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="1" aria-label="Honey Garlic banner"></button>
+        <button type="button" data-bs-target="#homeHeroCarousel" data-bs-slide-to="2" aria-label="Desi Honey banner"></button>
     </div>
 
     <div class="carousel-inner">
@@ -28,24 +27,6 @@
             <video class="pg-hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
                 <source src="{{ asset('assets/frontend/images/video/purusham-video1.mp4') }}" type="video/mp4">
             </video>
-            <div class="pg-hero-overlay"></div>
-            <div class="container position-relative">
-                <div class="pg-hero-row">
-                    <div class="pg-hero-content">
-                        <div class="pg-hero-kicker"><span></span>PURUSHAM GOLD<span></span></div>
-                        <h1>Strength.<br>Stamina.<br><strong>Vitality.</strong></h1>
-                        <h2>Premium Herbal Wellness For Modern Men</h2>
-                        <p>A premium herbal wellness formula crafted with traditionally used herbs to support everyday energy, stamina and vitality.</p>
-                        <div class="pg-hero-actions">
-                            <a href="{{ route('products.index') }}" class="btn btn-gold">Shop Now <i class="bi bi-arrow-right"></i></a>
-                            <a href="#ingredients" class="btn btn-outline-gold">Explore Ingredients <i class="bi bi-arrow-up-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="carousel-item pg-hero-slide pg-hero-slide-main">
             <div class="pg-hero-overlay"></div>
             <div class="container position-relative">
                 <div class="pg-hero-row">
@@ -154,96 +135,12 @@
 
                     <div>
                         <strong>QUALITY & TRUST</strong>
-                        <span>Secure online ordering</span>
+                        <span>Order directly on WhatsApp</span>
                     </div>
                 </div>
             </div>
 
         </div>
-    </div>
-</section>
-
-<section class="home-cod-section" aria-labelledby="homeCodTitle">
-    <div class="container">
-        <div class="home-cod-card">
-            <div class="home-cod-icon"><i class="bi bi-cash-coin"></i></div>
-            <div>
-                <span class="pg-section-kicker">FLEXIBLE PAYMENT</span>
-                <h2 id="homeCodTitle">Cash On Delivery Available</h2>
-                <p>Order Purusham Gold with confidence. Choose Cash on Delivery on eligible products and pay when your order arrives. Availability may vary by product, location and order details.</p>
-            </div>
-            <a href="{{ route('products.index') }}" class="btn btn-gold">Shop Now <i class="bi bi-arrow-right"></i></a>
-        </div>
-    </div>
-</section>
-
-{{-- HOME EDUCATION FUNNEL --}}
-<section class="home-funnel-section home-about-section">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-                <div class="home-funnel-image">
-                    <img src="{{ $featuredImage ? asset('storage/' . ltrim($featuredImage, '/')) : asset('assets/frontend/images/purusham-gold-home-hero1.png') }}" alt="{{ $featuredProduct?->name ?? 'Purusham Gold product' }}" loading="lazy">
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <span class="pg-section-kicker">THE PURUSHAM APPROACH</span>
-                <h2>What Is <span>Purusham Gold?</span></h2>
-                <h3>Men's Wellness, Made Simple.</h3>
-                <p>Purusham Gold is a premium herbal wellness formula created for men who want to make strength, stamina, vitality and everyday wellness part of their routine.</p>
-                <ul class="home-check-list">
-                    <li>Made with traditionally used herbal ingredients</li>
-                    <li>Designed specifically for men's wellness</li>
-                    <li>Easy to include in a daily routine</li>
-                    <li>Premium product presentation</li>
-                    <li>Created for modern lifestyles</li>
-                </ul>
-                <a href="{{ $featuredProduct ? route('products.show', $featuredProduct->slug) : route('products.index') }}" class="btn btn-gold">Discover The Formula <i class="bi bi-arrow-right"></i></a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="home-funnel-section home-audience-section">
-    <div class="container">
-        <div class="home-funnel-heading text-center">
-            <span class="pg-section-kicker">MADE FOR REAL ROUTINES</span>
-            <h2>Built For The <span>Modern Man</span></h2>
-            <p>Wellness support that fits into the days you already live.</p>
-        </div>
-        <div class="row g-4">
-            @foreach([
-                ['01', 'Busy Workdays', 'For men managing demanding work and daily responsibilities.', 'bi-briefcase'],
-                ['02', 'Active Lifestyle', 'For men who want wellness to complement an active lifestyle.', 'bi-activity'],
-                ['03', 'Daily Energy & Vitality', 'For men looking to support everyday vitality.', 'bi-lightning-charge'],
-                ['04', 'Consistent Wellness', 'For men who want to build a simple daily wellness routine.', 'bi-arrow-repeat'],
-            ] as $audience)
-                <div class="col-6 col-md-6 col-lg-3">
-                    <article class="home-audience-card"><span>{{ $audience[0] }}</span><i class="bi {{ $audience[3] }}"></i><h3>{{ $audience[1] }}</h3><p>{{ $audience[2] }}</p></article>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<section id="ingredients" class="home-funnel-section home-ingredients-section">
-    <div class="container">
-        <div class="home-funnel-heading">
-            <span class="pg-section-kicker">FORMULA TRANSPARENCY</span>
-            <h2>12 Powerful Herbs. <span>One Complete Wellness Formula.</span></h2>
-            <p>Carefully selected traditionally used ingredients brought together for a modern men's wellness routine.</p>
-        </div>
-        <div class="row g-3">
-            @foreach([
-                ['Traditionally Used', 'Herbal ingredients selected for a considered daily routine.', 'bi-flower1'],
-                ['12 Ingredients', 'A thoughtfully brought-together wellness formula.', 'bi-layers'],
-                ["Men's Wellness", "Created around everyday strength, stamina and vitality.", 'bi-person-heart'],
-                ['Clear Details', 'Check the product page and label for complete information.', 'bi-file-earmark-text'],
-            ] as $ingredient)
-                <div class="col-6 col-lg-3"><div class="home-ingredient-card"><i class="bi {{ $ingredient[2] }}"></i><strong>{{ $ingredient[0] }}</strong><span>{{ $ingredient[1] }}</span></div></div>
-            @endforeach
-        </div>
-        <div class="text-center mt-4"><a href="{{ $featuredProduct ? route('products.show', $featuredProduct->slug) : route('products.index') }}" class="pg-view-all">View Ingredient Details <i class="bi bi-arrow-up-right"></i></a></div>
     </div>
 </section>
 
@@ -342,22 +239,10 @@
 
                             </div>
 
-                            @if($product->enquiry_only)
-                                <button
-                                    type="button"
-                                    class="btn btn-gold product-enquiry-trigger"
-                                    data-product-id="{{ $product->id }}"
-                                    data-product-name="{{ $product->name }}"
-                                >
-                                    Enquire Now
-                                    <i class="bi bi-chat-square-text"></i>
-                                </button>
-                            @else
-                                <a href="{{ route('products.show', $product->slug) }}" class="btn btn-gold">
-                                    View Product
-                                    <i class="bi bi-arrow-right"></i>
-                                </a>
-                            @endif
+                            @include('frontend.partials.whatsapp-button', [
+                                'product' => $product,
+                                'variant' => $variant,
+                            ])
 
                         </div>
 
@@ -370,188 +255,87 @@
 
     </div>
 </section>
-{{-- STEP 4 : WHY CHOOSE PURUSHAM GOLD --}}
-<section class="pg-why">
+<section class="home-cod-section" aria-labelledby="homeCodTitle">
     <div class="container">
-
-        <div class="pg-why-head">
-            <span class="pg-section-kicker">WHY PURUSHAM GOLD</span>
-
-            <h2>
-                Crafted For Your
-                <span>Daily Wellness</span>
-            </h2>
-
-            <p>
-                A premium herbal wellness blend made with carefully
-                selected ingredients and crafted for everyday use.
-            </p>
+        <div class="home-cod-card">
+            <div class="home-cod-icon"><i class="bi bi-whatsapp"></i></div>
+            <div>
+                <span class="pg-section-kicker">EASY ORDERING</span>
+                <h2 id="homeCodTitle">Order On WhatsApp</h2>
+                <p>Choose your product, tap Order on WhatsApp and press send. We confirm your address, delivery and payment in the chat.</p>
+            </div>
+            <a href="{{ \App\Support\WhatsAppOrder::url() }}" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="bi bi-whatsapp"></i> Chat With Us</a>
         </div>
-
-        <div class="row g-4">
-
-            {{-- CARD 1 --}}
-            <div class="col-12 col-md-4">
-                <div class="pg-why-card">
-
-                    <div class="pg-why-number">01</div>
-
-                    <div class="pg-why-icon">
-                        <i class="bi bi-star-fill"></i>
-                    </div>
-
-                    <h3>12 Powerful Herbs</h3>
-
-                    <p>
-                        A carefully crafted blend featuring 12 selected
-                        herbs enriched with Shilajit.
-                    </p>
-
-                </div>
-            </div>
-
-            {{-- CARD 2 --}}
-            <div class="col-12 col-md-4">
-                <div class="pg-why-card">
-
-                    <div class="pg-why-number">02</div>
-
-                    <div class="pg-why-icon">
-                        <i class="bi bi-gem"></i>
-                    </div>
-
-                    <h3>Premium Quality</h3>
-
-                    <p>
-                        Made with attention to quality, presentation and
-                        a premium everyday wellness experience.
-                    </p>
-
-                </div>
-            </div>
-
-            {{-- CARD 3 --}}
-            <div class="col-12 col-md-4">
-                <div class="pg-why-card">
-
-                    <div class="pg-why-number">03</div>
-
-                    <div class="pg-why-icon">
-                        <i class="bi bi-shield-check"></i>
-                    </div>
-
-                    <h3>Trusted Experience</h3>
-
-                    <p>
-                        Simple online ordering with secure checkout and
-                        reliable order tracking.
-                    </p>
-
-                </div>
-            </div>
-
-        </div>
-
     </div>
 </section>
-{{-- STEP 5 : HERBAL WELLNESS --}}
-<section class="pg-power">
+
+{{-- HOME EDUCATION FUNNEL --}}
+<section class="home-funnel-section home-about-section">
     <div class="container">
-
         <div class="row align-items-center g-5">
-
-            {{-- PRODUCT IMAGE --}}
             <div class="col-lg-6">
-                <div class="pg-power-image">
-
-                    <div class="pg-power-glow"></div>
-
-                    <div class="pg-power-frame">
-                        <img src="{{ asset('assets/frontend/images/purusham-gold-home-hero.png') }}"
-                             alt="Purusham Gold">
-                    </div>
-
-                    <div class="pg-power-badge">
-                        <strong>12</strong>
-                        <span>POWERFUL<br>HERBS</span>
-                    </div>
-
+                <div class="home-funnel-image">
+                    <img src="{{ $featuredImage ? asset('storage/' . ltrim($featuredImage, '/')) : asset('assets/frontend/images/purusham-gold-home-hero1.png') }}" alt="{{ $featuredProduct?->name ?? 'Purusham Gold product' }}" loading="lazy">
                 </div>
             </div>
-
-            {{-- CONTENT --}}
             <div class="col-lg-6">
-                <div class="pg-power-content">
-
-                    <span class="pg-section-kicker">
-                        THE PURUSHAM GOLD FORMULA
-                    </span>
-
-                    <h2>
-                          Traditional Herbs.
-                        <span>Premium Wellness.</span>
-                    </h2>
-
-                    <p class="pg-power-intro">
-                        Purusham Gold brings together a carefully selected
-                        blend of traditionally used Indian herbs enriched
-                        with Shilajit for a premium daily wellness experience.
-                    </p>
-
-                    <div class="pg-power-points">
-
-                        <div class="pg-power-point">
-                            <div class="pg-power-point-icon">
-                                <i class="bi bi-star-fill"></i>
-                            </div>
-
-                            <div>
-                                <strong>12 Powerful Herbs</strong>
-                                <span>
-                                    Carefully selected herbal ingredients.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="pg-power-point">
-                            <div class="pg-power-point-icon">
-                                <i class="bi bi-lightning-charge"></i>
-                            </div>
-
-                            <div>
-                                <strong>Daily Vitality Support</strong>
-                                <span>
-                                    Crafted for everyday men's wellness.
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="pg-power-point">
-                            <div class="pg-power-point-icon">
-                                <i class="bi bi-gem"></i>
-                            </div>
-
-                            <div>
-                                <strong>Premium Blend</strong>
-                                <span>
-                                    A refined wellness formula with a premium feel.
-                                </span>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <a href="{{ route('products.index') }}"
-                       class="btn btn-gold">
-                        Discover Purusham Gold
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
-                </div>
+                <span class="pg-section-kicker">THE PURUSHAM APPROACH</span>
+                <h2>What Is <span>Purusham Gold?</span></h2>
+                <h3>Men's Wellness, Made Simple.</h3>
+                <p>Purusham Gold is a premium herbal wellness formula created for men who want to make strength, stamina, vitality and everyday wellness part of their routine.</p>
+                <ul class="home-check-list">
+                    <li>Made with traditionally used herbal ingredients</li>
+                    <li>Designed specifically for men's wellness</li>
+                    <li>Easy to include in a daily routine</li>
+                    <li>Premium product presentation</li>
+                    <li>Created for modern lifestyles</li>
+                </ul>
+                <a href="{{ $featuredProduct ? route('products.show', $featuredProduct->slug) : route('products.index') }}" class="btn btn-gold">Discover The Formula <i class="bi bi-arrow-right"></i></a>
             </div>
-
         </div>
+    </div>
+</section>
 
+<section class="home-funnel-section home-audience-section">
+    <div class="container">
+        <div class="home-funnel-heading text-center">
+            <span class="pg-section-kicker">MADE FOR REAL ROUTINES</span>
+            <h2>Built For The <span>Modern Man</span></h2>
+            <p>Wellness support that fits into the days you already live.</p>
+        </div>
+        <div class="row g-4">
+            @foreach([
+                ['01', 'Busy Workdays', 'For men managing demanding work and daily responsibilities.', 'bi-briefcase'],
+                ['02', 'Active Lifestyle', 'For men who want wellness to complement an active lifestyle.', 'bi-activity'],
+                ['03', 'Daily Energy & Vitality', 'For men looking to support everyday vitality.', 'bi-lightning-charge'],
+                ['04', 'Consistent Wellness', 'For men who want to build a simple daily wellness routine.', 'bi-arrow-repeat'],
+            ] as $audience)
+                <div class="col-6 col-md-6 col-lg-3">
+                    <article class="home-audience-card"><span>{{ $audience[0] }}</span><i class="bi {{ $audience[3] }}"></i><h3>{{ $audience[1] }}</h3><p>{{ $audience[2] }}</p></article>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section id="ingredients" class="home-funnel-section home-ingredients-section">
+    <div class="container">
+        <div class="home-funnel-heading">
+            <span class="pg-section-kicker">FORMULA TRANSPARENCY</span>
+            <h2>12 Powerful Herbs. <span>One Complete Wellness Formula.</span></h2>
+            <p>Carefully selected traditionally used ingredients brought together for a modern men's wellness routine.</p>
+        </div>
+        <div class="row g-3">
+            @foreach([
+                ['Traditionally Used', 'Herbal ingredients selected for a considered daily routine.', 'bi-flower1'],
+                ['12 Ingredients', 'A thoughtfully brought-together wellness formula.', 'bi-layers'],
+                ["Men's Wellness", "Created around everyday strength, stamina and vitality.", 'bi-person-heart'],
+                ['Clear Details', 'Check the product page and label for complete information.', 'bi-file-earmark-text'],
+            ] as $ingredient)
+                <div class="col-6 col-lg-3"><div class="home-ingredient-card"><i class="bi {{ $ingredient[2] }}"></i><strong>{{ $ingredient[0] }}</strong><span>{{ $ingredient[1] }}</span></div></div>
+            @endforeach
+        </div>
+        <div class="text-center mt-4"><a href="{{ $featuredProduct ? route('products.show', $featuredProduct->slug) : route('products.index') }}" class="pg-view-all">View Ingredient Details <i class="bi bi-arrow-up-right"></i></a></div>
     </div>
 </section>
 
@@ -611,6 +395,7 @@
     </div>
 </section>
 
+@if($homeReviews->count())
 {{-- STEP 6 : CUSTOMER REVIEWS --}}
 <section class="pg-reviews">
     <div class="container">
@@ -631,7 +416,6 @@
 
         <div class="pg-review-section-content">
 
-            @if($homeReviews->count())
                 <div class="pg-review-marquee">
                     <div class="pg-review-marquee-track">
                         <div class="pg-review-marquee-group">
@@ -647,21 +431,14 @@
                         </div>
                     </div>
                 </div>
-            @else
-
-                <div class="col-12">
-                    <div class="pg-review-empty">
-                        <i class="bi bi-chat-quote"></i>
-                        <p>Customer reviews will appear here.</p>
-                    </div>
-                </div>
-
-            @endif
 
         </div>
 
     </div>
 </section>
+@endif
+
+
 {{-- STEP 9 : PREMIUM CTA --}}
 <section class="pg-blog-home">
     <div class="container">

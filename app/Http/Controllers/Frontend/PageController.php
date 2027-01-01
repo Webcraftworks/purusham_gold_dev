@@ -24,7 +24,7 @@ class PageController extends Controller
 
     public function privacyPolicy(): View
     {
-        return view('frontend.pages.privacy-policy');
+        return view('frontend.pages.privacy');
     }
 
     public function terms(): View
@@ -34,7 +34,7 @@ class PageController extends Controller
 
     public function refundPolicy(): View
     {
-        return view('frontend.pages.refund-policy');
+        return view('frontend.pages.refund');
     }
 
     public function faq(): View

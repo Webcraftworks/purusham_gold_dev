@@ -31,6 +31,7 @@
         </section>
     @endif
 
+    @if($product->reviews->count())
     <section class="product-reviews mt-5">
         <div class="reviews-header mb-4">
             <span class="section-subtitle">CUSTOMER REVIEWS</span>
@@ -116,26 +117,6 @@
 
             </div>
 
-
-            <!-- Write Review Button -->
-            <div class="product-reviews-section__write">
-
-                @auth
-                    <button
-                        type="button"
-                        class="product-reviews-section__write-btn"
-                        id="openReviewFormBtn">
-                        Write a review
-                    </button>
-                @else
-                    <a
-                        href="{{ route('login') }}"
-                        class="product-reviews-section__write-btn">
-                        Write a review
-                    </a>
-                @endauth
-
-            </div>
 
         </div>
 
@@ -326,116 +307,9 @@
         @endif
 
 
-        <!-- ================= WRITE REVIEW FORM ================= -->
-        @auth
-
-            <div
-                class="product-reviews-section__form-wrapper"
-                id="productReviewForm">
-
-                <h3 class="product-reviews-section__form-heading">
-                    Write a Review
-                </h3>
-
-                <form id="reviewForm">
-
-                    @csrf
-
-                    <div class="product-reviews-section__form-group">
-
-                        <label>Rating</label>
-
-                        <select
-                            name="rating"
-                            class="product-reviews-section__form-control"
-                            required>
-
-                            <option value="">Select Rating</option>
-                            <option value="5">★★★★★ — Excellent</option>
-                            <option value="4">★★★★ — Very Good</option>
-                            <option value="3">★★★ — Good</option>
-                            <option value="2">★★ — Fair</option>
-                            <option value="1">★ — Poor</option>
-
-                        </select>
-
-                    </div>
-
-
-                    <div class="product-reviews-section__form-group">
-
-                        <label>Your Review</label>
-
-                        <textarea
-                            name="review"
-                            class="product-reviews-section__form-control"
-                            rows="5"
-                            required></textarea>
-
-                    </div>
-
-
-                    <div class="product-reviews-section__form-group">
-
-                        <label>
-                            Photo or Video
-                            <span>(optional)</span>
-                        </label>
-
-                        <label
-                            class="product-reviews-section__upload"
-                            for="reviewMedia">
-
-                            <i class="bi bi-cloud-arrow-up"></i>
-
-                            <strong>
-                                Add a photo or video
-                            </strong>
-
-                            <small>
-                                JPG, PNG, WebP up to 1 MB or video up to 15 MB
-                            </small>
-
-                        </label>
-
-                        <input
-                            type="file"
-                            name="media"
-                            id="reviewMedia"
-                            class="d-none"
-                            accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm,video/x-msvideo">
-
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        class="product-reviews-section__submit-btn">
-                        Submit Review
-                    </button>
-
-                </form>
-
-            </div>
-
-        @else
-
-            <div class="product-reviews-section__login">
-
-                <p>Please login to write a review.</p>
-
-                <a
-                    href="{{ route('login') }}"
-                    class="product-reviews-section__write-btn">
-                    Login to Review
-                </a>
-
-            </div>
-
-        @endauth
-
     </section>
     </section>
+    @endif
 
 </div>
 
@@ -678,35 +552,5 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-// Write a review expand
-const openReviewFormBtn = document.getElementById('openReviewFormBtn');
-const reviewForm = document.getElementById('productReviewForm');
-
-if (openReviewFormBtn && reviewForm) {
-
-    openReviewFormBtn.addEventListener('click', function () {
-
-        reviewForm.classList.toggle('is-open');
-
-        if (reviewForm.classList.contains('is-open')) {
-
-            setTimeout(() => {
-                reviewForm.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }, 100);
-
-            openReviewFormBtn.textContent = 'Close review form';
-
-        } else {
-
-            openReviewFormBtn.textContent = 'Write a review';
-
-        }
-
-    });
-
-}
 </script>
 @endpush

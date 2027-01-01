@@ -12,7 +12,7 @@
             <div class="pg-order-hero-inner">
 
                 <span class="pg-order-kicker">
-                    SIMPLE & SECURE
+                    ORDER ON WHATSAPP
                 </span>
 
                 <h1>
@@ -20,8 +20,7 @@
                 </h1>
 
                 <p>
-                    Ordering your Purusham Gold product is simple,
-                    secure and hassle-free.
+                    Order your Purusham Gold product in one WhatsApp message.
                 </p>
 
             </div>
@@ -36,262 +35,69 @@
             {{-- TIMELINE --}}
             <div class="pg-order-timeline">
 
-
-                {{-- STEP 01 --}}
                 <div class="pg-order-timeline-item">
-
                     <div class="pg-order-timeline-marker">
                         <span>01</span>
                         <i class="bi bi-grid"></i>
                     </div>
 
                     <div class="pg-order-timeline-card">
-
-                        <span class="pg-order-step-label">
-                            STEP 01
-                        </span>
-
-                        <h3>
-                            Browse Products
-                        </h3>
-
-                        <p>
-                            Explore our men's wellness collection and
-                            choose the product you want to order.
-                        </p>
-
+                        <span class="pg-order-step-label">STEP 01</span>
+                        <h3>Choose Your Product</h3>
+                        <p>Open our products page and pick the product and pack you want.</p>
                     </div>
-
                 </div>
 
-
-                {{-- STEP 02 --}}
                 <div class="pg-order-timeline-item">
-
                     <div class="pg-order-timeline-marker">
                         <span>02</span>
-                        <i class="bi bi-bag-plus"></i>
+                        <i class="bi bi-whatsapp"></i>
                     </div>
 
                     <div class="pg-order-timeline-card">
-
-                        <span class="pg-order-step-label">
-                            STEP 02
-                        </span>
-
-                        <h3>
-                            Select Your Product
-                        </h3>
-
-                        <p>
-                            Choose the available variant and quantity,
-                            then click <strong>Add to Cart</strong>.
-                        </p>
-
+                        <span class="pg-order-step-label">STEP 02</span>
+                        <h3>Tap Order on WhatsApp</h3>
+                        <p>WhatsApp opens with the product name, price and link already filled in. Press send.</p>
                     </div>
-
                 </div>
 
-
-                {{-- STEP 03 --}}
                 <div class="pg-order-timeline-item">
-
                     <div class="pg-order-timeline-marker">
                         <span>03</span>
-                        <i class="bi bi-cart-check"></i>
-                    </div>
-
-                    <div class="pg-order-timeline-card">
-
-                        <span class="pg-order-step-label">
-                            STEP 03
-                        </span>
-
-                        <h3>
-                            Review Your Cart
-                        </h3>
-
-                        <p>
-                            Check your selected products, quantities,
-                            prices and available offers before checkout.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                {{-- STEP 04 --}}
-                <div class="pg-order-timeline-item">
-
-                    <div class="pg-order-timeline-marker">
-                        <span>04</span>
                         <i class="bi bi-geo-alt"></i>
                     </div>
 
                     <div class="pg-order-timeline-card">
-
-                        <span class="pg-order-step-label">
-                            STEP 04
-                        </span>
-
-                        <h3>
-                            Complete Checkout
-                        </h3>
-
-                        <p>
-                            Enter your name, mobile number and complete
-                            shipping address.
-                        </p>
-
+                        <span class="pg-order-step-label">STEP 03</span>
+                        <h3>Share Your Address</h3>
+                        <p>Tell us the quantity, your name and your full delivery address with PIN code.</p>
                     </div>
-
                 </div>
 
-
-                {{-- STEP 05 --}}
                 <div class="pg-order-timeline-item">
+                    <div class="pg-order-timeline-marker">
+                        <span>04</span>
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
 
+                    <div class="pg-order-timeline-card">
+                        <span class="pg-order-step-label">STEP 04</span>
+                        <h3>Confirm Your Order</h3>
+                        <p>We confirm availability, the total amount, payment options and delivery in the chat.</p>
+                    </div>
+                </div>
+
+                <div class="pg-order-timeline-item">
                     <div class="pg-order-timeline-marker">
                         <span>05</span>
-                        <i class="bi bi-credit-card"></i>
-                    </div>
-
-                    <div class="pg-order-timeline-card">
-
-                        <span class="pg-order-step-label">
-                            STEP 05
-                        </span>
-
-                        <h3>
-                            Choose Payment
-                        </h3>
-
-                        <p>
-                            Pay securely through Razorpay or select COD
-                            when it is available for your order.
-                        </p>
-
-                        <div class="pg-order-payment-note">
-
-                            <div>
-                                <i class="bi bi-shield-lock"></i>
-
-                                <span>
-                                    Online Payment
-                                </span>
-                            </div>
-
-                            <div>
-                                <i class="bi bi-cash-stack"></i>
-
-                                <span>
-                                    COD Available on Eligible Orders
-                                </span>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                {{-- STEP 06 --}}
-                <div class="pg-order-timeline-item">
-
-                    <div class="pg-order-timeline-marker">
-                        <span>06</span>
-                        <i class="bi bi-check2-circle"></i>
-                    </div>
-
-                    <div class="pg-order-timeline-card">
-
-                        <span class="pg-order-step-label">
-                            STEP 06
-                        </span>
-
-                        <h3>
-                            Order Confirmed
-                        </h3>
-
-                        <p>
-                            After successful payment and order placement,
-                            your order number and confirmation will be provided.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                {{-- STEP 07 --}}
-                <div class="pg-order-timeline-item">
-
-                    <div class="pg-order-timeline-marker">
-                        <span>07</span>
                         <i class="bi bi-box-seam"></i>
                     </div>
 
                     <div class="pg-order-timeline-card">
-
-                        <span class="pg-order-step-label">
-                            STEP 07
-                        </span>
-
-                        <h3>
-                            Get Your Order
-                        </h3>
-
-                        <p>
-                            Your order will be processed, shipped and delivered
-                            to the address provided during checkout.
-                        </p>
-
+                        <span class="pg-order-step-label">STEP 05</span>
+                        <h3>Get Your Order</h3>
+                        <p>Your order is packed and shipped to the address you shared.</p>
                     </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    {{-- COD INFORMATION --}}
-    <section class="pg-order-cod">
-
-        <div class="container">
-
-            <div class="pg-order-cod-box">
-
-                <div class="pg-order-cod-icon">
-                    <i class="bi bi-cash-stack"></i>
-                </div>
-
-                <div class="pg-order-cod-content">
-
-                    <span>
-                        CASH ON DELIVERY
-                    </span>
-
-                    <h3>
-                        COD available on eligible orders
-                    </h3>
-
-                    <p>
-                        For eligible COD orders, an advance payment may
-                        be required at checkout. The remaining amount is
-                        payable at the time of delivery.
-                    </p>
-
-                    <small>
-                        The applicable advance and remaining COD amount
-                        are displayed during checkout before payment.
-                    </small>
-
                 </div>
 
             </div>

@@ -57,7 +57,6 @@
 
     {{-- Header --}}
     @include('frontend.partials.header')
-      @include('frontend.partials.product-enquiry-modal')
 
 
     {{-- Main Content --}}
@@ -126,60 +125,6 @@
       @endif
 
     @stack('scripts')
-
-      @if(auth()->check() && auth()->user()->google_id && blank(auth()->user()->mobile))
-            <script>
-                  document.addEventListener('DOMContentLoaded', function () {
-                        Swal.fire({
-                              customClass: {
-                                    popup: 'pg-phone-popup'
-                              },
-                              title: 'Add your phone number',
-                              text: 'Please add your phone number to continue using Purusham Gold.',
-                              input: 'tel',
-                              inputLabel: 'Phone number',
-                              inputPlaceholder: 'Enter your phone number',
-                              inputAttributes: {
-                                    maxlength: 20,
-                                    autocomplete: 'tel'
-                              },
-                              showCancelButton: false,
-                              allowOutsideClick: false,
-                              allowEscapeKey: false,
-                              confirmButtonText: 'Update & Continue',
-                              confirmButtonColor: '#d4a43c',
-                              inputValidator: function (value) {
-                                    if (!value || !/^[0-9+()\-\s]{7,20}$/.test(value)) {
-                                          return 'Please enter a valid phone number.';
-                                    }
-                              },
-                              preConfirm: function (mobile) {
-                                    return fetch('{{ route('account.mobile.update') }}', {
-                                          method: 'POST',
-                                          headers: {
-                                                'Content-Type': 'application/json',
-                                                'Accept': 'application/json',
-                                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-                                          },
-                                          body: JSON.stringify({ mobile: mobile })
-                                    }).then(function (response) {
-                                          if (!response.ok) {
-                                                throw new Error('Unable to update phone number.');
-                                          }
-
-                                          return response.json();
-                                    }).catch(function (error) {
-                                          Swal.showValidationMessage(error.message);
-                                    });
-                              }
-                        }).then(function (result) {
-                              if (result.isConfirmed) {
-                                    window.location.reload();
-                              }
-                        });
-                  });
-            </script>
-      @endif
 
 </body>
 

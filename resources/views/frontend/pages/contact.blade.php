@@ -102,10 +102,10 @@
                                 </span>
 
                                 <strong>
-                                    <a href="https://wa.me/918976453212"
+                                    <a href="{{ \App\Support\WhatsAppOrder::url() }}"
                                         target="_blank"
                                         rel="noopener noreferrer">
-                                            +91 89764 53212
+                                            {{ \App\Support\WhatsAppOrder::displayNumber() }}
                                     </a>
                                 </strong>
 

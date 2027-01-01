@@ -133,7 +133,7 @@
                     <i class="bi bi-star-fill"></i>
                     <div>
                         <strong>Herbal Blend</strong>
-                        <span>12 powerful herbs</span>
+                        <span>Ingredients listed on the label</span>
                     </div>
                 </div>
 
@@ -146,10 +146,10 @@
                 </div>
 
                 <div class="product-assurance-card">
-                    <i class="bi bi-shield-lock"></i>
+                    <i class="bi bi-whatsapp"></i>
                     <div>
-                        <strong>Secure Checkout</strong>
-                        <span>Safe online payments</span>
+                        <strong>WhatsApp Ordering</strong>
+                        <span>Chat with us directly</span>
                     </div>
                 </div>
 
@@ -157,7 +157,7 @@
                     <i class="bi bi-truck"></i>
                     <div>
                         <strong>Reliable Delivery</strong>
-                        <span>Order tracking available</span>
+                        <span>Delivered to your address</span>
                     </div>
                 </div>
 
@@ -207,81 +207,60 @@
                 <div class="productBenefits d-flex flex-wrap align-items-center gap-3 my-3">
                     <div class="product-benefit d-flex align-items-center gap-2">
                         <i class="bi bi-check-circle-fill"></i>
-                        <span>Boosts Stamina &amp; Vitality</span>
+                        <span>Supports Stamina &amp; Vitality</span>
                     </div>
 
                     <div class="product-benefit d-flex align-items-center gap-2">
                         <i class="bi bi-check-circle-fill"></i>
-                        <span>Clinically Tested Ingredients</span>
+                        <span>Made for Daily Use</span>
                     </div>
 
                     <div class="product-benefit d-flex align-items-center gap-2">
                         <i class="bi bi-check-circle-fill"></i>
-                        <span>Zero Side Effects</span>
+                        <span>Easy WhatsApp Ordering</span>
                     </div>
                 </div>
 
 
+                @php
+                    $firstVariant = $product->variants->first();
+                    $firstPrice = (float) ($firstVariant?->price ?? 0);
+                    $firstSellingPrice = $firstVariant ? \App\Support\WhatsAppOrder::price($firstVariant) : 0;
+                @endphp
+
                 {{-- Variant Selection --}}
-                @unless($product->enquiry_only)
+                @if($product->variants->count() > 1)
                 <div class="mt-54">
 
                     <label class="form-label fw-bold">
-                        Select Weight
+                        Select Pack
                     </label>
 
-                    <div
-                        id="variantOptions"
-                        class="d-flex flex-wrap gap-2"
-                    >
+                    <div id="variantOptions" class="d-flex flex-wrap gap-2">
 
-                        @foreach($product->variants as $index => $variant)
-
-                            @php
-                                $variantPrice = $variant->sale_price !== null
-                                    ? $variant->sale_price
-                                    : $variant->price;
-                            @endphp
-
+                        @foreach($product->variants as $variant)
                             <button type="button"
-                                class="variant-btn"
-                                data-variant-id="{{ $variant->id }}"
-                                data-price="{{ $variant->sale_price ?? $variant->price }}"
+                                class="variant-btn {{ $loop->first ? 'active' : '' }}"
+                                data-price="{{ \App\Support\WhatsAppOrder::price($variant) }}"
                                 data-original-price="{{ $variant->price }}"
-                                data-stock="{{ $variant->stock }}"
-                                data-cod="{{ $variant->cod_available ? 1 : 0 }}"
-                                data-advance="{{ $variant->cod_advance_amount ?? 0 }}">
-
-                            {{ $variant->weight }}
-
-                        </button>
-
+                                data-whatsapp-url="{{ \App\Support\WhatsAppOrder::productUrl($product, $variant) }}">
+                                {{ $variant->weight }}
+                            </button>
                         @endforeach
 
                     </div>
 
                 </div>
-                @endunless
+                @endif
 
 
                 {{-- Price --}}
                 <div class="mt-54">
 
-                    @php
-                        $firstVariant = $product->variants->first();
-                        $firstPrice = $firstVariant?->price ?? 0;
-                        $firstSalePrice = $firstVariant?->sale_price;
-                        $firstSellingPrice = $firstSalePrice !== null
-                            && (float) $firstSalePrice > 0
-                            && (float) $firstSalePrice < (float) $firstPrice
-                            ? $firstSalePrice
-                            : $firstPrice;
-                    @endphp
-
                     <span
                         class="text-decoration-line-through product-detail-price text-muted opacity-50 me-2 fs-3 fw-medium"
                         id="productOriginalPrice"
-                        @if((float) $firstSellingPrice >= (float) $firstPrice) style="display:none" @endif
+                        @if($firstSellingPrice >= $firstPrice) style="display:none" @endif
                     >₹{{ number_format($firstPrice, 2) }}</span>
                     <span class="product-detail-price" id="productPrice">₹{{ number_format($firstSellingPrice, 2) }}</span>
                     <p>MRP incl. of all taxes</p>
@@ -289,149 +268,17 @@
                 </div>
 
 
-                <!-- Stock -->
-                <!-- <div
-                    id="stockMessage"
-                    class="mt-2"
-                >
-
-                    @if($firstVariant && $firstVariant->stock > 0)
-
-                        <span class="text-success">
-                            In Stock
-                        </span>
-
-                    @else
-
-                        <span class="text-danger">
-                            Out of Stock
-                        </span>
-
-                    @endif
-
-                </div> -->
-
-
-                {{-- Quantity --}}
-                <div class="d-flex gap-3 mt-4">
-                    @unless($product->enquiry_only)
-                    <div class="qty">
-                        <label class="form-label fw-bold">
-                            Quantity
-                        </label>
-
-                        <div class="quantity-control">
-
-                            <button
-                                type="button"
-                                id="qtyMinus"
-                            >
-                                −
-                            </button>
-
-                            <input
-                                type="number"
-                                id="productQuantity"
-                                value="1"
-                                min="1"
-                                max="{{ $firstVariant->stock ?? 0 }}"
-                            >
-
-                            <button
-                                type="button"
-                                id="qtyPlus"
-                            >
-                                +
-                            </button>
-                        </div>
-                    </div>
-                    @endunless
-                    <div class="cartToAdd flex-grow-1">
-                        @if($product->enquiry_only)
-
-                            <button
-                                type="button"
-                                class="btn btn-gold btn-lg w-100 product-enquiry-trigger"
-                                data-product-id="{{ $product->id }}"
-                                data-product-name="{{ $product->name }}"
-                            >
-                                <i class="bi bi-chat-square-text"></i>
-                                Enquire Now
-                            </button>
-
-                        @elseif($product->status === 'coming_soon')
-
-                            <button
-                                type="button"
-                                class="btn btn-outline-gold btn-lg w-100"
-                                disabled
-                            >
-                                <i class="bi bi-clock"></i>
-                                Coming Soon
-                            </button>
-
-                            <div class="coming-soon-message mt-3">
-                                This product will be available shortly.
-                            </div>
-
-                        @else
-
-                            <button
-                                type="button"
-                                id="addToCartBtn"
-                                class="btn btn-gold btn-lg w-100"
-                                data-product-id="{{ $product->id }}"
-                            >
-                                <i class="bi bi-cart-plus"></i>
-                                Add to Cart
-                            </button>
-
-                        @endif
-                    </div>
-                </div>
-
-                @if($product->enquiry_only)
-                    <div class="mt-2">
-                        <button
-                            type="button"
-                            class="btn btn-outline-gold w-100 product-enquiry-trigger"
-                            data-product-id="{{ $product->id }}"
-                            data-product-name="{{ $product->name }}"
-                        >
-                            <i class="bi bi-envelope"></i> Send Enquiry
-                        </button>
-                    </div>
-                @else
-                    <div class="mt-2">
-                        <button type="button" id="buyNowBtn" class="btn btn-gold w-100" style="background:#d4af37!important;color:#050505 !important" data-product-id="{{ $product->id }}">
-                            <i class="bi bi-lightning-charge"></i> Buy Now
-                        </button>
-                    </div>
-                @endif
-
-                <div class="my-4">
-                    <div class="product-delivery-check-heading">
-                        <i class="bi bi-truck"></i>
-                        <strong>Check delivery availability</strong>
-                    </div>
-                    <div class="input-group mt-2">
-                        <input
-                            type="text"
-                            id="productDeliveryPincode"
-                            class="form-control"
-                            inputmode="numeric"
-                            maxlength="6"
-                            pattern="[1-9][0-9]{5}"
-                            placeholder="Enter 6-digit pincode"
-                            value="{{ $defaultAddress?->pincode }}"
-                        >
-                        <button type="button" id="checkProductDeliveryBtn" class="btn btn-outline-light">
-                            Check
-                        </button>
-                    </div>
-                    <div id="productDeliveryMessage" class="small mt-2" aria-live="polite"></div>
-                    @if($defaultAddress)
-                        <div class="small text-muted mt-1">Using your saved address pincode.</div>
+                {{-- Order --}}
+                <div class="mt-4">
+                    @include('frontend.partials.whatsapp-button', [
+                        'product' => $product,
+                        'variant' => $firstVariant,
+                        'class' => 'btn-lg w-100 js-whatsapp-order',
+                    ])
+                    @if($product->status !== 'coming_soon')
+                        <p class="whatsapp-order-note">
+                            WhatsApp will open with your product details filled in. Just press send.
+                        </p>
                     @endif
                 </div>
 
@@ -980,44 +827,16 @@
 
             <div class="sticky-product-details">
                 <strong>{{ $product->name }}</strong>
-                <span class="sticky-product-rating" aria-label="Rated {{ number_format($averageRating, 1) }} out of 5">
-                    <span aria-hidden="true">★</span>
-                    {{ number_format($averageRating, 1) }} ({{ $approvedReviewsCount }} reviews)
-                </span>
                 <span id="stickyProductPrice" class="sticky-product-price">₹{{ number_format($firstSellingPrice, 2) }}</span>
             </div>
         </div>
 
         <div class="sticky-purchase-controls">
-            @unless($product->enquiry_only)
-            <div class="sticky-quantity-control" aria-label="Quantity">
-                <button type="button" id="stickyQtyMinus" aria-label="Decrease quantity">−</button>
-                <input type="number" id="stickyProductQuantity" value="1" min="1" max="{{ $firstVariant->stock ?? 0 }}" aria-label="Product quantity">
-                <button type="button" id="stickyQtyPlus" aria-label="Increase quantity">+</button>
-            </div>
-            @endunless
-
-            @if($product->enquiry_only)
-                <button
-                    type="button"
-                    class="btn btn-gold sticky-cart-button product-enquiry-trigger"
-                    data-product-id="{{ $product->id }}"
-                    data-product-name="{{ $product->name }}"
-                >
-                    <i class="bi bi-chat-square-text"></i>
-                    Enquire Now
-                </button>
-            @elseif($product->status === 'coming_soon')
-                <button type="button" class="btn btn-outline-gold sticky-cart-button" disabled>
-                    <i class="bi bi-clock"></i>
-                    Coming Soon
-                </button>
-            @else
-                <button type="button" id="stickyBuyNowBtn" class="btn btn-gold sticky-cart-button">
-                    <i class="bi bi-lightning-charge-fill"></i>
-                    <span>Buy Now</span>
-                </button>
-            @endif
+            @include('frontend.partials.whatsapp-button', [
+                'product' => $product,
+                'variant' => $firstVariant,
+                'class' => 'sticky-cart-button js-whatsapp-order',
+            ])
         </div>
     </div>
 </div>
@@ -1170,7 +989,7 @@ body.product-media-is-open {
 .product-image-carousel .product-detail-image {
     height: 410px;
     padding: 14px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .product-detail-image-badge {
@@ -1749,25 +1568,7 @@ body.product-media-is-open {
 
 $(document).ready(function () {
 
-    let selectedVariant = null;
-    let productDeliveryRequest = null;
-
     const stickyAddToCart = $('#stickyAddToCart');
-    const stickyQuantity = $('#stickyProductQuantity');
-    const productQuantity = $('#productQuantity');
-
-    function syncQuantity(source, target) {
-        const max = parseInt(source.attr('max')) || 0;
-        let quantity = parseInt(source.val()) || 1;
-
-        quantity = Math.max(1, quantity);
-        if (max > 0) {
-            quantity = Math.min(quantity, max);
-        }
-
-        source.val(quantity);
-        target.val(quantity);
-    }
 
     function updateStickyCartVisibility() {
         if (!stickyAddToCart.length) {
@@ -1786,494 +1587,24 @@ $(document).ready(function () {
     $(window).on('scroll resize', updateStickyCartVisibility);
     updateStickyCartVisibility();
 
-    $('#stickyQtyMinus').on('click', function () {
-        stickyQuantity.val((parseInt(stickyQuantity.val()) || 1) - 1).trigger('input');
+    // Selected pack updates the price and the WhatsApp message
+    const formatPrice = value => '₹' + Number(value).toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
     });
 
-    $('#stickyQtyPlus').on('click', function () {
-        stickyQuantity.val((parseInt(stickyQuantity.val()) || 1) + 1).trigger('input');
-    });
-
-    stickyQuantity.on('input', function () {
-        syncQuantity(stickyQuantity, productQuantity);
-    });
-
-    productQuantity.on('input', function () {
-        syncQuantity(productQuantity, stickyQuantity);
-    });
-
-    $('#stickyBuyNowBtn').on('click', function () {
-        syncQuantity(stickyQuantity, productQuantity);
-        $('#buyNowBtn').trigger('click');
-    });
-
-    function checkProductDelivery() {
-        const pincode = $('#productDeliveryPincode').val();
-        const message = $('#productDeliveryMessage');
-        const button = $('#checkProductDeliveryBtn');
-
-        message.removeClass('text-success text-danger text-warning').empty();
-
-        if (!/^[1-9][0-9]{5}$/.test(pincode)) {
-            message.addClass('text-danger').text('Enter a valid 6-digit pincode.');
-            return;
-        }
-
-        if (productDeliveryRequest) {
-            productDeliveryRequest.abort();
-        }
-
-        button.prop('disabled', true).text('Checking...');
-        message.addClass('text-warning').text('Checking delivery availability...');
-
-        productDeliveryRequest = $.ajax({
-            url: "{{ route('delivery.check') }}",
-            type: 'POST',
-            data: {
-                _token: "{{ csrf_token() }}",
-                pincode: pincode,
-                cod: 0
-            }
-        }).done(function (response) {
-            const courier = response.couriers?.[0];
-            const courierText = courier?.name ? ` Courier: ${courier.name}.` : '';
-
-            if (response.success && response.serviceable) {
-                message.removeClass('text-warning text-danger').addClass('text-success')
-                    .text('Delivery available for this pincode.' + courierText);
-                return;
-            }
-
-            message.removeClass('text-warning text-success').addClass('text-danger')
-                .text('Delivery is not available for this pincode.');
-        }).fail(function (xhr) {
-            if (xhr.statusText === 'abort') return;
-            message.removeClass('text-warning text-success').addClass('text-danger')
-                .text(xhr.responseJSON?.message || 'Delivery check is unavailable right now.');
-        }).always(function () {
-            button.prop('disabled', false).text('Check');
-        });
-    }
-
-    $('#productDeliveryPincode').on('input', function () {
-        this.value = this.value.replace(/\D/g, '').slice(0, 6);
-        $('#productDeliveryMessage').removeClass('text-success text-danger text-warning').empty();
-    });
-
-    $('#checkProductDeliveryBtn').on('click', checkProductDelivery);
-
-    @if($defaultAddress?->pincode)
-        checkProductDelivery();
-    @endif
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Select Variant
-    |--------------------------------------------------------------------------
-    */
-
-    $(document).on('click', '.variant-btn', function () {
+    $('.variant-btn').on('click', function () {
+        const variant = $(this);
+        const price = parseFloat(variant.data('price')) || 0;
+        const originalPrice = parseFloat(variant.data('original-price')) || price;
 
         $('.variant-btn').removeClass('active');
+        variant.addClass('active');
 
-        $(this).addClass('active');
-
-        selectedVariant = $(this);
-
-        updateVariantData();
+        $('#productPrice, #stickyProductPrice').text(formatPrice(price));
+        $('#productOriginalPrice').text(formatPrice(originalPrice)).toggle(originalPrice > price);
+        $('a.js-whatsapp-order').attr('href', variant.data('whatsapp-url'));
     });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Update Variant Data
-    |--------------------------------------------------------------------------
-    */
-
-    function updateVariantData() {
-
-        if (!selectedVariant || !selectedVariant.length) {
-            return;
-        }
-
-
-        const price =
-            parseFloat(selectedVariant.data('price')) || 0;
-
-        const stock =
-            parseInt(selectedVariant.data('stock')) || 0;
-
-        const cod =
-            parseInt(selectedVariant.data('cod')) === 1;
-
-        const advance =
-            parseFloat(selectedVariant.data('advance')) || 0;
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Price
-        |--------------------------------------------------------------------------
-        */
-
-        $('#productPrice').text(
-            '₹' + price.toLocaleString('en-IN', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            })
-        );
-
-        $('#stickyProductPrice').text(
-            '₹' + price.toLocaleString('en-IN', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            })
-        );
-
-        const originalPrice =
-            parseFloat(selectedVariant.data('original-price')) || price;
-
-        $('#productOriginalPrice')
-            .text('₹' + originalPrice.toLocaleString('en-IN', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }))
-            .toggle(originalPrice > price);
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Quantity
-        |--------------------------------------------------------------------------
-        */
-
-        $('#productQuantity')
-            .attr('max', stock)
-            .val(1);
-
-        $('#stickyProductQuantity')
-            .attr('max', stock)
-            .val(1);
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Stock
-        |--------------------------------------------------------------------------
-        */
-
-        if (stock > 0) {
-
-            $('#stockMessage').html(`
-                <span class="text-success">
-                    In Stock (${stock} available)
-                </span>
-            `);
-
-            $('#addToCartBtn')
-                .prop('disabled', false);
-
-        } else {
-
-            $('#stockMessage').html(`
-                <span class="text-danger">
-                    Out of Stock
-                </span>
-            `);
-
-            $('#addToCartBtn')
-                .prop('disabled', true);
-        }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | COD
-        |--------------------------------------------------------------------------
-        */
-
-        if (cod) {
-
-            let codText = 'Cash on Delivery available';
-
-            if (advance > 0) {
-
-                codText +=
-                    ' with ₹' +
-                    advance.toLocaleString('en-IN') +
-                    ' advance payment.';
-            }
-
-            $('#codInfo').html(
-                '<i class="bi bi-truck"></i> ' +
-                codText
-            );
-
-        } else {
-
-            $('#codInfo').html(
-                '<i class="bi bi-credit-card"></i> ' +
-                'Online payment required for this variant.'
-            );
-        }
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Quantity Minus
-    |--------------------------------------------------------------------------
-    */
-
-    $('#qtyMinus').on('click', function () {
-
-        const input = $('#productQuantity');
-
-        let quantity =
-            parseInt(input.val()) || 1;
-
-        if (quantity > 1) {
-
-            input.val(quantity - 1);
-        }
-    });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Quantity Plus
-    |--------------------------------------------------------------------------
-    */
-
-    $('#qtyPlus').on('click', function () {
-
-        const input = $('#productQuantity');
-
-        let quantity =
-            parseInt(input.val()) || 1;
-
-        const max =
-            parseInt(input.attr('max')) || 0;
-
-        if (max > 0 && quantity < max) {
-
-            input.val(quantity + 1);
-        }
-    });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Quantity Manual Input
-    |--------------------------------------------------------------------------
-    */
-
-    $('#productQuantity').on('input', function () {
-
-        let quantity =
-            parseInt($(this).val()) || 1;
-
-        const max =
-            parseInt($(this).attr('max')) || 0;
-
-
-        if (quantity < 1) {
-            quantity = 1;
-        }
-
-        if (max > 0 && quantity > max) {
-            quantity = max;
-        }
-
-        $(this).val(quantity);
-    });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Add To Cart
-    |--------------------------------------------------------------------------
-    */
-
-    $('#addToCartBtn').on('click', function () {
-
-        const button = $(this);
-
-
-        if (!selectedVariant || !selectedVariant.length) {
-
-            showToast(
-                'error',
-                'Please select a product variant.'
-            );
-
-            return;
-        }
-
-
-        const productId =
-            button.data('product-id');
-
-        const variantId =
-            selectedVariant.data('variant-id');
-
-        const quantity =
-            parseInt(
-                $('#productQuantity').val()
-            ) || 1;
-
-        const stock =
-            parseInt(
-                selectedVariant.data('stock')
-            ) || 0;
-
-
-        if (!variantId) {
-
-            showToast(
-                'error',
-                'Invalid product variant.'
-            );
-
-            return;
-        }
-
-
-        if (stock <= 0) {
-
-            showToast(
-                'error',
-                'This variant is out of stock.'
-            );
-
-            return;
-        }
-
-
-        if (quantity > stock) {
-
-            showToast(
-                'error',
-                'Requested quantity is not available.'
-            );
-
-            return;
-        }
-
-
-        $.ajax({
-
-            url: "{{ route('cart.add') }}",
-
-            type: "POST",
-
-            data: {
-
-                _token:
-                    $('meta[name="csrf-token"]').attr('content'),
-
-                product_id:
-                    productId,
-
-                variant_id:
-                    variantId,
-
-                quantity:
-                    quantity
-            },
-
-
-            beforeSend: function () {
-
-                button
-                    .prop('disabled', true)
-                    .html(
-                        '<span class="spinner-border spinner-border-sm me-1"></span> Adding...'
-                    );
-            },
-
-
-            success: function (response) {
-
-                if (!response.success) {
-
-                    showToast(
-                        'error',
-                        response.message ||
-                        'Unable to add product.'
-                    );
-
-                    return;
-                }
-
-
-                showToast(
-                    'success',
-                    response.message
-                );
-
-                if (
-                    typeof response.cart_count !== 'undefined'
-                ) {
-
-                    $('.cart-count')
-                        .text(response.cart_count)
-                        .toggle(response.cart_count > 0);
-                }
-
-                    window.location.href = "{{ route('cart.index') }}";
-            },
-
-
-            error: function (xhr) {
-
-                if (xhr.status === 401) {
-
-                    window.location.href = "{{ route('login') }}";
-
-                    return;
-                }
-
-                let message =
-                    'Unable to add product to cart.';
-
-
-                if (xhr.responseJSON?.errors) {
-
-                    message =
-                        Object
-                            .values(xhr.responseJSON.errors)
-                            .flat()
-                            .join('<br>');
-
-                } else if (xhr.responseJSON?.message) {
-
-                    message =
-                        xhr.responseJSON.message;
-                }
-
-
-                showToast(
-                    'error',
-                    message
-                );
-            },
-
-
-            complete: function () {
-
-                button
-                    .prop('disabled', false)
-                    .html(
-                        '<i class="bi bi-cart-plus"></i> Add to Cart'
-                    );
-            }
-
-        });
-
-    });
-
 
     /*
     |--------------------------------------------------------------------------
@@ -2304,138 +1635,6 @@ $(document).ready(function () {
 
     $('#productVideoCarousel .carousel-item.active video').each(function () {
         this.play().catch(function () {});
-    });
-
-    $('#reviewMedia').on('change', function () {
-        const file = this.files[0];
-        const label = $('#reviewMediaName');
-
-        if (!file) {
-            label.text('JPG, PNG, WebP up to 1 MB or video up to 15 MB');
-            return;
-        }
-
-        label.text(file.name);
-        $('.review-upload-zone > i')
-            .removeClass('bi-cloud-arrow-up')
-            .addClass(file.type.startsWith('video/') ? 'bi-film' : 'bi-image');
-    });
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Initial Variant
-    |--------------------------------------------------------------------------
-    */
-
-    const firstVariant =
-        $('#variantOptions .variant-btn').first();
-
-
-    if (firstVariant.length) {
-
-        firstVariant.trigger('click');
-
-    }
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Review Form
-    |--------------------------------------------------------------------------
-    */
-
-    $(document).on('submit', '#reviewForm', function (e) {
-
-        e.preventDefault();
-
-
-        const form = $(this);
-
-        const button =
-            form.find('button[type="submit"]');
-
-        const media = form.find('input[name="media"]')[0]?.files[0];
-
-        if (media) {
-            const maxSize = media.type.startsWith('video/')
-                ? 15 * 1024 * 1024
-                : 1 * 1024 * 1024;
-
-            if (media.size > maxSize) {
-                showToast('error', media.type.startsWith('video/')
-                    ? 'Video must be 15 MB or smaller.'
-                    : 'Image must be 1 MB or smaller.');
-                return;
-            }
-        }
-
-
-        button.prop('disabled', true);
-
-
-        $.ajax({
-
-            url:
-                "{{ route('products.reviews.store', $product) }}",
-
-            type: "POST",
-
-            data: new FormData(form[0]),
-
-            processData: false,
-
-            contentType: false,
-
-
-            success: function (response) {
-
-                if (response.success) {
-
-                    toastr.success(
-                        response.message
-                    );
-
-                    form[0].reset();
-                }
-            },
-
-
-            error: function (xhr) {
-
-                if (
-                    xhr.status === 422 &&
-                    xhr.responseJSON?.errors
-                ) {
-
-                    $.each(
-                        xhr.responseJSON.errors,
-                        function (field, messages) {
-
-                            toastr.error(messages[0]);
-                        }
-                    );
-
-                } else {
-
-                    toastr.error(
-                        xhr.responseJSON?.message ||
-                        'Unable to submit review.'
-                    );
-                }
-            },
-
-
-            complete: function () {
-
-                button.prop(
-                    'disabled',
-                    false
-                );
-            }
-
-        });
-
     });
 
     const similarProductsTrack = document.getElementById('similarProductsTrack');
@@ -2488,57 +1687,6 @@ $(document).ready(function () {
 
         startSimilarProductsSlider();
     }
-
-    $('#buyNowBtn').on('click', function () {
-
-        const button = $(this);
-
-        if (!selectedVariant || !selectedVariant.length) {
-            showToast('error', 'Please select a product variant.');
-            return;
-        }
-
-        const variantId = selectedVariant.data('variant-id');
-        const quantity = parseInt($('#productQuantity').val()) || 1;
-        const stock = parseInt(selectedVariant.data('stock')) || 0;
-
-        if (!variantId || stock <= 0 || quantity > stock) {
-            showToast('error', 'Requested quantity is not available.');
-            return;
-        }
-
-        $.ajax({
-            url: "{{ route('cart.buy-now') }}",
-            type: 'POST',
-            data: {
-                _token: $('meta[name="csrf-token"]').attr('content'),
-                product_id: button.data('product-id'),
-                variant_id: variantId,
-                quantity: quantity
-            },
-            beforeSend: function () {
-                button.prop('disabled', true).html(
-                    '<span class="spinner-border spinner-border-sm me-1"></span> Processing...'
-                );
-            },
-            success: function (response) {
-                if (response.success && response.redirect) {
-                    window.location.href = response.redirect;
-                    return;
-                }
-
-                showToast('error', response.message || 'Unable to continue to checkout.');
-            },
-            error: function (xhr) {
-                showToast('error', xhr.responseJSON?.message || 'Unable to continue to checkout.');
-            },
-            complete: function () {
-                button.prop('disabled', false).html(
-                    '<i class="bi bi-lightning-charge"></i> Buy Now'
-                );
-            }
-        });
-    });
 
     const productMediaViewer = document.getElementById('productMediaViewer');
     const productMediaContent = document.getElementById('productMediaViewerContent');

@@ -132,14 +132,14 @@
             <p>
                 The final amount payable, including applicable discounts,
                 shipping charges, taxes or other applicable charges, will
-                be displayed during checkout before the order is placed.
+                be shared with you on WhatsApp before the order is confirmed.
             </p>
 
 
             <h2>6. Account Information</h2>
 
             <p>
-                If you create an account, you are responsible for keeping
+                If you have an existing account with us, you are responsible for keeping
                 your login information secure and for ensuring that the
                 information associated with your account remains accurate
                 and up to date.
@@ -154,8 +154,8 @@
             <h2>7. Orders</h2>
 
             <p>
-                An order is placed when you successfully complete the
-                checkout process and the order is accepted by our system.
+                Orders are placed through WhatsApp. An order is placed when we
+                confirm it to you in the WhatsApp chat.
             </p>
 
             <p>
@@ -181,8 +181,7 @@
             </p>
 
             <p>
-                Online payments are processed through the payment gateway
-                available during checkout. Payment transactions may also
+                Payment options are shared with you when your order is confirmed. Payment transactions may also
                 be subject to the terms and policies of the applicable
                 payment service provider.
             </p>
@@ -222,8 +221,8 @@
             <h2>10. Shipping and Delivery</h2>
 
             <p>
-                Orders are shipped to the address provided by the customer
-                during checkout.
+                Orders are shipped to the address provided by the customer when
+                placing the order.
             </p>
 
             <p>

@@ -10,11 +10,11 @@
 
                 <div class="pg-footer-trust-card">
                     <div class="pg-footer-trust-icon">
-                        <i class="bi bi-shield-lock"></i>
+                        <i class="bi bi-whatsapp"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>SECURE CHECKOUT</strong>
-                        <span>Safe &amp; secure payments</span>
+                        <strong>ORDER ON WHATSAPP</strong>
+                        <span>Quick and simple ordering</span>
                     </div>
                 </div>
 
@@ -34,7 +34,7 @@
                     </div>
                     <div class="pg-footer-trust-text">
                         <strong>RELIABLE DELIVERY</strong>
-                        <span>Track your order easily</span>
+                        <span>Delivered to your address</span>
                     </div>
                 </div>
 
@@ -55,11 +55,11 @@
 
                 <div class="pg-footer-trust-card">
                     <div class="pg-footer-trust-icon">
-                        <i class="bi bi-shield-lock"></i>
+                        <i class="bi bi-whatsapp"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>SECURE CHECKOUT</strong>
-                        <span>Safe &amp; secure payments</span>
+                        <strong>ORDER ON WHATSAPP</strong>
+                        <span>Quick and simple ordering</span>
                     </div>
                 </div>
 
@@ -79,7 +79,7 @@
                     </div>
                     <div class="pg-footer-trust-text">
                         <strong>RELIABLE DELIVERY</strong>
-                        <span>Track your order easily</span>
+                        <span>Delivered to your address</span>
                     </div>
                 </div>
 
@@ -129,8 +129,8 @@
                     </div>
 
                     <div>
-                        <i class="bi bi-shield-check"></i>
-                        <span>Secure<br>Checkout</span>
+                        <i class="bi bi-whatsapp"></i>
+                        <span>WhatsApp<br>Ordering</span>
                     </div>
 
                     <div>
@@ -177,11 +177,7 @@
 
                 <a href="{{ route('how-to-order') }}">How To Order</a>
 
-                @auth
-                    <a href="{{ route('account.orders') }}">My Orders</a>
-                @else
-                    <a href="{{ route('login') }}">Track Order</a>
-                @endauth
+                <a href="{{ \App\Support\WhatsAppOrder::url() }}" target="_blank" rel="noopener">Order on WhatsApp</a>
 
                 <a href="{{ route('products.index') }}">Shop Now</a>
 
@@ -207,18 +203,6 @@
                    rel="noopener noreferrer">
                     <strong>Elite Webs</strong>
                 </a>
-            </div>
-
-            <div class="pg-footer-social">
-
-                <a href="#" aria-label="Instagram">
-                    <i class="bi bi-instagram"></i>
-                </a>
-
-                <a href="#" aria-label="Facebook">
-                    <i class="bi bi-facebook"></i>
-                </a>
-
             </div>
 
         </div>

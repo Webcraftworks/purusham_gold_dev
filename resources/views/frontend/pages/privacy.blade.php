@@ -104,7 +104,7 @@
             <p>
                 Our website may use cookies, sessions and similar
                 technologies to maintain login sessions, remember
-                preferences, operate the shopping cart and improve the
+                preferences and improve the
                 functionality of the website.
             </p>
 
@@ -117,6 +117,8 @@
             <h2>5. Order and Delivery Information</h2>
 
             <p>
+                Orders are placed through WhatsApp, and the details you share in
+                the chat are also handled under WhatsApp's own privacy policy.
                 When you place an order, relevant customer and shipping
                 information may be shared with logistics, courier or
                 delivery partners to fulfil and deliver your order.

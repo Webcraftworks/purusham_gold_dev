@@ -38,9 +38,8 @@
             </p>
 
             <p>
-                Cancellation requests can be made through your account or
-                by contacting our customer support team with your order
-                number.
+                Cancellation requests can be made on WhatsApp or by contacting our
+                customer support team with your order details.
             </p>
 
             <p>

@@ -36,7 +36,7 @@ use App\Http\Controllers\Frontend\NewsletterController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::middleware('guest:web')->group(function () {
+Route::middleware('orders.whatsapp')->group(function () {
     Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('google.redirect');
     Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
     Route::view('/login', 'frontend.pages.login')->name('login');
@@ -51,7 +51,7 @@ Route::middleware('guest:web')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:web')->name('logout');
 
-Route::prefix('cart')->name('cart.')->group(function () {
+Route::middleware('orders.whatsapp')->prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
     Route::post('/add', [CartController::class, 'add'])->name('add');
         Route::post('/buy-now', [CartController::class, 'buyNow'])->name('buy-now');
@@ -78,14 +78,14 @@ Route::get('/verify/{code}', [FrontendProductController::class, 'verify'])->name
 Route::get('/products/data', [FrontendProductController::class, 'data'])->name('products.data');
 Route::get('/products/{product:slug}', [FrontendProductController::class, 'show'])->name('products.show');
 
-Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->middleware('auth:web')->name('products.reviews.store');
-Route::post('/delivery/check', [CheckoutController::class, 'checkDelivery'])->name('delivery.check');
+Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->middleware('orders.whatsapp')->name('products.reviews.store');
+Route::post('/delivery/check', [CheckoutController::class, 'checkDelivery'])->middleware('orders.whatsapp')->name('delivery.check');
 Route::post('/webhooks/shiprocket', [ShippingLabelController::class, 'webhook'])->name('webhooks.shiprocket');
 
 Route::get('/blogs', [FrontendBlogController::class, 'index'])->name('blogs.index');
 Route::get('/blogs/{blog:slug}', [FrontendBlogController::class, 'show'])->name('blogs.show');
 
-Route::prefix('checkout')->name('checkout.')->group(function () {
+Route::middleware('orders.whatsapp')->prefix('checkout')->name('checkout.')->group(function () {
     Route::get('/', [CheckoutController::class, 'index'])->name('index');
     Route::get('/summary', [CheckoutController::class, 'summary'])->name('summary');
     Route::post('/check-delivery', [CheckoutController::class, 'checkDelivery'])->name('check-delivery');
@@ -97,7 +97,7 @@ Route::prefix('checkout')->name('checkout.')->group(function () {
     Route::get('/thank-you/{orderNumber}', [CheckoutController::class, 'thankYou'])->name('thank-you');
 });
 
-Route::middleware('auth:web')->prefix('account')->name('account.')->group(function () {
+Route::middleware('orders.whatsapp')->prefix('account')->name('account.')->group(function () {
     Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
     Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
     Route::post('/profile/update', [AccountController::class, 'updateProfile'])->name('profile.update');
@@ -199,6 +199,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings/announcement', [SettingController::class, 'updateAnnouncement'])->name('settings.announcement.update');
+        Route::post('/settings/whatsapp', [SettingController::class, 'updateWhatsapp'])->name('settings.whatsapp.update');
         Route::post('/settings/notifications', [SettingController::class, 'updateNotifications'])->name('settings.notifications.update');
         Route::get('/seo', [SettingController::class, 'seo'])->name('seo.index');
         Route::post('/seo', [SettingController::class, 'updateSeo'])->name('seo.update');

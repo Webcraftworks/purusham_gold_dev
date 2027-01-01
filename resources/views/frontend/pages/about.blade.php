@@ -212,7 +212,7 @@
                         </h3>
 
                         <p>
-                            From product discovery and checkout to order
+                            From product discovery and WhatsApp ordering to order
                             updates and delivery, we keep the customer
                             experience at the centre.
                         </p>

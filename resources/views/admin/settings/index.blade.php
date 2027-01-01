@@ -6,7 +6,29 @@
 <div class="container-fluid">
     <div class="mb-4">
         <h2 class="mb-1">Settings</h2>
-        <p class="text-muted mb-0">Manage the announcement bar shown on the website.</p>
+        <p class="text-muted mb-0">Manage the WhatsApp order number and announcement bar.</p>
+    </div>
+
+    <div class="admin-card mb-4">
+        <form id="whatsappForm">
+            @csrf
+            <label for="whatsapp_number" class="form-label">WhatsApp Order Number</label>
+            <input
+                id="whatsapp_number"
+                name="whatsapp_number"
+                type="tel"
+                class="form-control"
+                value="{{ $whatsappNumber }}"
+                required
+            >
+            <small class="d-block text-muted mt-2">Every "Order on WhatsApp" button on the website opens a chat with this number.</small>
+
+            <div class="text-end mt-3">
+                <button type="submit" class="btn btn-gold" id="saveWhatsappBtn">
+                    <i class="bi bi-check2"></i> Save Number
+                </button>
+            </div>
+        </form>
     </div>
 
     <div class="admin-card">
@@ -18,7 +40,7 @@
                 name="announcement"
                 class="form-control"
                 rows="6"
-                placeholder="Free shipping on orders above Rs. 999&#10;Use coupon GOLD10 for 10% off"
+                placeholder="Free shipping on orders above Rs. 999&#10;Order easily on WhatsApp"
             >{{ $announcement }}</textarea>
             <small class="d-block text-muted mt-2">Write one message per line. The bar will scroll from left to right.</small>
 
@@ -84,6 +106,20 @@ $('#announcementForm').on('submit', function (e) {
         complete: function () {
             button.prop('disabled', false).html('<i class="bi bi-check2"></i> Save Announcements');
         }
+    });
+});
+
+$('#whatsappForm').on('submit', function (e) {
+    e.preventDefault();
+    const button = $('#saveWhatsappBtn');
+    button.prop('disabled', true);
+    $.ajax({
+        url: "{{ route('admin.settings.whatsapp.update') }}",
+        type: 'POST',
+        data: $(this).serialize(),
+        success: response => showToast(response.success ? 'success' : 'error', response.message),
+        error: xhr => showToast('error', xhr.responseJSON?.message || 'Unable to save WhatsApp number.'),
+        complete: () => button.prop('disabled', false)
     });
 });
 

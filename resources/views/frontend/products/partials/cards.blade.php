@@ -21,9 +21,8 @@
 
                 $hasSale = $variant && $variant->sale_price !== null;
 
-                $inStock = $product->variants->sum('stock') > 0;
+                $soldOut = \App\Support\WhatsAppOrder::isSoldOut($product);
                 $isComingSoon = $product->status === 'coming_soon';
-                $canPurchase = $product->status === 'active' && $inStock;
                 $image = $product->featured_image;
 
                 if (!$image && $product->images->count()) {
@@ -79,23 +78,11 @@
 
 
                         {{-- Stock Badge --}}
-                        @if($product->enquiry_only)
-
-                            <button
-                                type="button"
-                                class="btn btn-gold product-view-btn product-enquiry-trigger"
-                                data-product-id="{{ $product->id }}"
-                                data-product-name="{{ $product->name }}"
-                            >
-                                Enquire Now
-                                <i class="bi bi-chat-square-text"></i>
-                            </button>
-
-                        @elseif($isComingSoon)
+                        @if($isComingSoon)
                             <span class="product-badge coming-soon-badge">
                                 COMING SOON
                             </span>
-                        @elseif(!$inStock)
+                        @elseif($soldOut)
                             <span class="product-badge stock-badge">
                                 OUT OF STOCK
                             </span>
@@ -167,38 +154,11 @@
 
 
                         {{-- Button --}}
-                        @if($isComingSoon)
-
-                            <a
-                                href="{{ route('products.show', $product->slug) }}"
-                                class="btn btn-outline-gold product-view-btn"
-                            >
-                                Coming Soon
-                                <i class="bi bi-clock"></i>
-                            </a>
-
-                        @elseif($inStock)
-
-                            <a
-                                href="{{ route('products.show', $product->slug) }}"
-                                class="btn btn-gold product-view-btn"
-                                style="background:#d4af3c !important;color:#000 !important"
-                            >
-                                View Product
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-
-                        @else
-
-                            <a
-                                href="{{ route('products.show', $product->slug) }}"
-                                class="btn btn-outline-secondary product-view-btn"
-                            >
-                                View Product
-                                <i class="bi bi-arrow-up-right"></i>
-                            </a>
-
-                        @endif
+                        @include('frontend.partials.whatsapp-button', [
+                            'product' => $product,
+                            'variant' => $variant,
+                            'class' => 'product-view-btn',
+                        ])
 
                     </div>
 

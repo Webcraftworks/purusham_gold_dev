@@ -9198,3 +9198,39 @@ body {
     }
 
 }
+
+/* WhatsApp ordering */
+.btn.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    color: #06140b;
+    background: #25d366;
+    border: 1px solid #25d366;
+    font-weight: 800;
+}
+
+.btn.btn-whatsapp:hover,
+.btn.btn-whatsapp:focus-visible {
+    color: #06140b;
+    background: #3be07a;
+    border-color: #3be07a;
+}
+
+.btn.btn-whatsapp.btn-lg {
+    min-height: 56px;
+    font-size: 18px;
+}
+
+.whatsapp-order-note {
+    margin: 10px 0 0;
+    color: #b9b2a6;
+    font-size: 13px;
+}
+
+.mobile-bottom-nav .mobile-whatsapp-link .nav-icon,
+.site-header .navbar-nav .nav-whatsapp i {
+    color: #25d366;
+}
