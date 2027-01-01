@@ -180,4 +180,12 @@ class WhatsAppOrderTest extends TestCase
         Product::query()->update(['status' => 'inactive']);
         $this->get('/')->assertOk()->assertDontSee('Honey &amp; Garlic Blend', false);
     }
+
+    public function test_shop_shows_products_without_waiting_for_a_second_request(): void
+    {
+        $this->product();
+
+        $this->get('/products')->assertOk()->assertSee('Honey &amp; Garlic Blend', false)->assertDontSee('id="productSearch"', false);
+        $this->get('/products?search=nothing')->assertOk()->assertSee('No products found')->assertSee('id="productSearch"', false);
+    }
 }

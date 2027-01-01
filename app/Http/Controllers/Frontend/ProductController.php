@@ -68,13 +68,26 @@ class ProductController extends Controller
     }
 
 
-    public function index()
+    public function index(Request $request)
     {
-        return view('frontend.products.index');
+        return view('frontend.products.index', [
+            'products' => $this->listing($request),
+            'search' => trim((string) $request->query('search')),
+        ]);
     }
 
-
     public function data(Request $request)
+    {
+        $products = $this->listing($request);
+
+        return response()->json([
+            'success' => true,
+            'html' => view('frontend.products.partials.cards', compact('products'))->render(),
+            'pagination' => view('frontend.products.partials.pagination', compact('products'))->render(),
+        ]);
+    }
+
+    private function listing(Request $request)
     {
         $query = Product::query()
             ->whereIn('status', ['active', 'coming_soon'])
@@ -160,30 +173,6 @@ class ProductController extends Controller
                 break;
         }
 
-
-        $products = $query->paginate(12);
-
-        return response()->json([
-            'success' => true,
-            'html' => view(
-                'frontend.products.partials.cards',
-                compact('products')
-            )->render(),
-            'pagination' => view(
-                'frontend.products.partials.pagination',
-                compact('products')
-            )->render(),
-        ]);
-
-        // return response()->json([
-        //     'success' => true,
-
-        //     'html' => view(
-        //         'frontend.products.partials.cards',
-        //         compact('products')
-        //     )->render(),
-
-        //     'pagination' => $products->links(),
-        // ]);
+        return $query->paginate(12);
     }
 }

@@ -79,40 +79,7 @@
 
                 <div class="home-products {{ $homeProducts->count() === 1 ? 'is-single' : '' }}">
                     @foreach($homeProducts as $product)
-                        @php
-                            $variant = $product->variants->sortBy(fn ($item) => \App\Support\WhatsAppOrder::price($item))->first();
-                            $price = $variant ? \App\Support\WhatsAppOrder::price($variant) : null;
-                            $photo = $photosOf($product)->first();
-                        @endphp
-                        <article class="home-product">
-                            <a href="{{ route('products.show', $product->slug) }}" class="home-product-photo" tabindex="-1" aria-hidden="true">
-                                @if($photo)
-                                    <img src="{{ asset('storage/' . ltrim($photo, '/')) }}" alt="" loading="lazy">
-                                @else
-                                    <i class="bi bi-image"></i>
-                                @endif
-                            </a>
-                            <div class="home-product-info">
-                                <h3><a href="{{ route('products.show', $product->slug) }}">{{ $product->name }}</a></h3>
-                                @if($price !== null)
-                                    <p class="home-price">
-                                        <strong>₹{{ number_format($price, 2) }}</strong>
-                                        @if($price < (float) $variant->price)
-                                            <del>₹{{ number_format($variant->price, 2) }}</del>
-                                        @endif
-                                        @if(filled($variant->weight))
-                                            <span>{{ $variant->weight }}</span>
-                                        @endif
-                                    </p>
-                                @endif
-                                @include('frontend.partials.whatsapp-button', [
-                                    'product' => $product,
-                                    'variant' => $variant,
-                                    'class' => 'w-100',
-                                ])
-                                <a href="{{ route('products.show', $product->slug) }}" class="home-link">See details <i class="bi bi-arrow-right"></i></a>
-                            </div>
-                        </article>
+                        @include('frontend.products.partials.card', ['product' => $product])
                     @endforeach
                 </div>
             </div>
