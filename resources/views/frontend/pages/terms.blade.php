@@ -37,7 +37,7 @@
             </p>
 
             <p>
-                By accessing the website, creating an account or placing
+                By accessing the website or placing
                 an order, you acknowledge that you have read and understood
                 these terms and agree to be bound by them, subject to
                 applicable law.
