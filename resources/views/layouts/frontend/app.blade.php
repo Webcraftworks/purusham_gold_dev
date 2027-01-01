@@ -51,7 +51,7 @@
     @stack('styles')
 </head>
 
-<body class="{{ request()->routeIs('account.*') ? 'account-layout ' : '' }}{{ request()->routeIs('products.show') ? 'product-layout' : '' }}">
+<body class="{{ request()->routeIs('products.show') ? 'product-layout' : '' }}">
 
       @include('frontend.partials.announcement-bar')
 
@@ -61,15 +61,6 @@
 
     {{-- Main Content --}}
     <main>
-
-            @if(request()->routeIs('account.*'))
-                  <div class="account-back-wrap">
-                        <button type="button" class="account-back-button" id="accountBackButton">
-                              <i class="bi bi-arrow-left"></i>
-                              Back
-                        </button>
-                  </div>
-            @endif
 
         @yield('content')
 
@@ -110,19 +101,6 @@
                   });
             })();
       </script>
-
-      @if(request()->routeIs('account.*'))
-            <script>
-                  document.getElementById('accountBackButton').addEventListener('click', function () {
-                        if (document.referrer.indexOf(window.location.origin) === 0) {
-                              window.history.back();
-                              return;
-                        }
-
-                        window.location.href = '{{ route('account.dashboard') }}';
-                  });
-            </script>
-      @endif
 
     @stack('scripts')
 

@@ -77,7 +77,6 @@ class AdminAuth
             $action = match (true) {
                 $request->isMethod('DELETE') => 'delete',
                 in_array($request->method(), ['PUT', 'PATCH'], true) => 'edit',
-                str_contains($routeName, '.shiprocket.') => 'shiprocket',
                 str_ends_with($routeName, '.status.update') => 'edit',
                 str_ends_with($routeName, '.toggle-status') => 'toggle_status',
                 str_ends_with($routeName, '.invoice') => 'invoice',

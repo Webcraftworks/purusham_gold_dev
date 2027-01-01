@@ -35,30 +35,4 @@ return [
         ],
     ],
 
-    'google' => [
-        'client_id' => env('GOOGLE_CLIENT_ID'),
-        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-        'redirect' => env('GOOGLE_REDIRECT_URI'),
-    ],
-
-    'razorpay' => [
-        'key' => env('RAZORPAY_KEY_ID'),
-        'secret' => env('RAZORPAY_KEY_SECRET'),
-        'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
-    ],
-
-    'shiprocket' => [
-        'base_url' => env('SHIPROCKET_BASE_URL', 'https://apiv2.shiprocket.in/v1/external'),
-        'email' => env('SHIPROCKET_EMAIL'),
-        'password' => env('SHIPROCKET_PASSWORD'),
-        'pickup_postcode' => env('SHIPROCKET_PICKUP_POSTCODE'),
-        'pickup_location' => env('SHIPROCKET_PICKUP_LOCATION', 'Primary'),
-        'webhook_secret' => env('SHIPROCKET_WEBHOOK_SECRET'),
-    ],
-
-    'wati' => [
-        'endpoint' => env('WATI_ENDPOINT'),
-        'token' => env('WATI_TOKEN'),
-        'template' => env('WATI_TEMPLATE', 'order_confirmation'),
-    ],
 ];

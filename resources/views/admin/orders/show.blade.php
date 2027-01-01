@@ -519,26 +519,6 @@
                     <h5>Shipping</h5>
                 </div>
                 <div class="mb-3">
-                    <div class="d-grid gap-2 mb-3">
-                        @if(auth('admin')->user()?->hasPermission('orders.shiprocket'))
-                        <button type="button" class="btn btn-gold shiprocket-action" data-action="create" {{ $order->shippingLabel?->shipment_id ? 'disabled' : '' }}>
-                            Create Shiprocket Shipment
-                        </button>
-                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="awb" {{ $order->shippingLabel?->shipment_id && !$order->shippingLabel?->awb_code ? '' : 'disabled' }}>
-                            Assign AWB / Courier
-                        </button>
-                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="label" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>
-                            Generate Shiprocket Label
-                        </button>
-                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="pickup" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>
-                            Request Pickup
-                        </button>
-                        <button type="button" class="btn btn-outline-light shiprocket-action" data-action="tracking" {{ $order->shippingLabel?->awb_code ? '' : 'disabled' }}>
-                            Refresh Tracking / RTO
-                        </button>
-                        @endif
-                    </div>
-
                     @if($order->shippingLabel?->shipment_id || $order->shippingLabel?->awb_code)
                         <div class="payment-detail mb-3">
                             <div><span>Shiprocket Order</span><strong>{{ $order->shippingLabel->shiprocket_order_id ?? '-' }}</strong></div>
@@ -556,17 +536,10 @@
                         @endif
                     @endif
 
-                    <button
-                        type="button"
-                        id="checkDeliveryBtn"
-                        class="btn btn-outline-light w-100 mb-2"
-                    >
-                        Check Delivery Serviceability
-                    </button>
                 </div>
                 @if(!$order->shippingLabel?->shipment_id)
                     <p class="text-muted mb-0">
-                        Create a Shiprocket shipment to begin fulfillment.
+                        No shipment details saved for this order.
                     </p>
                 @endif
 
@@ -653,46 +626,6 @@
 <script>
 
 $(document).ready(function () {
-
-    $('#checkDeliveryBtn').on('click', function () {
-        const button = $(this);
-
-        button.prop('disabled', true).text('Checking...');
-
-        $.ajax({
-            url: "{{ route('admin.orders.check-delivery', $order) }}",
-            type: 'POST',
-            data: { _token: "{{ csrf_token() }}" },
-            success: function (response) {
-                const courier = response.couriers?.[0];
-                const detail = courier?.name
-                    ? ` Courier: ${courier.name}.`
-                    : '';
-
-                Swal.fire({
-                    icon: response.serviceable ? 'success' : 'error',
-                    title: response.serviceable ? 'Delivery Available' : 'Not Serviceable',
-                    text: response.serviceable
-                        ? `This pincode is serviceable.${detail}`
-                        : 'No courier is available for this pincode.',
-                    customClass: { popup: 'admin-swal-popup' },
-                    confirmButtonColor: '#d4a43c'
-                });
-            },
-            error: function (xhr) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Delivery Check Unavailable',
-                    text: xhr.responseJSON?.message || 'Shiprocket is not configured yet.',
-                    customClass: { popup: 'admin-swal-popup' },
-                    confirmButtonColor: '#d4a43c'
-                });
-            },
-            complete: function () {
-                button.prop('disabled', false).text('Check Delivery Serviceability');
-            }
-        });
-    });
 
     $('#updateOrderStatusBtn').on('click', function () {
 
@@ -839,52 +772,6 @@ $(document).ready(function () {
     }
 
 });
-$('.shiprocket-action').on('click', function () {
-    const button = $(this);
-    const action = button.data('action');
-    const routes = {
-        create: "{{ route('admin.orders.shiprocket.create', $order) }}",
-        awb: "{{ route('admin.orders.shiprocket.awb', $order) }}",
-        label: "{{ route('admin.orders.shiprocket.label', $order) }}",
-        pickup: "{{ route('admin.orders.shiprocket.pickup', $order) }}",
-        tracking: "{{ route('admin.orders.shiprocket.tracking', $order) }}"
-    };
-
-    let data = { _token: "{{ csrf_token() }}" };
-    if (action === 'awb') {
-        const courierId = window.prompt('Optional Shiprocket courier ID:');
-        if (courierId) data.courier_id = courierId;
-    }
-
-    button.prop('disabled', true).text('Processing...');
-    $.ajax({
-        url: routes[action],
-        type: 'POST',
-        data: data,
-        success: function (response) {
-            Swal.fire({
-                icon: 'success',
-                title: 'Shiprocket Updated',
-                text: response.message,
-                customClass: { popup: 'admin-swal-popup' },
-                confirmButtonColor: '#d4a43c'
-            }).then(() => window.location.reload());
-        },
-        error: function (xhr) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Shiprocket Action Failed',
-                text: xhr.responseJSON?.message || 'Unable to complete Shiprocket action.',
-                customClass: { popup: 'admin-swal-popup' },
-                confirmButtonColor: '#d4a43c'
-            });
-        },
-        complete: function () {
-            button.prop('disabled', false).text('Retry');
-        }
-    });
-});
-
 </script>
 
 @endpush

@@ -15,7 +15,6 @@ class PermissionSeeder extends Seeder
         'customers' => 'Customers',
         'reviews' => 'Reviews',
         'blogs' => 'Blogs',
-        'coupons' => 'Coupons',
         'enquiries' => 'Enquiries',
         'campaign-enquiries' => 'Campaign Enquiries',
         'subscribers' => 'Subscribers',
@@ -33,8 +32,6 @@ class PermissionSeeder extends Seeder
         'edit' => 'Edit / Update',
         'delete' => 'Delete',
         'invoice' => 'Invoice Download',
-        'toggle_status' => 'Enable / Disable',
-        'shiprocket' => 'Shiprocket Actions',
     ];
 
     public function run(): void
@@ -68,7 +65,6 @@ class PermissionSeeder extends Seeder
             'products.view', 'products.add', 'products.edit',
             'orders.view', 'orders.edit',
             'orders.invoice',
-            'orders.shiprocket',
             'customers.view',
         ]));
 
@@ -78,11 +74,9 @@ class PermissionSeeder extends Seeder
             'products.view', 'products.add', 'products.edit', 'products.delete',
             'orders.view', 'orders.edit',
             'orders.invoice',
-            'orders.shiprocket',
             'customers.view',
             'reviews.view', 'reviews.add', 'reviews.edit',
             'blogs.view', 'blogs.add', 'blogs.edit', 'blogs.delete',
-            'coupons.view', 'coupons.add', 'coupons.edit', 'coupons.toggle_status',
         ]));
     }
 

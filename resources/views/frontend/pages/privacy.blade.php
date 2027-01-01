@@ -32,8 +32,7 @@
 
             <p>
                 This Privacy Policy explains how Purusham Gold collects,
-                uses, stores and protects information when you visit our
-                website, create an account, place an order or contact us.
+                uses, stores and protects information when you visit our website, place an order or contact us.
             </p>
 
             <p>
@@ -86,7 +85,6 @@
             </p>
 
             <ul>
-                <li>Create and manage your customer account.</li>
                 <li>Process and fulfil your orders.</li>
                 <li>Arrange shipping and delivery.</li>
                 <li>Send order confirmations and order-related updates.</li>
@@ -103,7 +101,7 @@
 
             <p>
                 Our website may use cookies, sessions and similar
-                technologies to maintain login sessions, remember
+                technologies to remember
                 preferences and improve the
                 functionality of the website.
             </p>
@@ -158,23 +156,13 @@
 
             <p>
                 Our website may use third-party services such as payment
-                gateways, authentication providers, analytics services
+                gateways, analytics services
                 or delivery partners. These providers may process
                 information according to their respective policies.
             </p>
 
 
-            <h2>9. Google Login</h2>
-
-            <p>
-                If Google Login is enabled on your account, we may receive
-                information made available by Google, such as your name,
-                email address and profile information, as permitted by
-                your Google account settings.
-            </p>
-
-
-            <h2>10. Reviews and Public Information</h2>
+            <h2>9. Reviews and Public Information</h2>
 
             <p>
                 Information submitted as part of a product review may be
@@ -188,7 +176,7 @@
             </p>
 
 
-            <h2>11. Product Authenticity Verification</h2>
+            <h2>10. Product Authenticity Verification</h2>
 
             <p>
                 Purusham Gold products may include a QR code, unique authentication
@@ -216,7 +204,7 @@
             </p>
 
 
-            <h2>12. Data Retention</h2>
+            <h2>11. Data Retention</h2>
 
             <p>
                 We may retain account, order, transaction and support
@@ -226,7 +214,7 @@
             </p>
 
 
-            <h2>13. Your Information</h2>
+            <h2>12. Your Information</h2>
 
             <p>
                 Depending on applicable law, you may have rights relating
@@ -240,7 +228,7 @@
             </p>
 
 
-            <h2>14. Children's Privacy</h2>
+            <h2>13. Children's Privacy</h2>
 
             <p>
                 Our website and products are intended for adults. We do
@@ -249,7 +237,7 @@
             </p>
 
 
-            <h2>15. Changes to This Policy</h2>
+            <h2>14. Changes to This Policy</h2>
 
             <p>
                 We may update this Privacy Policy from time to time to
@@ -259,7 +247,7 @@
             </p>
 
 
-            <h2>16. Contact Us</h2>
+            <h2>15. Contact Us</h2>
 
             <p>
                 For questions regarding this Privacy Policy, please

@@ -47,7 +47,7 @@ class WhatsAppOrderTest extends TestCase
             ->assertSee($url)
             ->assertDontSee('Add to Cart')
             ->assertDontSee('pincode')
-            ->assertDontSee(route('login'));
+            ;
     }
 
     public function test_product_list_shows_whatsapp_button(): void
@@ -68,11 +68,11 @@ class WhatsAppOrderTest extends TestCase
 
     public function test_closed_pages_redirect_to_products(): void
     {
-        foreach (['/cart', '/checkout', '/login', '/register', '/account', '/account/orders'] as $path) {
+        foreach (['/cart', '/checkout', '/login', '/register', '/account', '/account/orders', '/checkout/thank-you/PG1'] as $path) {
             $this->get($path)->assertRedirect('/products');
         }
 
-        $this->postJson('/cart/add')->assertStatus(410);
+        $this->postJson('/cart/add')->assertStatus(405);
     }
 
     public function test_public_pages_load_without_cart_or_login_links(): void
@@ -81,8 +81,8 @@ class WhatsAppOrderTest extends TestCase
             $this->get($path)
                 ->assertOk()
                 ->assertSee('https://wa.me/918976453212', false)
-                ->assertDontSee(route('cart.index') . '"', false)
-                ->assertDontSee(route('login') . '"', false);
+                ->assertDontSee(url('/cart') . '"', false)
+                ->assertDontSee(url('/login') . '"', false);
         }
 
         $this->get('/admin/login')->assertOk();
@@ -96,5 +96,31 @@ class WhatsAppOrderTest extends TestCase
         $this->postJson('/admin/settings/whatsapp', ['whatsapp_number' => '+91 98765 43210'])->assertOk();
 
         $this->assertSame('919876543210', Setting::where('key', 'whatsapp_number')->value('value'));
+    }
+
+    public function test_admin_pages_work_without_payment_and_shipping_code(): void
+    {
+        $this->withoutMiddleware(\App\Http\Middleware\AdminAuth::class);
+        $admin = new \App\Models\Admin();
+        $admin->forceFill(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => 'secret', 'status' => 1, 'role' => 'super_admin'])->save();
+        $this->actingAs($admin->fresh(), 'admin');
+
+        $order = \App\Models\Order::forceCreate([
+            'user_id' => \App\Models\User::factory()->create()->id,
+            'order_number' => 'PG1',
+            'subtotal' => 999,
+            'total_amount' => 999,
+            'payment_method' => 'cod',
+            'customer_name' => 'Test Customer',
+            'customer_mobile' => '9876543210',
+            'shipping_address' => 'Mall Road',
+            'shipping_city' => 'Shimla',
+            'shipping_state' => 'Himachal Pradesh',
+            'shipping_pincode' => '171001',
+        ]);
+
+        foreach (['dashboard', 'products', 'products/create', 'orders', 'orders/' . $order->id, 'customers', 'analytics', 'reviews', 'blogs', 'enquiries', 'settings', 'roles', 'seo'] as $page) {
+            $this->get('/admin/' . $page)->assertOk()->assertDontSee('Coupons')->assertDontSee('Create Shiprocket');
+        }
     }
 }

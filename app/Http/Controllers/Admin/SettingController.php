@@ -13,18 +13,8 @@ class SettingController extends Controller
     public function index()
     {
         $announcement = Setting::where('key', 'announcement_bar')->value('value');
-        $notificationSettings = Setting::whereIn('key', [
-            'wati_endpoint',
-            'wati_token',
-            'wati_template',
-        ])->pluck('value', 'key');
         $whatsappNumber = WhatsAppOrder::number();
-        $admins = \App\Models\Admin::query()
-            ->where('status', true)
-            ->orderBy('name')
-            ->get(['id', 'name', 'email', 'phone']);
-
-        return view('admin.settings.index', compact('announcement', 'whatsappNumber', 'notificationSettings', 'admins'));
+        return view('admin.settings.index', compact('announcement', 'whatsappNumber'));
     }
 
     public function updateAnnouncement(Request $request): JsonResponse
@@ -67,36 +57,6 @@ class SettingController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'WhatsApp number updated successfully.',
-        ]);
-    }
-
-    public function updateNotifications(Request $request): JsonResponse
-    {
-        $validated = $request->validate([
-            'wati_endpoint' => ['nullable', 'url', 'max:500'],
-            'wati_token' => ['nullable', 'string', 'max:2000'],
-            'wati_template' => ['nullable', 'string', 'max:150'],
-            'admins' => ['array'],
-            'admins.*.id' => ['required', 'integer', 'exists:admins,id'],
-            'admins.*.phone' => ['nullable', 'string', 'max:20'],
-        ]);
-
-        foreach (['wati_endpoint', 'wati_token', 'wati_template'] as $key) {
-            Setting::updateOrCreate(
-                ['key' => $key],
-                ['value' => trim((string) ($validated[$key] ?? ''))]
-            );
-        }
-
-        foreach ($validated['admins'] ?? [] as $adminData) {
-            \App\Models\Admin::whereKey($adminData['id'])->update([
-                'phone' => trim((string) ($adminData['phone'] ?? '')) ?: null,
-            ]);
-        }
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Notification settings updated successfully.',
         ]);
     }
 

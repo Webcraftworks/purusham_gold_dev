@@ -2,11 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\Frontend\AuthController;
-use App\Http\Controllers\Frontend\ForgotPasswordController;
-use App\Http\Controllers\Frontend\ResetPasswordController;
-use App\Http\Controllers\Frontend\AccountController;
-use App\Http\Controllers\Frontend\AddressController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RoleController;
@@ -20,12 +15,7 @@ use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
 use App\Http\Controllers\Admin\NewsletterSubscriberController;
-use App\Http\Controllers\Frontend\CartController;
 use App\Http\Controllers\Frontend\ProductController as FrontendProductController;
-use App\Http\Controllers\Frontend\ReviewController;
-use App\Http\Controllers\Admin\CouponController;
-use App\Http\Controllers\Frontend\CheckoutController;
-use App\Http\Controllers\Admin\ShippingLabelController;
 use App\Http\Controllers\Admin\QrCodeController;
 use App\Http\Controllers\Admin\AnalyticsController;
 use App\Http\Controllers\Frontend\PageController;
@@ -36,29 +26,9 @@ use App\Http\Controllers\Frontend\NewsletterController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::middleware('orders.whatsapp')->group(function () {
-    Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('google.redirect');
-    Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('google.callback');
-    Route::view('/login', 'frontend.pages.login')->name('login');
-    Route::view('/register', 'frontend.pages.register')->name('register');
-    Route::post('/register', [AuthController::class, 'register'])->name('register.store');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-    Route::get('/forgot-password', [ForgotPasswordController::class, 'show'])->name('password.request');
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'send'])->name('password.email');
-    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'show'])->name('password.reset');
-    Route::post('/reset-password', [ResetPasswordController::class, 'reset'])->name('password.update');
-});
-
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:web')->name('logout');
-
-Route::middleware('orders.whatsapp')->prefix('cart')->name('cart.')->group(function () {
-    Route::get('/', [CartController::class, 'index'])->name('index');
-    Route::post('/add', [CartController::class, 'add'])->name('add');
-        Route::post('/buy-now', [CartController::class, 'buyNow'])->name('buy-now');
-    Route::post('/item/{item}/update', [CartController::class, 'update'])->name('update');
-    Route::delete('/item/{item}', [CartController::class, 'remove'])->name('remove');
-    Route::delete('/clear', [CartController::class, 'clear'])->name('clear');
-});
+// Orders are taken on WhatsApp. Old cart, checkout and account links go to the shop.
+Route::get('/{closedPage}', fn () => redirect()->route('products.index'))
+    ->where('closedPage', '(cart|checkout|account|login|register|forgot-password|reset-password)(/.*)?');
 
 Route::get('/about-us', [PageController::class, 'about'])->name('about');
 Route::get('/faq', [PageController::class, 'faq'])->name('faq');
@@ -78,39 +48,9 @@ Route::get('/verify/{code}', [FrontendProductController::class, 'verify'])->name
 Route::get('/products/data', [FrontendProductController::class, 'data'])->name('products.data');
 Route::get('/products/{product:slug}', [FrontendProductController::class, 'show'])->name('products.show');
 
-Route::post('/products/{product}/reviews', [ReviewController::class, 'store'])->middleware('orders.whatsapp')->name('products.reviews.store');
-Route::post('/delivery/check', [CheckoutController::class, 'checkDelivery'])->middleware('orders.whatsapp')->name('delivery.check');
-Route::post('/webhooks/shiprocket', [ShippingLabelController::class, 'webhook'])->name('webhooks.shiprocket');
 
 Route::get('/blogs', [FrontendBlogController::class, 'index'])->name('blogs.index');
 Route::get('/blogs/{blog:slug}', [FrontendBlogController::class, 'show'])->name('blogs.show');
-
-Route::middleware('orders.whatsapp')->prefix('checkout')->name('checkout.')->group(function () {
-    Route::get('/', [CheckoutController::class, 'index'])->name('index');
-    Route::get('/summary', [CheckoutController::class, 'summary'])->name('summary');
-    Route::post('/check-delivery', [CheckoutController::class, 'checkDelivery'])->name('check-delivery');
-    Route::post('/apply-coupon', [CheckoutController::class, 'applyCoupon'])->name('apply-coupon');
-    Route::post('/remove-coupon', [CheckoutController::class, 'removeCoupon'])->name('remove-coupon');
-    Route::post('/place-order', [CheckoutController::class, 'placeOrder'])->name('place-order');
-    Route::post('/create-razorpay-order', [CheckoutController::class, 'createRazorpayOrder'])->name('create-razorpay-order');
-    Route::post('/verify-payment', [CheckoutController::class, 'verifyPayment'])->name('verify-payment');
-    Route::get('/thank-you/{orderNumber}', [CheckoutController::class, 'thankYou'])->name('thank-you');
-});
-
-Route::middleware('orders.whatsapp')->prefix('account')->name('account.')->group(function () {
-    Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
-    Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
-    Route::post('/profile/update', [AccountController::class, 'updateProfile'])->name('profile.update');
-    Route::post('/mobile/update', [AccountController::class, 'updateMobile'])->name('mobile.update');
-    Route::view('/orders', 'frontend.account.orders')->name('orders');
-    Route::get('/addresses', [AddressController::class, 'index'])->name('addresses');
-    Route::post('/addresses', [AddressController::class, 'store'])->name('addresses.store');
-    Route::delete('/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
-    Route::post('/addresses/{address}/default', [AddressController::class, 'setDefault'])->name('addresses.default');
-    Route::get('/orders', [AccountController::class, 'orders'])->name('orders');
-    Route::get('/orders/data', [AccountController::class, 'ordersData'])->name('orders.data');
-    Route::get('/orders/{orderNumber}', [AccountController::class, 'orderDetail'])->name('orders.detail');
-});
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -170,12 +110,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/{order}/invoice', [OrderController::class, 'invoice'])->name('invoice');
             Route::get('/{order}', [OrderController::class, 'show'])->name('show');
             Route::post('/{order}/status', [OrderController::class, 'updateStatus'])->name('status.update');
-            Route::post('/{order}/check-delivery', [ShippingLabelController::class, 'checkDelivery'])->name('check-delivery');
-            Route::post('/{order}/shiprocket/create', [ShippingLabelController::class, 'createShiprocketShipment'])->name('shiprocket.create');
-            Route::post('/{order}/shiprocket/awb', [ShippingLabelController::class, 'assignAwb'])->name('shiprocket.awb');
-            Route::post('/{order}/shiprocket/label', [ShippingLabelController::class, 'generateShiprocketLabel'])->name('shiprocket.label');
-            Route::post('/{order}/shiprocket/pickup', [ShippingLabelController::class, 'requestPickup'])->name('shiprocket.pickup');
-            Route::post('/{order}/shiprocket/tracking', [ShippingLabelController::class, 'refreshTracking'])->name('shiprocket.tracking');
         });
 
         Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
@@ -200,7 +134,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings/announcement', [SettingController::class, 'updateAnnouncement'])->name('settings.announcement.update');
         Route::post('/settings/whatsapp', [SettingController::class, 'updateWhatsapp'])->name('settings.whatsapp.update');
-        Route::post('/settings/notifications', [SettingController::class, 'updateNotifications'])->name('settings.notifications.update');
         Route::get('/seo', [SettingController::class, 'seo'])->name('seo.index');
         Route::post('/seo', [SettingController::class, 'updateSeo'])->name('seo.update');
 
@@ -219,16 +152,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::prefix('subscribers')->name('subscribers.')->group(function () {
             Route::get('/', [NewsletterSubscriberController::class, 'index'])->name('index');
             Route::get('/data', [NewsletterSubscriberController::class, 'data'])->name('data');
-        });
-
-        Route::prefix('coupons')->name('coupons.')->group(function () {
-            Route::get('/', [CouponController::class, 'index'])->name('index');
-            Route::get('/data', [CouponController::class, 'data'])->name('data');
-            Route::get('/create', [CouponController::class, 'create'])->name('create');
-            Route::post('/', [CouponController::class, 'store'])->name('store');
-            Route::get('/{coupon}/edit', [CouponController::class, 'edit'])->name('edit');
-            Route::post('/{coupon}', [CouponController::class, 'update'])->name('update');
-            Route::post('/{coupon}/toggle-status', [CouponController::class, 'toggleStatus'])->name('toggle-status');
         });
     });
 });

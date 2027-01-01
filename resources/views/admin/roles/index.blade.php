@@ -37,12 +37,12 @@
                     <label class="form-label">Permissions</label>
                     <div class="table-responsive">
                         <table class="table admin-table align-middle mb-0">
-                            <thead><tr><th>Module / Sidebar</th><th class="text-center">View</th><th class="text-center">Add</th><th class="text-center">Edit / Update</th><th class="text-center">Delete</th><th class="text-center">Invoice</th><th class="text-center">Enable / Disable</th><th class="text-center">Shiprocket</th></tr></thead>
+                            <thead><tr><th>Module / Sidebar</th><th class="text-center">View</th><th class="text-center">Add</th><th class="text-center">Edit / Update</th><th class="text-center">Delete</th><th class="text-center">Invoice</th></tr></thead>
                             <tbody>
                                 @foreach($permissions as $module => $modulePermissions)
                                     <tr>
                                         <td>{{ $modulePermissions->first()->module === 'campaign-enquiries' ? 'Campaign Enquiries' : ucwords(str_replace('-', ' ', $module)) }}</td>
-                                        @foreach(['view', 'add', 'edit', 'delete', 'invoice', 'toggle_status', 'shiprocket'] as $action)
+                                        @foreach(['view', 'add', 'edit', 'delete', 'invoice'] as $action)
                                             @php $permission = $modulePermissions->firstWhere('action', $action); @endphp
                                             <td class="text-center">
                                                 @if(in_array($action, $moduleActions[$module] ?? [], true) && $permission)

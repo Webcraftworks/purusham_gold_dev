@@ -34,7 +34,6 @@
 
         @if(
             auth('admin')->user()?->hasPermission('products.view') ||
-            auth('admin')->user()?->hasPermission('coupons.view') ||
             auth('admin')->user()?->hasPermission('orders.view') ||
             auth('admin')->user()?->hasPermission('analytics.view') ||
             auth('admin')->user()?->hasPermission('customers.view') ||
@@ -58,15 +57,6 @@
             Product Badge Master
         </a>
         @endif
-        @if(auth('admin')->user()?->hasPermission('coupons.view'))
-        <a href="{{ route('admin.coupons.index') }}"
-           class="sidebar-link {{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}">
-
-            <i class="bi bi-ticket-perforated"></i>
-            Coupons
-
-        </a>
-        @endif
 
 
         @if(auth('admin')->user()?->hasPermission('orders.view'))
@@ -74,7 +64,7 @@
               class="sidebar-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
 
             <span>▤</span>
-            Orders
+            Old Orders
 
         </a>
         @endif
