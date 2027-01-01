@@ -205,6 +205,17 @@
                 </a>
             </div>
 
+            <div class="pg-footer-social">
+
+                <a href="https://www.instagram.com/purushamgold"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Purusham Gold on Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+            </div>
+
         </div>
 
     </div>
