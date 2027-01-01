@@ -70,8 +70,21 @@
             </p>
 
             <p>
-                The COD advance payment is non-refundable once the order
-                has been successfully placed.
+                The advance payment is refunded in full if you cancel before the
+                order is dispatched, or if we cancel the order or the product is
+                unavailable.
+            </p>
+
+            <p>
+                If the product arrives damaged, defective or is not the product
+                you ordered, we will provide a replacement or a full refund,
+                including the advance, after verification.
+            </p>
+
+            <p>
+                The advance payment is not refunded if you cancel after dispatch
+                or refuse the delivery without a valid reason, as it is used to
+                cover courier charges.
             </p>
 
             <p>
@@ -89,8 +102,8 @@
             </p>
 
             <p>
-                We may request additional information or evidence to
-                evaluate the issue and determine the appropriate resolution.
+                We may ask for more information to verify the damage. Once it is
+                verified, we will provide a replacement or a full refund.
             </p>
 
 
@@ -102,8 +115,7 @@
             </p>
 
             <p>
-                After verification, we may provide a replacement or other
-                appropriate resolution where applicable.
+                After verification, we will provide a replacement or a full refund.
             </p>
 
 
@@ -116,8 +128,8 @@
             </p>
 
             <p>
-                The issue will be reviewed and the appropriate resolution
-                will be determined based on the nature of the complaint.
+                We will review the issue. If the defect is verified, we will provide
+                a replacement or a full refund.
             </p>
 
 

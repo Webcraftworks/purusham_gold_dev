@@ -178,8 +178,10 @@
             </p>
 
             <p>
-                The COD advance payment is non-refundable once the order
-                has been successfully placed, subject to applicable law
+                The COD advance payment is refunded in full if the order is
+                cancelled before dispatch. It is not refunded if you cancel after
+                dispatch or refuse the delivery without a valid reason, subject to
+                applicable law
                 and the terms of our Refund & Cancellation Policy.
             </p>
 

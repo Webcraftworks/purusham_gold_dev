@@ -246,8 +246,10 @@
 
                                     The exact advance and remaining amount are shared on WhatsApp before you pay.
 
-                                    The COD advance payment is non-refundable once the order
-                                    has been successfully placed, subject to applicable law
+                                    The COD advance payment is refunded in full if the order is
+                cancelled before dispatch. It is not refunded if you cancel after
+                dispatch or refuse the delivery without a valid reason, subject to
+                applicable law
                                     and our Refund & Cancellation Policy.
 
                                 </div>
@@ -336,10 +338,9 @@
                                 data-bs-parent="#faqAccordion"
                             >
                                 <div class="accordion-body">
-                                    Order cancellation depends on the current
-                                    processing and shipment status of the order.
-                                    Please contact customer support as soon as
-                                    possible if you need assistance with an order.
+                                    Yes, you can cancel before your order is dispatched, and any
+                                    advance you paid is refunded in full. Message us on WhatsApp as
+                                    soon as possible. After dispatch, the advance is not refunded.
                                 </div>
                             </div>
                         </div>
