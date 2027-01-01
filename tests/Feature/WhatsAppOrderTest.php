@@ -167,4 +167,17 @@ class WhatsAppOrderTest extends TestCase
             ->assertSee('+91 98765 43210')
             ->assertDontSee('89764');
     }
+
+    public function test_home_page_shows_active_products_only(): void
+    {
+        $this->product(['featured_image' => 'products/a.png', 'description' => "Key Ingredients:\nShilajit: Himalayan resin known for energy."]);
+
+        $this->get('/')->assertOk()
+            ->assertSee('Honey &amp; Garlic Blend', false)
+            ->assertSee('storage/products/a.png')
+            ->assertSee('Himalayan resin known for energy.');
+
+        Product::query()->update(['status' => 'inactive']);
+        $this->get('/')->assertOk()->assertDontSee('Honey &amp; Garlic Blend', false);
+    }
 }

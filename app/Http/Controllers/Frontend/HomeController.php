@@ -31,16 +31,12 @@ class HomeController extends Controller
                 $query->where('is_approved', 1);
             },
         ])
-            ->where('status', 1)
+            ->where('status', 'active')
             ->latest()
             ->take(4)
             ->get();
 
         $featuredProduct = $homeProducts->first();
-
-        $codAvailable = $homeProducts
-            ->flatMap(fn ($product) => $product->variants)
-            ->contains(fn ($variant) => (bool) $variant->cod_available);
 
         $homeReviews = \App\Models\Review::with('product')
             ->where('is_approved', 1)
@@ -59,8 +55,7 @@ class HomeController extends Controller
             'homeProducts',
             'homeBlogs',
             'featuredProduct',
-            'homeReviews',
-            'codAvailable'
+            'homeReviews'
         ));
     }
 }
