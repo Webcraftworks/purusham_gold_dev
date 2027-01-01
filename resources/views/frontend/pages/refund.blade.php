@@ -58,8 +58,7 @@
 
             <p>
                 The time taken for the amount to reflect in your account
-                may depend on the payment gateway and your bank or payment
-                provider.
+                may depend on your bank or payment provider.
             </p>
 
 
@@ -85,7 +84,7 @@
 
             <p>
                 If your package arrives visibly damaged, please contact us
-                as soon as possible with your order number and clear
+                as soon as possible with your order details and clear
                 photographs/videos of the package and product.
             </p>
 
@@ -99,8 +98,7 @@
 
             <p>
                 If you receive a product different from the product
-                ordered, please contact us promptly with your order
-                number and photographs of the product received.
+                ordered, please contact us promptly with your order details and photographs of the product received.
             </p>
 
             <p>
@@ -167,7 +165,7 @@
 
             <p>
                 The time required for the refund to appear in your account
-                depends on the payment gateway, bank or payment provider.
+                depends on your bank or payment provider.
             </p>
 
 
@@ -181,10 +179,10 @@
             </p>
 
 
-            <h2>12. Coupon Orders</h2>
+            <h2>12. Discounted Orders</h2>
 
             <p>
-                If a coupon or promotional discount was applied to an
+                If a promotional discount was applied to an
                 order, the refund calculation may take the actual amount
                 paid and applicable discount terms into consideration.
             </p>
@@ -198,9 +196,9 @@
             </p>
 
             <ul>
-                <li>Order number</li>
+                <li>Order details (product and order date)</li>
                 <li>Customer name</li>
-                <li>Registered mobile number</li>
+                <li>Mobile number used for the order</li>
                 <li>Reason for the request</li>
                 <li>Photographs/videos where applicable</li>
             </ul>

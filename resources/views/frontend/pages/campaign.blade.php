@@ -19,7 +19,7 @@
     <div class="pg-campaign-ribbon"><div class="container"><span>12 powerful herbs</span><i class="bi bi-stars"></i><span>Enriched with Shilajit</span><i class="bi bi-stars"></i><span>Premium daily wellness</span></div></div>
     <section class="pg-campaign-points" id="why-purusham">
         <div class="container"><div class="pg-campaign-section-heading"><span>WHY PURUSHAM GOLD</span><h2>One ritual.<br><em>Many reasons.</em></h2></div><div class="row g-0">
-            <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-lightning-charge"></i><h3>Boosts stamina</h3><p>Supports everyday energy and strength.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-lightning-charge"></i><h3>Supports stamina</h3><p>Supports everyday energy and strength.</p></div></div>
             <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-heart-pulse"></i><h3>Daily vitality</h3><p>Built for a consistent wellness routine.</p></div></div>
             <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-leaf"></i><h3>Herbal blend</h3><p>12 traditionally used powerful herbs.</p></div></div>
             <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-shield-check"></i><h3>Premium quality</h3><p>Crafted with care, clarity and trust.</p></div></div>

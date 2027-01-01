@@ -314,12 +314,11 @@
                     <div>
 
                         <strong>
-                            SECURE SHOPPING
+                            EASY ORDERING
                         </strong>
 
                         <span>
-                            A simple and secure online ordering
-                            experience.
+                            Order directly with us on WhatsApp.
                         </span>
 
                     </div>

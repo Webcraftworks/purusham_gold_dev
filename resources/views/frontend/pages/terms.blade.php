@@ -136,22 +136,7 @@
             </p>
 
 
-            <h2>6. Account Information</h2>
-
-            <p>
-                If you have an existing account with us, you are responsible for keeping
-                your login information secure and for ensuring that the
-                information associated with your account remains accurate
-                and up to date.
-            </p>
-
-            <p>
-                You should promptly inform us if you become aware of
-                unauthorised access to your account.
-            </p>
-
-
-            <h2>7. Orders</h2>
+            <h2>6. Orders</h2>
 
             <p>
                 Orders are placed through WhatsApp. An order is placed when we
@@ -173,7 +158,7 @@
             </p>
 
 
-            <h2>8. Payment</h2>
+            <h2>7. Payment</h2>
 
             <p>
                 We may provide online payment and Cash on Delivery options
@@ -199,17 +184,11 @@
             </p>
 
 
-            <h2>9. Coupons and Offers</h2>
+            <h2>8. Offers</h2>
 
             <p>
-                Coupons and promotional offers are subject to their
-                individual terms, validity period, minimum order value,
-                usage limits and other restrictions displayed by us.
-            </p>
-
-            <p>
-                Only one coupon may be applied to an order unless
-                specifically stated otherwise.
+                Promotional offers are subject to their individual terms, validity
+                period, minimum order value and other restrictions shared by us.
             </p>
 
             <p>
@@ -218,7 +197,7 @@
             </p>
 
 
-            <h2>10. Shipping and Delivery</h2>
+            <h2>9. Shipping and Delivery</h2>
 
             <p>
                 Orders are shipped to the address provided by the customer when
@@ -237,7 +216,7 @@
             </p>
 
 
-            <h2>11. Incorrect Address or Contact Information</h2>
+            <h2>10. Incorrect Address or Contact Information</h2>
 
             <p>
                 If an order cannot be delivered because of an incorrect,
@@ -253,7 +232,7 @@
             </p>
 
 
-            <h2>12. Order Cancellation</h2>
+            <h2>11. Order Cancellation</h2>
 
             <p>
                 Cancellation requests may be accepted only before the
@@ -274,7 +253,7 @@
             </p>
 
 
-            <h2>13. Returns and Refunds</h2>
+            <h2>12. Returns and Refunds</h2>
 
             <p>
                 Returns, replacements and refunds are governed by our
@@ -290,7 +269,7 @@
             </p>
 
 
-            <h2>14. Product Authenticity Verification</h2>
+            <h2>13. Product Authenticity Verification</h2>
 
             <p>
                 Certain Purusham Gold products may include a QR code,
@@ -324,7 +303,7 @@
             </p>
 
 
-            <h2>15. Intellectual Property</h2>
+            <h2>14. Intellectual Property</h2>
 
             <p>
                 Website content including text, graphics, logos, images,
@@ -335,7 +314,7 @@
             </p>
 
 
-            <h2>16. Prohibited Use</h2>
+            <h2>15. Prohibited Use</h2>
 
             <p>
                 You must not use the website for fraudulent, unlawful,
@@ -351,14 +330,13 @@
             </p>
 
 
-            <h2>17. Limitation of Liability</h2>
+            <h2>16. Limitation of Liability</h2>
 
             <p>
                 To the extent permitted by applicable law, Purusham Gold
                 will not be responsible for losses resulting from misuse
                 of products, failure to follow product label instructions,
-                incorrect information supplied by customers, unauthorised
-                account access caused by customer negligence, or
+                incorrect information supplied by customers,  or
                 circumstances outside our reasonable control.
             </p>
 
@@ -369,12 +347,10 @@
             </p>
 
 
-            <h2>18. Third-Party Services</h2>
+            <h2>17. Third-Party Services</h2>
 
             <p>
-                Our website may use third-party service providers for
-                payment processing, authentication, shipping, analytics,
-                communication or other website-related services.
+                Our website may use third-party service providers for messaging, shipping, analytics or other website-related services.
             </p>
 
             <p>
@@ -384,7 +360,7 @@
             </p>
 
 
-            <h2>19. Changes to These Terms</h2>
+            <h2>18. Changes to These Terms</h2>
 
             <p>
                 We may update these Terms & Conditions from time to time
@@ -399,7 +375,7 @@
             </p>
 
 
-            <h2>20. Contact</h2>
+            <h2>19. Contact</h2>
 
             <p>
                 If you have questions about these Terms & Conditions,

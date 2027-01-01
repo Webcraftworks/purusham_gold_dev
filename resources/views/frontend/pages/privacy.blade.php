@@ -54,7 +54,6 @@
                 <li>Mobile number</li>
                 <li>Billing and shipping address</li>
                 <li>City, state, country and PIN code</li>
-                <li>Account login information</li>
                 <li>Order and purchase information</li>
                 <li>Product reviews and ratings submitted by you</li>
                 <li>Customer enquiries and messages</li>
@@ -65,16 +64,14 @@
             <h2>2. Payment Information</h2>
 
             <p>
-                Online payments are processed through our authorised
-                payment gateway. We do not intentionally store your
-                complete card, UPI PIN, banking password or other sensitive
-                payment credentials on our website.
+                We do not take payments on this website. Available payment options
+                are shared with you on WhatsApp when your order is confirmed.
             </p>
 
             <p>
-                Payment information may be processed by the payment
-                service provider according to its own privacy and security
-                policies.
+                Please do not share your card PIN, UPI PIN, OTP or banking password
+                with anyone, including in a WhatsApp chat. Your bank or payment app
+                handles your payment under its own privacy policy.
             </p>
 
 
@@ -126,7 +123,7 @@
             <h2>6. Communications</h2>
 
             <p>
-                We may contact you regarding your account, order,
+                We may contact you regarding your order,
                 payment, delivery, cancellation, refund or customer
                 support request.
             </p>
@@ -155,8 +152,7 @@
             <h2>8. Third-Party Services</h2>
 
             <p>
-                Our website may use third-party services such as payment
-                gateways, analytics services
+                Our website may use third-party services such as WhatsApp, analytics services
                 or delivery partners. These providers may process
                 information according to their respective policies.
             </p>
@@ -207,7 +203,7 @@
             <h2>11. Data Retention</h2>
 
             <p>
-                We may retain account, order, transaction and support
+                We may retain customer, order, transaction and support
                 information for as long as reasonably necessary for
                 business operations, customer service, accounting,
                 dispute resolution and applicable legal requirements.

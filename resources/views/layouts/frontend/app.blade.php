@@ -19,7 +19,7 @@
               'site_og_title', 'site_og_description', 'site_og_image',
               'site_canonical_url', 'site_robots',
         ])->pluck('value', 'key');
-        $seoTitle = trim($__env->yieldContent('title', $seoSettings->get('site_title', 'Purusham Gold')));
+        $seoTitle = html_entity_decode(trim($__env->yieldContent('title', $seoSettings->get('site_title', 'Purusham Gold'))), ENT_QUOTES);
         $seoDescription = trim($__env->yieldContent('meta_description', $seoSettings->get('site_meta_description', 'Purusham Gold - Premium Ayurvedic Wellness')));
         $seoImage = trim($__env->yieldContent('og_image')) ?: $seoSettings->get('site_og_image');
     @endphp

@@ -81,6 +81,7 @@ class WhatsAppOrderTest extends TestCase
             $this->get($path)
                 ->assertOk()
                 ->assertSee('https://wa.me/918976453212', false)
+                ->assertDontSeeText(['Checkout', 'checkout', 'Razorpay', 'Shiprocket', 'Add to Cart', 'Login', 'coupon', 'payment gateway'])
                 ->assertDontSee(url('/cart') . '"', false)
                 ->assertDontSee(url('/login') . '"', false);
         }
