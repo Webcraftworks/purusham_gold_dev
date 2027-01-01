@@ -149,4 +149,12 @@ class WhatsAppOrderTest extends TestCase
         $this->assertSame(1, substr_count($html, 'src="' . asset('storage/products/b.png') . '"') - substr_count($html, 'data-media-src="' . asset('storage/products/b.png') . '"'));
         $this->assertStringNotContainsString('<video', $html);
     }
+
+    public function test_how_to_use_html_is_shown_as_plain_steps(): void
+    {
+        $this->assertSame(
+            ['Take one spoon (5g–10g).', 'Drink with water & milk.', 'Recommended Routine: Once daily.'],
+            \App\Support\ProductDescription::steps('<ul><li><strong>Step 1:</strong> Take one spoon (5g–10g).</li><li><strong>Step 2:</strong> Drink with water &amp; milk.</li><li><strong>Recommended Routine:</strong> Once daily.</li></ul>')
+        );
+    }
 }

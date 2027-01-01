@@ -14,11 +14,9 @@ class ProductDescription
         $blocks = [];
         $pendingTitle = null;
 
-        foreach (preg_split('/\R/u', (string) $text) as $line) {
-            $line = trim($line);
-
-            // Blank lines and divider lines
-            if ($line === '' || ! preg_match('/[\p{L}\p{N}]/u', $line)) {
+        foreach (self::lines($text) as $line) {
+            // Divider lines
+            if (! preg_match('/[\p{L}\p{N}]/u', $line)) {
                 continue;
             }
 
@@ -62,6 +60,26 @@ class ProductDescription
         }
 
         return $blocks;
+    }
+
+    /** @return array<int, string> Steps without their own numbering */
+    public static function steps(?string $text): array
+    {
+        $steps = array_map(
+            fn ($line) => trim(preg_replace('/^(step\s*\d+\s*[:.)\-]?|\d+[.)]|[*•\-])\s*/iu', '', $line)),
+            self::lines($text)
+        );
+
+        return array_values(array_filter($steps));
+    }
+
+    /** Plain, non-empty lines. The admin text may be plain or contain HTML. */
+    private static function lines(?string $text): array
+    {
+        $text = preg_replace('/<br\s*\/?>|<\/(li|p|div|h[1-6])>/i', "\n", (string) $text);
+        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return array_values(array_filter(array_map('trim', preg_split('/\R/u', $text))));
     }
 
     private static function addItem(array &$blocks, string $type, array|string $item): void

@@ -22,10 +22,7 @@
     $firstSellingPrice = $firstVariant ? \App\Support\WhatsAppOrder::price($firstVariant) : 0;
     $descriptionBlocks = \App\Support\ProductDescription::blocks($product->description);
 
-    $howToUse = collect(preg_split('/\R/u', (string) $product->how_to_use))
-        ->map(fn ($step) => trim(preg_replace('/^(\d+[.)]|[*•\-])\s*/u', '', trim($step))))
-        ->filter()
-        ->values();
+    $howToUse = collect(\App\Support\ProductDescription::steps($product->how_to_use));
 
     if ($howToUse->isEmpty()) {
         $howToUse = collect([
@@ -197,7 +194,7 @@
                     <h2>Common questions</h2>
                     @foreach($product->faqs as $faq)
                         <details class="pdp-faq">
-                            <summary>{{ $faq->question }} <i class="bi bi-plus-lg"></i></summary>
+                            <summary>{{ preg_replace('/^Q[.:)]\s*/', '', $faq->question) }} <i class="bi bi-plus-lg"></i></summary>
                             <p>{{ $faq->answer }}</p>
                         </details>
                     @endforeach

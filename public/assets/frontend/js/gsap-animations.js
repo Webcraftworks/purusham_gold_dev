@@ -131,6 +131,10 @@
     });
 
     gsap.utils.toArray('main h1:not(#homeHeroCarousel h1), main h2:not(#homeHeroCarousel h2), main h3:not(#homeHeroCarousel h3)').forEach(function (heading) {
+        if (heading.closest('.pdp')) {
+            return;
+        }
+
         gsap.from(heading, {
             autoAlpha: 0,
             y: 14,
