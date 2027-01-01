@@ -26,9 +26,9 @@
 
     if ($howToUse->isEmpty()) {
         $howToUse = collect([
-            'Take one tablespoon of powder once a day, after a meal.',
-            'Place it directly in your mouth.',
-            'Follow with milk or water. Milk works best.',
+            __('Take one tablespoon of powder once a day, after a meal.'),
+            __('Place it directly in your mouth.'),
+            __('Follow with milk or water. Milk works best.'),
         ]);
     }
 @endphp
@@ -38,8 +38,8 @@
 <div class="pdp">
     <div class="container">
 
-        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ route('products.index') }}"><i class="bi bi-chevron-left"></i> All products</a>
+        <nav class="pdp-breadcrumb" aria-label="{{ __('Breadcrumb') }}">
+            <a href="{{ route('products.index') }}"><i class="bi bi-chevron-left"></i> {{ __('All products') }}</a>
         </nav>
 
         <div class="pdp-top">
@@ -100,19 +100,19 @@
                     <p class="pdp-rating">
                         <i class="bi bi-star-fill"></i>
                         {{ number_format($averageRating, 1) }}
-                        <span>({{ $approvedReviewsCount }} {{ $approvedReviewsCount === 1 ? 'review' : 'reviews' }})</span>
+                        <span>({{ $approvedReviewsCount }})</span>
                     </p>
                 @endif
 
                 <div class="pdp-price">
                     <strong id="productPrice">₹{{ number_format($firstSellingPrice, 2) }}</strong>
                     <del id="productOriginalPrice" @if($firstSellingPrice >= $firstPrice) style="display:none" @endif>₹{{ number_format($firstPrice, 2) }}</del>
-                    <span>Inclusive of all taxes</span>
+                    <span>{{ __('Inclusive of all taxes') }}</span>
                 </div>
 
                 @if($product->variants->count() > 1)
                     <div class="pdp-packs">
-                        <p>Choose pack</p>
+                        <p>{{ __('Choose pack') }}</p>
                         <div>
                             @foreach($product->variants as $variant)
                                 <button
@@ -126,7 +126,7 @@
                         </div>
                     </div>
                 @elseif(filled($firstVariant?->weight))
-                    <p class="pdp-single-pack">Pack size: <strong>{{ $firstVariant->weight }}</strong></p>
+                    <p class="pdp-single-pack">{{ __('Pack size:') }} <strong>{{ $firstVariant->weight }}</strong></p>
                 @endif
 
                 @include('frontend.partials.whatsapp-button', [
@@ -136,13 +136,13 @@
                 ])
 
                 @if($product->status !== 'coming_soon')
-                    <p class="pdp-note">WhatsApp opens with your product details filled in. Just press send.</p>
+                    <p class="pdp-note">{{ __('WhatsApp opens with your product details filled in. Just press send.') }}</p>
                 @endif
 
                 <ul class="pdp-trust">
-                    <li><i class="bi bi-chat-dots"></i> Talk to us before you order</li>
-                    <li><i class="bi bi-truck"></i> Delivered to your address</li>
-                    <li><i class="bi bi-arrow-counterclockwise"></i> <a href="{{ route('refund') }}">Damaged or wrong product policy</a></li>
+                    <li><i class="bi bi-chat-dots"></i> {{ __('Talk to us before you order') }}</li>
+                    <li><i class="bi bi-truck"></i> {{ __('Delivered to your address') }}</li>
+                    <li><i class="bi bi-arrow-counterclockwise"></i> <a href="{{ route('refund') }}">{{ __('Damaged or wrong product policy') }}</a></li>
                 </ul>
             </div>
 
@@ -152,7 +152,7 @@
 
             @if($descriptionBlocks)
                 <div class="pdp-block">
-                    <h2>About this product</h2>
+                    <h2>{{ __('About this product') }}</h2>
 
                     @foreach($descriptionBlocks as $block)
                         @if($block['type'] === 'heading')
@@ -180,22 +180,22 @@
             @endif
 
             <div class="pdp-block">
-                <h2>How to use</h2>
+                <h2>{{ __('How to use') }}</h2>
                 <ol class="pdp-steps">
                     @foreach($howToUse as $step)
                         <li>{{ $step }}</li>
                     @endforeach
                 </ol>
-                <p class="pdp-caution">Always follow the directions on the label. Ask a doctor first if you take medicine or have a health condition.</p>
+                <p class="pdp-caution">{{ __('Always follow the directions on the label. Ask a doctor first if you take medicine or have a health condition.') }}</p>
             </div>
 
             @if($product->faqs->count())
                 <div class="pdp-block">
-                    <h2>Common questions</h2>
+                    <h2>{{ __('Common questions') }}</h2>
                     @foreach($product->faqs as $faq)
                         <details class="pdp-faq">
-                            <summary>{{ preg_replace('/^Q[.:)]\s*/', '', $faq->question) }} <i class="bi bi-plus-lg"></i></summary>
-                            <p>{{ $faq->answer }}</p>
+                            <summary>{{ \App\Support\Translate::text(preg_replace('/^Q[.:)]\s*/', '', $faq->question)) }} <i class="bi bi-plus-lg"></i></summary>
+                            <p>{{ \App\Support\Translate::text($faq->answer) }}</p>
                         </details>
                     @endforeach
                 </div>
@@ -203,11 +203,27 @@
 
         </div>
 
-        @include('frontend.products.partials.detail-lower')
+        @if($product->reviews->count())
+            <div class="pdp-block">
+                <h2>{{ __('What customers say') }}</h2>
+                <div class="home-reviews">
+                    @foreach($product->reviews as $review)
+                        <figure>
+                            <p class="home-stars" aria-hidden="true">{{ str_repeat('★', (int) $review->rating) }}</p>
+                            <blockquote>{{ $review->review }}</blockquote>
+                            @if($review->image && $review->media_type !== 'video')
+                                <img src="{{ asset('storage/' . ltrim($review->image, '/')) }}" alt="" loading="lazy" class="review-photo">
+                            @endif
+                            <figcaption>{{ $review->name }}</figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+            </div>
+        @endif
 
         @if($similarProducts->count())
             <div class="pdp-similar">
-                <h2>You may also like</h2>
+                <h2>{{ __('You may also like') }}</h2>
                 <div class="pdp-similar-grid">
                     @foreach($similarProducts as $similarProduct)
                         @php
@@ -234,10 +250,10 @@
 </div>
 
 <div id="productMediaViewer" class="product-media-viewer" aria-hidden="true">
-    <button type="button" class="product-media-close" aria-label="Close photo"><i class="bi bi-x-lg"></i></button>
+    <button type="button" class="product-media-close" aria-label="{{ __('Close photo') }}"><i class="bi bi-x-lg"></i></button>
     @if($productImages->count() > 1)
-        <button type="button" class="product-media-nav product-media-prev" aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
-        <button type="button" class="product-media-nav product-media-next" aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
+        <button type="button" class="product-media-nav product-media-prev" aria-label="{{ __('Previous photo') }}"><i class="bi bi-chevron-left"></i></button>
+        <button type="button" class="product-media-nav product-media-next" aria-label="{{ __('Next photo') }}"><i class="bi bi-chevron-right"></i></button>
     @endif
     <div class="product-media-viewer-stage">
         <div id="productMediaViewerContent"></div>
@@ -262,7 +278,9 @@
 @endsection
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('assets/frontend/css/product.css') }}?v={{ filemtime(public_path('assets/frontend/css/product.css')) }}">
+@foreach(['product', 'home'] as $sheet)
+<link rel="stylesheet" href="{{ asset("assets/frontend/css/{$sheet}.css") }}?v={{ filemtime(public_path("assets/frontend/css/{$sheet}.css")) }}">
+@endforeach
 @endpush
 
 @push('scripts')

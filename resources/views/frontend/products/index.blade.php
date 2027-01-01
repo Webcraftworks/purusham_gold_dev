@@ -1,6 +1,6 @@
 @extends('layouts.frontend.app')
 
-@section('title', 'Shop | Purusham Gold')
+@section('title', __('Shop | Purusham Gold'))
 
 @section('content')
 
@@ -8,23 +8,23 @@
     <div class="container">
 
         <div class="page-intro">
-            <h1>Our products</h1>
-            <p>Choose a product and tap the WhatsApp button to order.</p>
+            <h1>{{ __('Our products') }}</h1>
+            <p>{{ __('Choose a product and tap the WhatsApp button to order.') }}</p>
         </div>
 
         {{-- Search and sorting only help once there are several products --}}
         @if($products->total() > 3 || filled($search))
             <div class="shop-tools">
                 <div>
-                    <label for="productSearch">Search</label>
-                    <input type="search" id="productSearch" value="{{ $search }}" placeholder="Product name">
+                    <label for="productSearch">{{ __('Search') }}</label>
+                    <input type="search" id="productSearch" value="{{ $search }}" placeholder="{{ __('Product name') }}">
                 </div>
                 <div>
-                    <label for="productSort">Sort by</label>
+                    <label for="productSort">{{ __('Sort by') }}</label>
                     <select id="productSort">
-                        <option value="latest">Newest</option>
-                        <option value="price_low">Price: low to high</option>
-                        <option value="price_high">Price: high to low</option>
+                        <option value="latest">{{ __('Newest') }}</option>
+                        <option value="price_low">{{ __('Price: low to high') }}</option>
+                        <option value="price_high">{{ __('Price: high to low') }}</option>
                     </select>
                 </div>
             </div>
@@ -77,7 +77,7 @@ $(document).ready(function () {
             }
 
             container.removeClass('is-loading');
-            showToast('error', 'Products could not be loaded. Please try again.');
+            showToast('error', @json(__('Products could not be loaded. Please try again.')));
         });
     }
 

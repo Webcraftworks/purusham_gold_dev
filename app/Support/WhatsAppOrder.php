@@ -45,7 +45,7 @@ class WhatsAppOrder
 
     public static function url(string $message = 'Hi Purusham Gold, I want to place an order.'): string
     {
-        return 'https://wa.me/' . self::number() . '?text=' . rawurlencode($message);
+        return 'https://wa.me/' . self::number() . '?text=' . rawurlencode(__($message));
     }
 
     public static function productUrl(Product $product, ?ProductVariant $variant = null): string
@@ -54,22 +54,22 @@ class WhatsAppOrder
 
         $lines = [
             $soldOut
-                ? 'Hi Purusham Gold, when will this product be available?'
-                : 'Hi Purusham Gold, I want to order:',
+                ? __('Hi Purusham Gold, when will this product be available?')
+                : __('Hi Purusham Gold, I want to order:'),
             '',
             '*' . $product->name . '*',
         ];
 
         if ($variant) {
             if (filled($variant->weight)) {
-                $lines[] = 'Pack: ' . $variant->weight;
+                $lines[] = __('Pack') . ': ' . $variant->weight;
             }
 
-            $lines[] = 'Price: ₹' . number_format(self::price($variant), 2);
+            $lines[] = __('Price') . ': ₹' . number_format(self::price($variant), 2);
         }
 
         if (! $soldOut) {
-            $lines[] = 'Quantity: 1';
+            $lines[] = __('Quantity') . ': 1';
         }
 
         $lines[] = '';

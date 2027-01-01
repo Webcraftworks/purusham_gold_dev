@@ -5,7 +5,7 @@
 
         <span class="nav-icon"><i class="bi bi-house-door-fill"></i></span>
 
-        <small>Home</small>
+        <small>{{ __('Home') }}</small>
 
     </a>
 
@@ -15,7 +15,7 @@
 
         <span class="nav-icon"><i class="bi bi-bag-fill"></i></span>
 
-        <small>Shop</small>
+        <small>{{ __('Shop') }}</small>
 
     </a>
 
@@ -25,7 +25,7 @@
 
         <span class="nav-icon"><i class="bi bi-whatsapp"></i></span>
 
-        <small>WhatsApp</small>
+        <small>{{ __('WhatsApp') }}</small>
 
     </a>
 

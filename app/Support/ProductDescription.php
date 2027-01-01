@@ -15,6 +15,8 @@ class ProductDescription
         $pendingTitle = null;
 
         foreach (self::lines($text) as $line) {
+            $line = Translate::text($line);
+
             // Divider lines
             if (! preg_match('/[\p{L}\p{N}]/u', $line)) {
                 continue;
@@ -36,7 +38,7 @@ class ProductDescription
                 continue;
             }
 
-            $isShort = mb_strlen($line) <= 60 && ! preg_match('/[.!,;]$/u', $line);
+            $isShort = mb_strlen($line) <= 60 && ! preg_match('/[.!,;।]$/u', $line);
 
             // An emoji title such as "⚡ Energy Support", explained on the next line
             if ($isShort && preg_match('/^[^\p{L}\p{N}"\'(]+(.+)$/u', $line, $match)) {
@@ -46,7 +48,7 @@ class ProductDescription
 
             if ($isShort) {
                 // The page already shows the product name as its title
-                if ($blocks !== [] || mb_strtoupper($line) !== $line) {
+                if ($blocks !== [] || ! preg_match('/\p{Lu}/u', $line) || mb_strtoupper($line) !== $line) {
                     $blocks[] = ['type' => 'heading', 'text' => rtrim($line, ': ')];
                 }
                 continue;
@@ -70,7 +72,7 @@ class ProductDescription
             self::lines($text)
         );
 
-        return array_values(array_filter($steps));
+        return array_map(Translate::text(...), array_values(array_filter($steps)));
     }
 
     /** Plain, non-empty lines. The admin text may be plain or contain HTML. */

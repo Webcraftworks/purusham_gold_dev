@@ -3,7 +3,7 @@
 @if($product->status === 'coming_soon')
     <button type="button" class="btn btn-outline-gold {{ $class ?? '' }}" disabled>
         <i class="bi bi-clock"></i>
-        Coming Soon
+        {{ __('Coming Soon') }}
     </button>
 @else
     <a
@@ -14,6 +14,6 @@
         onclick="event.stopPropagation()"
     >
         <i class="bi bi-whatsapp"></i>
-        {{ $soldOut ? 'Ask on WhatsApp' : 'Order on WhatsApp' }}
+        {{ $soldOut ? __('Ask on WhatsApp') : __('Order on WhatsApp') }}
     </a>
 @endif

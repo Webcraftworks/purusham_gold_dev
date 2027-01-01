@@ -1,15 +1,15 @@
 @php
     $announcementValue = \App\Models\Setting::where('key', 'announcement_bar')->value('value');
     $announcements = collect(preg_split('/\r\n|\r|\n/', (string) $announcementValue))
-        ->map(fn ($message) => trim($message))
+        ->map(fn ($message) => \App\Support\Translate::text(trim($message)))
         ->filter()
         ->values();
 
     if ($announcements->isEmpty()) {
         $announcements = collect([
-            "Premium men's wellness",
-            'Order on WhatsApp',
-            'Reliable delivery',
+            __("Premium men's wellness"),
+            __('Order on WhatsApp'),
+            __('Reliable delivery'),
         ]);
     }
 @endphp

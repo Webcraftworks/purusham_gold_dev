@@ -1,6 +1,6 @@
 @extends('layouts.frontend.app')
 
-@section('title', 'Purusham Gold | Premium Herbal Wellness')
+@section('title', __('Purusham Gold | Premium Herbal Wellness'))
 
 @php
     $photosOf = fn ($product) => collect([$product->featured_image])
@@ -17,7 +17,7 @@
 
     $blocks = collect(\App\Support\ProductDescription::blocks($featuredProduct?->description))->values();
     $ingredientHeading = $blocks->search(
-        fn ($block) => $block['type'] === 'heading' && preg_match('/ingredient|inside/i', $block['text'])
+        fn ($block) => $block['type'] === 'heading' && preg_match('/ingredient|inside|सामग्री/iu', $block['text'])
     );
     $ingredientBlock = $ingredientHeading === false ? null : $blocks->get($ingredientHeading + 1);
     $ingredients = ($ingredientBlock['type'] ?? null) === 'points' ? $ingredientBlock['items'] : [];
@@ -32,13 +32,13 @@
     <div class="home-hero">
         <div class="container">
             <div class="home-hero-text">
-                <h1>Strength. Stamina. Vitality.</h1>
-                <p>Herbal wellness for men, made with traditional Indian herbs. Order in one WhatsApp message.</p>
+                <h1>{{ __('Strength. Stamina. Vitality.') }}</h1>
+                <p>{{ __('Herbal wellness for men, made with traditional Indian herbs. Order in one WhatsApp message.') }}</p>
                 <div class="home-actions">
                     <a href="{{ \App\Support\WhatsAppOrder::url() }}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
-                        <i class="bi bi-whatsapp"></i> Order on WhatsApp
+                        <i class="bi bi-whatsapp"></i> {{ __('Order on WhatsApp') }}
                     </a>
-                    <a href="{{ route('products.index') }}" class="home-link">See products <i class="bi bi-arrow-right"></i></a>
+                    <a href="{{ route('products.index') }}" class="home-link">{{ __('See products') }} <i class="bi bi-arrow-right"></i></a>
                 </div>
             </div>
 
@@ -73,8 +73,8 @@
         <div class="home-part">
             <div class="container">
                 <div class="home-head">
-                    <h2>Our products</h2>
-                    <a href="{{ route('products.index') }}" class="home-link">View all <i class="bi bi-arrow-right"></i></a>
+                    <h2>{{ __('Our products') }}</h2>
+                    <a href="{{ route('products.index') }}" class="home-link">{{ __('View all') }} <i class="bi bi-arrow-right"></i></a>
                 </div>
 
                 <div class="home-products {{ $homeProducts->count() === 1 ? 'is-single' : '' }}">
@@ -88,11 +88,11 @@
 
     <div class="home-part home-order">
         <div class="container">
-            <h2>How to order</h2>
+            <h2>{{ __('How to order') }}</h2>
             <ol class="pdp-steps">
-                <li><span><strong>Choose your product</strong> Tap the green WhatsApp button next to it.</span></li>
-                <li><span><strong>Press send</strong> The product name and price are already in the message.</span></li>
-                <li><span><strong>Share your address</strong> We confirm payment and delivery in the chat.</span></li>
+                <li><span><strong>{{ __('Choose your product') }}</strong> {{ __('Tap the green WhatsApp button next to it.') }}</span></li>
+                <li><span><strong>{{ __('Press send') }}</strong> {{ __('The product name and price are already in the message.') }}</span></li>
+                <li><span><strong>{{ __('Share your address') }}</strong> {{ __('We confirm payment and delivery in the chat.') }}</span></li>
             </ol>
         </div>
     </div>
@@ -101,8 +101,8 @@
         <div class="home-part" id="ingredients">
             <div class="container">
                 <div class="home-head">
-                    <h2>What’s inside</h2>
-                    <a href="{{ route('products.show', $featuredProduct->slug) }}" class="home-link">Full details <i class="bi bi-arrow-right"></i></a>
+                    <h2>{{ __('What’s inside') }}</h2>
+                    <a href="{{ route('products.show', $featuredProduct->slug) }}" class="home-link">{{ __('Full details') }} <i class="bi bi-arrow-right"></i></a>
                 </div>
                 <dl class="pdp-points home-ingredients">
                     @foreach($ingredients as $ingredient)
@@ -119,7 +119,7 @@
     @if($homeReviews->count())
         <div class="home-part">
             <div class="container">
-                <h2>What customers say</h2>
+                <h2>{{ __('What customers say') }}</h2>
                 <div class="home-reviews">
                     @foreach($homeReviews->take(6) as $review)
                         <figure>
@@ -137,13 +137,13 @@
         <div class="home-part">
             <div class="container home-narrow">
                 <div class="home-head">
-                    <h2>Common questions</h2>
-                    <a href="{{ route('faq') }}" class="home-link">All FAQs <i class="bi bi-arrow-right"></i></a>
+                    <h2>{{ __('Common questions') }}</h2>
+                    <a href="{{ route('faq') }}" class="home-link">{{ __('All FAQs') }} <i class="bi bi-arrow-right"></i></a>
                 </div>
                 @foreach($faqs as $faq)
                     <details class="pdp-faq">
-                        <summary>{{ preg_replace('/^Q[.:)]\s*/', '', $faq->question) }} <i class="bi bi-plus-lg"></i></summary>
-                        <p>{{ $faq->answer }}</p>
+                        <summary>{{ \App\Support\Translate::text(preg_replace('/^Q[.:)]\s*/', '', $faq->question)) }} <i class="bi bi-plus-lg"></i></summary>
+                        <p>{{ \App\Support\Translate::text($faq->answer) }}</p>
                     </details>
                 @endforeach
             </div>
@@ -154,8 +154,8 @@
         <div class="home-part">
             <div class="container">
                 <div class="home-head">
-                    <h2>Wellness guide</h2>
-                    <a href="{{ route('blogs.index') }}" class="home-link">All articles <i class="bi bi-arrow-right"></i></a>
+                    <h2>{{ __('Wellness guide') }}</h2>
+                    <a href="{{ route('blogs.index') }}" class="home-link">{{ __('All articles') }} <i class="bi bi-arrow-right"></i></a>
                 </div>
                 <div class="home-blogs">
                     @foreach($homeBlogs->take(3) as $blog)
@@ -174,18 +174,18 @@
 
     <div class="home-part home-final">
         <div class="container home-narrow">
-            <h2>Have a question before you order?</h2>
-            <p>Message us on WhatsApp. We will help you choose the right product.</p>
+            <h2>{{ __('Have a question before you order?') }}</h2>
+            <p>{{ __('Message us on WhatsApp. We will help you choose the right product.') }}</p>
             <a href="{{ \App\Support\WhatsAppOrder::url('Hi Purusham Gold, I have a question.') }}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
-                <i class="bi bi-whatsapp"></i> Chat on WhatsApp
+                <i class="bi bi-whatsapp"></i> {{ __('Chat on WhatsApp') }}
             </a>
 
             <form class="home-newsletter" id="newsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST">
                 @csrf
-                <label for="newsletterEmail">Get product updates by email</label>
+                <label for="newsletterEmail">{{ __('Get product updates by email') }}</label>
                 <div>
                     <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
-                    <button type="submit">Subscribe</button>
+                    <button type="submit">{{ __('Subscribe') }}</button>
                 </div>
             </form>
         </div>
@@ -211,7 +211,7 @@ $('#newsletterForm').on('submit', function (event) {
     const button = form.find('button[type="submit"]');
 
     button.prop('disabled', true).html(
-        '<span class="spinner-border spinner-border-sm me-2"></span> Subscribing...'
+        '<span class="spinner-border spinner-border-sm me-2"></span> ' + @json(__('Subscribing...'))
     );
 
     $.ajax({
@@ -225,10 +225,10 @@ $('#newsletterForm').on('submit', function (event) {
             }
         },
         error: function (xhr) {
-            showToast('error', xhr.responseJSON?.message || 'Unable to subscribe right now.');
+            showToast('error', xhr.responseJSON?.message || @json(__('Unable to subscribe right now.')));
         },
         complete: function () {
-            button.prop('disabled', false).text('Subscribe');
+            button.prop('disabled', false).text(@json(__('Subscribe')));
         }
     });
 });

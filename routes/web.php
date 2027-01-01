@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Middleware\SetLanguage;
+
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\RoleController;
@@ -25,6 +27,14 @@ use App\Http\Controllers\Frontend\EnquiryController as FrontendEnquiryController
 use App\Http\Controllers\Frontend\NewsletterController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/language/{language}', function (string $language) {
+    // Only the path is used, so the link can never send visitors to another site.
+    $path = parse_url((string) url()->previous(), PHP_URL_PATH) ?: '/';
+
+    return redirect()->to(url(str_starts_with($path, '/language') ? '/' : $path))
+        ->withCookie(cookie(SetLanguage::COOKIE, $language, 60 * 24 * 365));
+})->whereIn('language', SetLanguage::LANGUAGES)->name('language');
 
 // Orders are taken on WhatsApp. Old cart, checkout and account links go to the shop.
 Route::get('/{closedPage}', fn () => redirect()->route('products.index'))
@@ -155,3 +165,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         });
     });
 });
+
+// Keeps the chosen language on the "page not found" page
+Route::fallback(fn () => abort(404));

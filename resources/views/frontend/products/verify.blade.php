@@ -1,6 +1,6 @@
 @extends('layouts.frontend.app')
 
-@section('title', 'Product Authenticity | Purusham Gold')
+@section('title', __('Product Authenticity | Purusham Gold'))
 
 @section('content')
 <section class="pg-verify-page">
@@ -8,16 +8,16 @@
         <img src="{{ asset('assets/frontend/images/horizontel.png') }}" alt="Purusham Gold" class="pg-verify-logo">
 
         @if($product)
-            <div class="pg-verify-badge"><i class="bi bi-patch-check-fill"></i> AUTHENTIC PRODUCT</div>
-            <h1>Scan Verified</h1>
-            <p class="pg-verify-lead">This product is genuine and verified by Purusham Gold.</p>
+            <div class="pg-verify-badge"><i class="bi bi-patch-check-fill"></i> {{ __('AUTHENTIC PRODUCT') }}</div>
+            <h1>{{ __('Scan Verified') }}</h1>
+            <p class="pg-verify-lead">{{ __('This product is genuine and verified by Purusham Gold.') }}</p>
             <div class="pg-verify-product">{{ $product->name }}</div>
-            <div class="pg-verify-code">Unique Authentication Code: <strong>{{ strtoupper($product->authenticity_code) }}</strong></div>
+            <div class="pg-verify-code">{{ __('Unique Authentication Code:') }} <strong>{{ strtoupper($product->authenticity_code) }}</strong></div>
         @else
-            <div class="pg-verify-badge pg-verify-invalid"><i class="bi bi-exclamation-triangle-fill"></i> VERIFICATION FAILED</div>
-            <h1>Code Not Recognized</h1>
-            <p class="pg-verify-lead">This authentication code could not be verified. Please contact Purusham Gold support.</p>
-            <div class="pg-verify-code">Code checked: <strong>{{ strtoupper($code) }}</strong></div>
+            <div class="pg-verify-badge pg-verify-invalid"><i class="bi bi-exclamation-triangle-fill"></i> {{ __('VERIFICATION FAILED') }}</div>
+            <h1>{{ __('Code Not Recognized') }}</h1>
+            <p class="pg-verify-lead">{{ __('This authentication code could not be verified. Please contact Purusham Gold support.') }}</p>
+            <div class="pg-verify-code">{{ __('Code checked:') }} <strong>{{ strtoupper($code) }}</strong></div>
         @endif
     </div>
 </section>

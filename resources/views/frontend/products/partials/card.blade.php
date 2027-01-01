@@ -39,6 +39,6 @@
             'variant' => $variant,
             'class' => 'w-100',
         ])
-        <a href="{{ route('products.show', $product->slug) }}" class="home-link">See details <i class="bi bi-arrow-right"></i></a>
+        <a href="{{ route('products.show', $product->slug) }}" class="home-link">{{ __('See details') }} <i class="bi bi-arrow-right"></i></a>
     </div>
 </article>

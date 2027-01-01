@@ -188,4 +188,28 @@ class WhatsAppOrderTest extends TestCase
         $this->get('/products')->assertOk()->assertSee('Honey &amp; Garlic Blend', false)->assertDontSee('id="productSearch"', false);
         $this->get('/products?search=nothing')->assertOk()->assertSee('No products found')->assertSee('id="productSearch"', false);
     }
+
+    public function test_english_is_default_and_visitors_can_switch_to_hindi(): void
+    {
+        $this->product(['description' => "What's Inside (Key Ingredients):\nAmla: Rich in natural vitamin C and antioxidants for daily immunity."]);
+
+        $this->get('/')->assertSee('<html lang="en">', false)->assertSee('Our products')->assertDontSee('id="headerSearchPanel"', false);
+
+        $this->from('/contact')->get('/language/hi')->assertRedirect('/contact')->assertCookie('site_language', 'hi');
+        $this->from('https://other.example/page')->get('/language/hi')->assertRedirect(url('/page'));
+        $this->get('/language/fr')->assertNotFound();
+
+        $pages = ['/', '/products', '/products/honey-garlic', '/about-us', '/contact', '/faq', '/how-to-order', '/campaign', '/blogs', '/refund-policy', '/terms-and-conditions', '/privacy-policy', '/verify/ABC123'];
+
+        foreach ($pages as $page) {
+            $this->withCookie('site_language', 'hi')->get($page)
+                ->assertOk()
+                ->assertSee('<html lang="hi">', false)
+                ->assertSee('हमारे बारे में');
+        }
+
+        $this->withCookie('site_language', 'hi')->get('/')->assertSee('आँवला')->assertDontSee('Our products');
+        $this->withCookie('site_language', 'hi')->get('/no-such-page')->assertNotFound()->assertSee('पेज नहीं मिला');
+        $this->withCookie('site_language', 'hi')->get('/admin/login')->assertSee('Welcome back');
+    }
 }

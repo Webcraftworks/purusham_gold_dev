@@ -20,7 +20,7 @@ class NewsletterController extends Controller
         if (NewsletterSubscriber::where('email', $email)->exists()) {
             return response()->json([
                 'success' => false,
-                'message' => 'This email is already subscribed.',
+                'message' => __('This email is already subscribed.'),
             ], 409);
         }
 
@@ -31,7 +31,7 @@ class NewsletterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'You have subscribed successfully.',
+            'message' => __('You have subscribed successfully.'),
         ]);
     }
 }

@@ -13,8 +13,8 @@
                         <i class="bi bi-whatsapp"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>ORDER ON WHATSAPP</strong>
-                        <span>Quick and simple ordering</span>
+                        <strong>{{ __('ORDER ON WHATSAPP') }}</strong>
+                        <span>{{ __('Quick and simple ordering') }}</span>
                     </div>
                 </div>
 
@@ -23,8 +23,8 @@
                         <i class="bi bi-patch-check"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>QUALITY FOCUSED</strong>
-                        <span>Premium wellness products</span>
+                        <strong>{{ __('QUALITY FOCUSED') }}</strong>
+                        <span>{{ __('Premium wellness products') }}</span>
                     </div>
                 </div>
 
@@ -33,8 +33,8 @@
                         <i class="bi bi-box-seam"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>RELIABLE DELIVERY</strong>
-                        <span>Delivered to your address</span>
+                        <strong>{{ __('RELIABLE DELIVERY') }}</strong>
+                        <span>{{ __('Delivered to your address') }}</span>
                     </div>
                 </div>
 
@@ -43,8 +43,8 @@
                         <i class="bi bi-headset"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>CUSTOMER SUPPORT</strong>
-                        <span>We're here to help</span>
+                        <strong>{{ __('CUSTOMER SUPPORT') }}</strong>
+                        <span>{{ __('We\'re here to help') }}</span>
                     </div>
                 </div>
 
@@ -58,8 +58,8 @@
                         <i class="bi bi-whatsapp"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>ORDER ON WHATSAPP</strong>
-                        <span>Quick and simple ordering</span>
+                        <strong>{{ __('ORDER ON WHATSAPP') }}</strong>
+                        <span>{{ __('Quick and simple ordering') }}</span>
                     </div>
                 </div>
 
@@ -68,8 +68,8 @@
                         <i class="bi bi-patch-check"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>QUALITY FOCUSED</strong>
-                        <span>Premium wellness products</span>
+                        <strong>{{ __('QUALITY FOCUSED') }}</strong>
+                        <span>{{ __('Premium wellness products') }}</span>
                     </div>
                 </div>
 
@@ -78,8 +78,8 @@
                         <i class="bi bi-box-seam"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>RELIABLE DELIVERY</strong>
-                        <span>Delivered to your address</span>
+                        <strong>{{ __('RELIABLE DELIVERY') }}</strong>
+                        <span>{{ __('Delivered to your address') }}</span>
                     </div>
                 </div>
 
@@ -88,8 +88,8 @@
                         <i class="bi bi-headset"></i>
                     </div>
                     <div class="pg-footer-trust-text">
-                        <strong>CUSTOMER SUPPORT</strong>
-                        <span>We're here to help</span>
+                        <strong>{{ __('CUSTOMER SUPPORT') }}</strong>
+                        <span>{{ __('We\'re here to help') }}</span>
                     </div>
                 </div>
 
@@ -116,26 +116,24 @@
                 <div class="pg-footer-line"></div>
 
                 <p>
-                    Premium herbal wellness crafted for modern men.
-                    Discover a refined blend of tradition, quality and
-                    everyday vitality.
+                    {{ __('Premium herbal wellness crafted for modern men. Discover a refined blend of tradition, quality and everyday vitality.') }}
                 </p>
 
                 <div class="pg-footer-badges">
 
                     <div>
                         <i class="bi bi-star-fill"></i>
-                        <span>Herbal<br>Blend</span>
+                        <span>{{ __('Herbal') }}<br>{{ __('Blend') }}</span>
                     </div>
 
                     <div>
                         <i class="bi bi-whatsapp"></i>
-                        <span>WhatsApp<br>Ordering</span>
+                        <span>{{ __('WhatsApp') }}<br>{{ __('Ordering') }}</span>
                     </div>
 
                     <div>
                         <i class="bi bi-truck"></i>
-                        <span>Reliable<br>Delivery</span>
+                        <span>{{ __('Reliable') }}<br>{{ __('Delivery') }}</span>
                     </div>
 
                 </div>
@@ -146,13 +144,13 @@
             {{-- COMPANY --}}
             <div class="pg-footer-links">
 
-                <h6>COMPANY</h6>
+                <h6>{{ __('COMPANY') }}</h6>
 
-                <a href="{{ route('home') }}">Home</a>
-                <a href="{{ route('about') }}">About Us</a>
-                <a href="{{ route('blogs.index') }}">Blogs</a>
-                <a href="{{ route('products.index') }}">Shop</a>
-                <a href="{{ route('contact') }}">Contact Us</a>
+                <a href="{{ route('home') }}">{{ __('Home') }}</a>
+                <a href="{{ route('about') }}">{{ __('About Us') }}</a>
+                <a href="{{ route('blogs.index') }}">{{ __('Blogs') }}</a>
+                <a href="{{ route('products.index') }}">{{ __('Shop') }}</a>
+                <a href="{{ route('contact') }}">{{ __('Contact Us') }}</a>
 
             </div>
 
@@ -160,12 +158,12 @@
             {{-- POLICIES --}}
             <div class="pg-footer-links">
 
-                <h6>POLICIES</h6>
+                <h6>{{ __('POLICIES') }}</h6>
 
-                <a href="{{ route('faq') }}">FAQ</a>
-                <a href="{{ route('privacy') }}">Privacy Policy</a>
-                <a href="{{ route('refund') }}">Cancellation & Refund Policy</a>
-                <a href="{{ route('terms') }}">Terms &amp; Conditions</a>
+                <a href="{{ route('faq') }}">{{ __('FAQ') }}</a>
+                <a href="{{ route('privacy') }}">{{ __('Privacy Policy') }}</a>
+                <a href="{{ route('refund') }}">{{ __('Cancellation & Refund Policy') }}</a>
+                <a href="{{ route('terms') }}">{{ __('Terms & Conditions') }}</a>
 
             </div>
 
@@ -173,13 +171,13 @@
             {{-- ORDER --}}
             <div class="pg-footer-links">
 
-                <h6>ORDER</h6>
+                <h6>{{ __('ORDER') }}</h6>
 
-                <a href="{{ route('how-to-order') }}">How To Order</a>
+                <a href="{{ route('how-to-order') }}">{{ __('How To Order') }}</a>
 
-                <a href="{{ \App\Support\WhatsAppOrder::url() }}" target="_blank" rel="noopener">Order on WhatsApp</a>
+                <a href="{{ \App\Support\WhatsAppOrder::url() }}" target="_blank" rel="noopener">{{ __('Order on WhatsApp') }}</a>
 
-                <a href="{{ route('products.index') }}">Shop Now</a>
+                <a href="{{ route('products.index') }}">{{ __('Shop Now') }}</a>
 
             </div>
 
@@ -191,12 +189,11 @@
 
             <div>
                 © {{ date('Y') }}
-                <strong>PURUSHAM GOLD</strong>.
-                All Rights Reserved.
+                <strong>PURUSHAM GOLD</strong>{{ __('. All Rights Reserved.') }}
             </div>
 
             <div class="pg-footer-credit">
-                Designed &amp; Developed by
+                {{ __('Designed & Developed by') }}
 
                 <a href="https://www.instagram.com/elitewebsdesign_?igsi=MXNjZzAwZXV0cnp6&utm_source=qr"
                    target="_blank"
@@ -210,7 +207,7 @@
                 <a href="https://www.instagram.com/purushamgold"
                    target="_blank"
                    rel="noopener noreferrer"
-                   aria-label="Purusham Gold on Instagram">
+                   aria-label="{{ __('Purusham Gold on Instagram') }}">
                     <i class="bi bi-instagram"></i>
                 </a>
 

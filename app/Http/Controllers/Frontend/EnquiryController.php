@@ -17,7 +17,10 @@ class EnquiryController extends Controller
 {
     public function campaign()
     {
-        return view('frontend.pages.campaign');
+        $product = Product::with('images')->where('status', 'active')->latest()->first();
+        $photo = $product?->featured_image ?: $product?->images->first()?->image;
+
+        return view('frontend.pages.campaign', compact('product', 'photo'));
     }
 
     public function campaignStore(Request $request): JsonResponse
@@ -33,17 +36,17 @@ class EnquiryController extends Controller
             'mobile' => $validated['mobile'],
             'email' => $validated['email'] ?? null,
             'subject' => 'Campaign Lead',
-            'message' => 'Lead captured from the campaign page.',
+            'message' => __('Lead captured from the campaign page.'),
             'status' => 'new',
         ]);
         if (! $this->notifyAdmins($enquiry)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Your enquiry was saved, but the notification email could not be sent. Please try again later.',
+                'message' => __('Your enquiry was saved, but the notification email could not be sent. Please try again later.'),
             ], 503);
         }
 
-        return response()->json(['success' => true, 'message' => 'Thank you. We will contact you shortly.']);
+        return response()->json(['success' => true, 'message' => __('Thank you. We will contact you shortly.')]);
     }
 
     public function store(Request $request): JsonResponse
@@ -60,13 +63,13 @@ class EnquiryController extends Controller
         if (! $this->notifyAdmins($enquiry)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Your enquiry was saved, but the notification email could not be sent. Please try again later.',
+                'message' => __('Your enquiry was saved, but the notification email could not be sent. Please try again later.'),
             ], 503);
         }
 
         return response()->json([
             'success' => true,
-            'message' => 'Thank you. Your enquiry has been sent successfully.',
+            'message' => __('Thank you. Your enquiry has been sent successfully.'),
         ]);
     }
 
@@ -88,7 +91,7 @@ class EnquiryController extends Controller
         if (! $product) {
             return response()->json([
                 'success' => false,
-                'message' => 'This product is not available for enquiry.',
+                'message' => __('This product is not available for enquiry.'),
             ], 422);
         }
 
@@ -112,13 +115,13 @@ class EnquiryController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' => 'Your enquiry was saved, but the notification email could not be sent. Please try again later.',
+                'message' => __('Your enquiry was saved, but the notification email could not be sent. Please try again later.'),
             ], 503);
         }
 
         return response()->json([
             'success' => true,
-            'message' => 'Thank you. Your product enquiry has been sent successfully.',
+            'message' => __('Thank you. Your product enquiry has been sent successfully.'),
         ], 200, ['Content-Type' => 'application/json']);
     }
 

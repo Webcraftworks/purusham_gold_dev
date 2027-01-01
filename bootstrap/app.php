@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\ClearInvalidRememberCookie;
+use App\Http\Middleware\SetLanguage;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [ClearInvalidRememberCookie::class]);
+        $middleware->web(append: [ClearInvalidRememberCookie::class, SetLanguage::class]);
 
         $middleware->alias([
             'admin.auth' => AdminAuth::class,
