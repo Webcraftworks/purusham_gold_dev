@@ -121,7 +121,7 @@
                     </div>
 
                     <div>
-                        <strong>12 HERBAL INGREDIENTS</strong>
+                        <strong>HERBAL INGREDIENTS</strong>
                         <span>Traditionally used herbs</span>
                     </div>
                 </div>
@@ -322,13 +322,13 @@
     <div class="container">
         <div class="home-funnel-heading">
             <span class="pg-section-kicker">FORMULA TRANSPARENCY</span>
-            <h2>12 Powerful Herbs. <span>One Complete Wellness Formula.</span></h2>
+            <h2>Powerful Herbs. <span>One Complete Wellness Formula.</span></h2>
             <p>Carefully selected traditionally used ingredients brought together for a modern men's wellness routine.</p>
         </div>
         <div class="row g-3">
             @foreach([
                 ['Traditionally Used', 'Herbal ingredients selected for a considered daily routine.', 'bi-flower1'],
-                ['12 Ingredients', 'A thoughtfully brought-together wellness formula.', 'bi-layers'],
+                ['Blended Together', 'A thoughtfully brought-together wellness formula.', 'bi-layers'],
                 ["Men's Wellness", "Created around everyday strength, stamina and vitality.", 'bi-person-heart'],
                 ['Clear Details', 'Check the product page and label for complete information.', 'bi-file-earmark-text'],
             ] as $ingredient)
@@ -363,7 +363,7 @@
         <div class="home-funnel-heading text-center"><span class="pg-section-kicker">A REFINED DAILY EXPERIENCE</span><h2>Why Choose <span>Purusham Gold?</span></h2></div>
         <div class="row g-4">
             @foreach([
-                ["12 Herbal Ingredients", "Traditionally used herbs selected for a complete men's wellness formula.", 'bi-flower1'],
+                ["Herbal Ingredients", "Traditionally used herbs selected for a complete men's wellness formula.", 'bi-flower1'],
                 ["Men's Wellness Focus", "Created specifically around modern men's everyday wellness.", 'bi-person-check'],
                 ['Premium Experience', 'Thoughtfully presented from formulation to packaging.', 'bi-gem'],
                 ['Simple Daily Routine', 'Designed to fit easily into your everyday lifestyle.', 'bi-arrow-repeat'],
@@ -510,7 +510,7 @@
             </div>
 
             <div class="pg-cta-circle">
-                <span>12</span>
+                <span><i class="bi bi-flower1"></i></span>
                 <small>POWERFUL<br>HERBS</small>
             </div>
 

@@ -78,8 +78,8 @@
                                 </span>
 
                                <strong>
-                                <a href="tel:+918976453212">
-                                    +91 89764 53212
+                                <a href="tel:+{{ \App\Support\WhatsAppOrder::number() }}">
+                                    {{ \App\Support\WhatsAppOrder::displayNumber() }}
                                 </a>
                                 </strong>
 

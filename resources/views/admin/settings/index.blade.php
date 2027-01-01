@@ -21,7 +21,7 @@
                 value="{{ $whatsappNumber }}"
                 required
             >
-            <small class="d-block text-muted mt-2">Every "Order on WhatsApp" button on the website opens a chat with this number.</small>
+            <small class="d-block text-muted mt-2">Used for every "Order on WhatsApp" button and for the phone number on the Contact page.</small>
 
             <div class="text-end mt-3">
                 <button type="submit" class="btn btn-gold" id="saveWhatsappBtn">

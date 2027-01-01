@@ -10,22 +10,22 @@
             <div class="pg-campaign-copy">
                 <span class="pg-campaign-kicker">THE POWER OF AYURVEDA</span>
                 <h1>Crafted for your<br><strong>daily wellness.</strong></h1>
-                <p>A premium Ayurvedic blend with 12 powerful herbs and Shilajit for energy, strength and vitality.</p>
+                <p>A premium Ayurvedic blend with powerful herbs and Shilajit for energy, strength and vitality.</p>
                 <div class="pg-campaign-actions"><a href="{{ route('products.index') }}" class="btn btn-gold">Explore Products <i class="bi bi-arrow-up-right"></i></a><a href="#campaign-lead" class="pg-campaign-link">Get personal details <i class="bi bi-arrow-down"></i></a></div>
             </div>
             <div class="pg-campaign-hero-art"><img src="{{ asset('assets/frontend/images/purusham-gold-home-hero.png') }}" alt="Purusham Gold premium herbal blend"></div>
         </div>
     </section>
-    <div class="pg-campaign-ribbon"><div class="container"><span>12 powerful herbs</span><i class="bi bi-stars"></i><span>Enriched with Shilajit</span><i class="bi bi-stars"></i><span>Premium daily wellness</span></div></div>
+    <div class="pg-campaign-ribbon"><div class="container"><span>Powerful herbs</span><i class="bi bi-stars"></i><span>Enriched with Shilajit</span><i class="bi bi-stars"></i><span>Premium daily wellness</span></div></div>
     <section class="pg-campaign-points" id="why-purusham">
         <div class="container"><div class="pg-campaign-section-heading"><span>WHY PURUSHAM GOLD</span><h2>One ritual.<br><em>Many reasons.</em></h2></div><div class="row g-0">
             <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-lightning-charge"></i><h3>Supports stamina</h3><p>Supports everyday energy and strength.</p></div></div>
             <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-heart-pulse"></i><h3>Daily vitality</h3><p>Built for a consistent wellness routine.</p></div></div>
-            <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-leaf"></i><h3>Herbal blend</h3><p>12 traditionally used powerful herbs.</p></div></div>
+            <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-leaf"></i><h3>Herbal blend</h3><p>Traditionally used powerful herbs.</p></div></div>
             <div class="col-md-6 col-lg-3"><div class="pg-campaign-point"><i class="bi bi-shield-check"></i><h3>Premium quality</h3><p>Crafted with care, clarity and trust.</p></div></div>
         </div></div>
     </section>
-    <section class="pg-campaign-story"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><div class="pg-campaign-story-mark">12</div><span class="pg-campaign-kicker">A FORMULA WITH INTENTION</span><h2>Ancient ingredients.<br><strong>Modern discipline.</strong></h2><p>From Shilajit to carefully selected herbs, every element is brought together for men who want their daily wellness to feel considered, premium and easy to maintain.</p><a href="{{ route('products.index') }}" class="btn btn-outline-gold">Shop Purusham Gold <i class="bi bi-arrow-right"></i></a></div><div class="col-lg-6"><div class="pg-campaign-quote"><i class="bi bi-quote"></i><p>Make your everyday routine a little more intentional.</p><span>PURUSHAM GOLD</span></div></div></div></div></section>
+    <section class="pg-campaign-story"><div class="container"><div class="row align-items-center g-5"><div class="col-lg-6"><span class="pg-campaign-kicker">A FORMULA WITH INTENTION</span><h2>Ancient ingredients.<br><strong>Modern discipline.</strong></h2><p>From Shilajit to carefully selected herbs, every element is brought together for men who want their daily wellness to feel considered, premium and easy to maintain.</p><a href="{{ route('products.index') }}" class="btn btn-outline-gold">Shop Purusham Gold <i class="bi bi-arrow-right"></i></a></div><div class="col-lg-6"><div class="pg-campaign-quote"><i class="bi bi-quote"></i><p>Make your everyday routine a little more intentional.</p><span>PURUSHAM GOLD</span></div></div></div></div></section>
     <section class="pg-campaign-final" id="campaign-lead"><div class="container"><div class="pg-campaign-final-copy"><span class="pg-campaign-kicker">YOUR NEXT WELLNESS RITUAL</span><h2>Get the details<br>that fit you.</h2><p>Leave your details and our team will contact you shortly.</p><a href="{{ route('products.index') }}" class="btn btn-outline-gold">View Products <i class="bi bi-arrow-up-right"></i></a></div><form id="campaignLeadForm" class="pg-campaign-form"><h3>Request campaign details</h3><label for="campaign-name">Name</label><input id="campaign-name" name="name" type="text" maxlength="150" required><label for="campaign-mobile">10-digit phone number</label><input id="campaign-mobile" name="mobile" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required><label for="campaign-email">Email <span>(optional)</span></label><input id="campaign-email" name="email" type="email"><button type="submit" class="btn btn-gold w-100" id="campaignLeadSubmit">Submit Details <i class="bi bi-arrow-right"></i></button><div id="campaignLeadMessage" class="campaign-form-message"></div></form></div></section>
     </section>
 </main>

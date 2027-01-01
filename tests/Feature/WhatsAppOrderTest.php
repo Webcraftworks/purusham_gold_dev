@@ -157,4 +157,14 @@ class WhatsAppOrderTest extends TestCase
             \App\Support\ProductDescription::steps('<ul><li><strong>Step 1:</strong> Take one spoon (5g–10g).</li><li><strong>Step 2:</strong> Drink with water &amp; milk.</li><li><strong>Recommended Routine:</strong> Once daily.</li></ul>')
         );
     }
+
+    public function test_contact_page_uses_the_number_from_admin_settings(): void
+    {
+        Setting::create(['key' => 'whatsapp_number', 'value' => '919876543210']);
+
+        $this->get('/contact')
+            ->assertSee('tel:+919876543210', false)
+            ->assertSee('+91 98765 43210')
+            ->assertDontSee('89764');
+    }
 }
